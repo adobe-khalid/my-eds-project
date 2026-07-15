@@ -15,7 +15,23 @@
       "hero",
       "cards",
       "columns",
-      "fragment"
+      "fragment",
+      "button-group",
+      "page-title",
+      "embed",
+      "buttons-horizontal"
+    ]
+  },
+  {
+    "id": "button-group",
+    "components": [
+      "button-group-item"
+    ]
+  },
+  {
+    "id": "buttons-horizontal",
+    "components": [
+      "buttons-horizontal-item"
     ]
   },
   {

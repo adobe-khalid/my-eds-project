@@ -1,0 +1,192 @@
+{
+  "definitions": [
+    {
+      "title": "Buttons Horizontal",
+      "id": "buttons-horizontal",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block",
+            "template": {
+              "name": "Buttons Horizontal",
+              "model": "buttons-horizontal",
+              "filter": "buttons-horizontal"
+            }
+          }
+        }
+      }
+    },
+    {
+      "title": "Button Item",
+      "id": "buttons-horizontal-item",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block/item",
+            "template": {
+              "name": "Button Item",
+              "model": "buttons-horizontal-item"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "models": [
+    {
+      "id": "buttons-horizontal",
+      "fields": [
+        {
+          "component": "select",
+          "name": "classes",
+          "label": "Variation",
+          "description": "Select one variation.",
+          "value": "button-icons",
+          "options": [
+            {
+              "name": "Button Icons",
+              "value": "button-icons"
+            },
+            {
+              "name": "Button Content Tiles",
+              "value": "button-content-tiles"
+            },
+            {
+              "name": "Button Icons With Intro",
+              "value": "button-icons-with-intro"
+            },
+            {
+              "name": "Button Icon With Illustration",
+              "value": "button-icon-with-illustration"
+            }
+          ]
+        },
+        {
+          "component": "text",
+          "name": "title",
+          "label": "Title",
+          "condition": {
+            "or": [
+              {
+                "in": [
+                  "button-icons-with-intro",
+                  {
+                    "var": "classes"
+                  }
+                ]
+              },
+              {
+                "in": [
+                  "button-icon-with-illustration",
+                  {
+                    "var": "classes"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "component": "select",
+          "name": "titleType",
+          "label": "Title Tag Type",
+          "value": "h2",
+          "options": [
+            {
+              "name": "h2",
+              "value": "h2"
+            },
+            {
+              "name": "h3",
+              "value": "h3"
+            },
+            {
+              "name": "h4",
+              "value": "h4"
+            }
+          ],
+          "condition": {
+            "or": [
+              {
+                "in": [
+                  "button-icons-with-intro",
+                  {
+                    "var": "classes"
+                  }
+                ]
+              },
+              {
+                "in": [
+                  "button-icon-with-illustration",
+                  {
+                    "var": "classes"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "component": "richtext",
+          "name": "description",
+          "label": "Description",
+          "condition": {
+            "or": [
+              {
+                "in": [
+                  "button-icons-with-intro",
+                  {
+                    "var": "classes"
+                  }
+                ]
+              },
+              {
+                "in": [
+                  "button-icon-with-illustration",
+                  {
+                    "var": "classes"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "buttons-horizontal-item",
+      "fields": [
+        {
+          "component": "reference",
+          "name": "image",
+          "label": "Icon or Illustration",
+          "multi": false
+        },
+        {
+          "component": "aem-content",
+          "name": "link",
+          "label": "Button Link",
+          "value": "#"
+        },
+        {
+          "component": "text",
+          "name": "title",
+          "label": "Button Title"
+        },
+        {
+          "component": "text",
+          "name": "description",
+          "label": "Description"
+        }
+      ]
+    }
+  ],
+  "filters": [
+    {
+      "id": "buttons-horizontal",
+      "components": [
+        "buttons-horizontal-item"
+      ]
+    }
+  ]
+}

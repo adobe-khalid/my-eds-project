@@ -11,73 +11,253 @@
  */
 
 :root {
-  /* colors */
-  --background-color: white;
-  --light-color: #f8f8f8;
-  --dark-color: #505050;
-  --text-color: #131313;
-  --link-color: #3b63fb;
-  --link-hover-color: #1d3ecf;
+  /* brand colors (figma tokens) */
+  --primary-color: #03a;
+  --secondary-color: #0051ff;
+  --primary-20-color: #bfdcfc;
+  --primary-10-color: #dfeefd;
+  --primary-4-color: #f2f6ff;
+  --accent-1-color: #008c;
+  --accent-2-color: #00164e;
+  --secondary-135-color: #003fca;
+
+  /* status colors */
+  --positive-color: #008545;
+  --positive-25-color: #bfe0cc;
+  --positive-4-color: #f5faf7;
+  --warning-color: #ff8a00;
+  --warning-25-color: #ffe9c7;
+  --warning-4-color: #fffbf6;
+  --negative-color: #e31e46;
+  --negative-135-color: #c00228;
+  --negative-25-color: #f6c2c2;
+  --negative-10-color: #fbe6e6;
+  --negative-4-color: #fef5f5;
+
+  /* neutral colors */
+  --dark-grey-color: #02070d;
+  --medium-grey-color: #222e37;
+  --light-grey-color: #465463;
+  --light-grey-80-color: #697786;
+  --pale-grey-color: #ced3d9;
+  --pale-grey-50-color: #e3e6ea;
+  --pale-grey-25-color: #f4f5f7;
+  --pale-grey-15-color: #f8f8fa;
+  --pale-grey-4-color: #f6f7f7;
+  --white-color: #fff;
+
+  /* extended palette */
+  --extended-01-color: #00af43;
+  --extended-02-color: #83c74d;
+  --extended-03-color: #ffc700;
+  --extended-04-color: #aa0050;
+  --extended-05-color: #b150c5;
+  --extended-06-color: #665ec7;
+  --extended-07-color: #4b32b0;
+  --extended-08-color: #ff5c00;
+  --extended-09-color: #0691ff;
+  --extended-10-color: #23c1ff;
+  --extended-11-color: #1c8ecf;
+  --extended-12-color: #069;
+
+  /* neutral aliases */
+  --neutral-dark-grey-color: var(--dark-grey-color);
+  --neutral-medium-grey-color: var(--medium-grey-color);
+  --neutral-light-grey-color: var(--light-grey-color);
+  --neutral-light-grey-80-color: var(--light-grey-80-color);
+  --neutral-pale-grey-color: var(--pale-grey-color);
+  --neutral-pale-grey-50-color: var(--pale-grey-50-color);
+  --neutral-pale-grey-25-color: var(--pale-grey-25-color);
+  --neutral-pale-grey-15-color: var(--pale-grey-15-color);
+  --neutral-white-color: var(--white-color);
+
+  /* Section colors */
+  --color-background: var(--pale-grey-25-color);
+  --color-headline: var(--medium-grey-color);
+  --color-text: var(--light-grey-color);
 
   /* fonts */
-  --body-font-family: roboto, roboto-fallback, sans-serif;
-  --heading-font-family: roboto-condensed, roboto-condensed-fallback, sans-serif;
+  --font-family: 'Benton Sans Pro', benton-sans-pro-fallback, sans-serif;
 
-  /* body sizes */
-  --body-font-size-m: 22px;
-  --body-font-size-s: 19px;
-  --body-font-size-xs: 17px;
+  /* font weights */
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
 
-  /* heading sizes */
-  --heading-font-size-xxl: 55px;
-  --heading-font-size-xl: 44px;
-  --heading-font-size-l: 34px;
-  --heading-font-size-m: 27px;
-  --heading-font-size-s: 24px;
-  --heading-font-size-xs: 22px;
+  /* line heights ("spacing" in the fontscale spec): 130% default, 150% for _dbl_ variants */
+  --line-height-tight: 1.3;
+  --line-height-body-loose: 1.5;
+
+  /* body sizes (s: header/code/pre, xs: footer) */
+  --font-size-body-s: 0.875rem;
+  --font-size-body-xs: 0.875rem;
+
+  /* button size, fixed across breakpoints */
+  --font-size-button: 0.875rem;
+
+  /* heading sizes (s: header) */
+  --font-size-heading-s: 0.75rem;
+
+  /* title styles (design system typography scale) */
+  --font-size-main: 2rem; /* 32px */
+  --font-size-page: 1.75rem; /* 28px */
+  --font-size-module-title: 1.125rem; /* 18px */
+  --font-size-module-sub-title: 1.25rem; /* 20px */
+  --font-size-entrance: 1rem; /* 16px */
+  --line-height-entrance: 1.5; /* double spacing on mobile */
+  --font-size-body-text: 0.875rem; /* 14px */
+  --font-size-notes: 0.625rem; /* 10px */
+  --font-size-h5: 1rem; /* 16px */
+  --font-size-number: 1.5rem; /* 24px */
+  --font-size-number-sml: 1rem; /* 16px */
+
+  /* border radius */
+  --border-radius-sm: 0.5rem; /* 8px */
+  --border-radius-md: 0.75rem; /* 12px */
+
+  /* box shadow */
+  --box-shadow: 0 0.25rem 0.25rem 0 rgb(0 0 0 / 25%); 
+
+  /* spacings */
+  --spacing-general-section-padding-lr: 0.9375rem; /* 15px */
+  --spacing-general-section-padding-tb: 1.875rem; /* 30px */
+  --spacing-general-page-gap-xs: 0.9375rem; /* 15px */
+  --spacing-general-page-gap-base: 1.25rem; /* 20px */
+  --spacing-general-page-gap-sm: 1.5rem; /* 25px */
+  --spacing-general-page-gap-md: 1.875rem; /* 30px */
+  --spacing-general-page-gap-lg: 2.5rem; /* 40px */
+  --spacing-general-gap: 1.875rem; /* 30px */
+
+  /* max width of section content, used site-wide */
+  --content-max-width: 75rem; /* 1200px */
 
   /* nav height */
-  --nav-height: 64px;
+  --nav-height: 4rem;
+
+  /* button component tokens */
+  --button-font-weight: var(--font-weight-bold);
+  --button-line-height: 1rem; /* 16px */
+  --button-min-height: 3.125rem; /* 50px */
+  --button-border-width: 0.0625rem; /* 1px */
+  --button-border-radius: var(--border-radius-sm); /* 8px */
+  --button-padding-block: 1.25rem; /* 20px */
+  --button-padding-inline: 1.25rem; /* 20px */
+  --button-width-small: 12.5rem; /* 200px */
+  --button-width-medium: 15rem; /* 240px */
+  --button-width-large: 18.75rem; /* 300px */
+
+  /* button - primary */
+  --button-primary-color-background: var(--secondary-color);
+  --button-primary-color-background-hover: var(--secondary-135-color);
+  --button-primary-color-background-disabled: var(--pale-grey-50-color);
+  --button-primary-color-border: var(--secondary-color);
+  --button-primary-color-border-hover: var(--secondary-135-color);
+  --button-primary-color-border-disabled: var(--pale-grey-50-color);
+  --button-primary-color-text: var(--white-color);
+  --button-primary-color-text-hover: var(--white-color);
+  --button-primary-color-text-disabled: rgb(from var(--medium-grey-color) r g b / 80%); /* @ 80% opacity per design */
+
+  /* button - secondary */
+  --button-secondary-color-background: var(--white-color);
+  --button-secondary-color-background-hover: var(--secondary-135-color);
+  --button-secondary-color-background-disabled: var(--pale-grey-50-color);
+  --button-secondary-color-border: var(--secondary-color);
+  --button-secondary-color-border-hover: var(--secondary-135-color);
+  --button-secondary-color-border-disabled: var(--pale-grey-50-color);
+  --button-secondary-color-text: var(--secondary-color);
+  --button-secondary-color-text-hover: var(--white-color);
+  --button-secondary-color-text-disabled: rgb(from var(--medium-grey-color) r g b / 80%); /* @ 80% opacity per design */
+
+  /* button - tertiary */
+  --button-tertiary-color-background: var(--white-color);
+  --button-tertiary-color-background-hover: var(--secondary-135-color);
+  --button-tertiary-color-background-disabled: var(--pale-grey-50-color);
+  --button-tertiary-color-border: var(--white-color);
+  --button-tertiary-color-border-hover: var(--secondary-135-color);
+  --button-tertiary-color-border-disabled: var(--pale-grey-50-color);
+  --button-tertiary-color-text: var(--secondary-color);
+  --button-tertiary-color-text-hover: var(--white-color);
+  --button-tertiary-color-text-disabled: rgb(from var(--medium-grey-color) r g b / 80%); /* @ 80% opacity per design */
+
+  /* cta link component tokens */
+  --link-cta-font-weight: var(--font-weight-bold);
+  --link-cta-line-height: 1.15; /* ~16px */
+  --link-cta-gap: 0.3125rem; /* 5px */
+  --link-cta-icon-size: 1rem; /* 16px */
+  --link-color-text: var(--secondary-color);
+  --link-color-text-hover: var(--secondary-135-color);
 }
 
-/* fallback fonts */
-@font-face {
-  font-family: roboto-condensed-fallback;
-  size-adjust: 88.82%;
-  src: local('Arial');
-}
-
-@font-face {
-  font-family: roboto-fallback;
-  size-adjust: 99.529%;
-  src: local('Arial');
-}
-
-@media (width >= 900px) {
+@media (width >= 768px) {
   :root {
-    /* body sizes */
-    --body-font-size-m: 18px;
-    --body-font-size-s: 16px;
-    --body-font-size-xs: 14px;
+    /* body sizes: only the footer size (xs) scales down on desktop */
+    --font-size-body-xs: 0.75rem;
 
-    /* heading sizes */
-    --heading-font-size-xxl: 45px;
-    --heading-font-size-xl: 36px;
-    --heading-font-size-l: 28px;
-    --heading-font-size-m: 22px;
-    --heading-font-size-s: 20px;
-    --heading-font-size-xs: 18px;
+    /* title styles: desktop sizes */
+    --font-size-main: 3rem; /* 48px */
+    --font-size-page: 2.625rem; /* 42px */
+    --font-size-module-title: 1.5rem; /* 24px */
+    --font-size-module-sub-title: 1.75rem; /* 28px */
+    --font-size-entrance: 1.25rem; /* 20px */
+    --line-height-entrance: 1.3; /* single spacing on desktop */
+    --font-size-body-text: 1rem; /* 16px */
+    --font-size-notes: 0.75rem; /* 12px */
+    --font-size-h5: 1.125rem; /* 18px */
+    --font-size-number: 2rem; /* 32px */
+    --font-size-number-sml: 1.25rem; /* 20px */
+
+    /* spacings */
+    --spacing-general-section-padding-lr: 1.875rem; /* 30px */
+    --spacing-general-page-gap-lg: 4.375rem; /* 70px */
   }
+}
+
+/* Colorways - Changes background and text colors */
+.colorway-primary {
+  --color-background: var(--primary-color);
+  --color-headline: var(--white-color);
+  --color-text: var(--white-color);
+
+  /* link colors */
+  --link-color-text: var(--white-color);
+  --link-color-text-hover: var(--white-color);
+
+  background-color: var(--color-background);
+  color: var(--color-text)
+}
+
+.colorway-neutral {
+  --color-background: var(--white-color);
+  --color-headline: var(--medium-grey-color);
+  --color-text: var(--medium-grey-color);
+
+  background-color: var(--color-background);
+  color: var(--color-text)
+}
+
+/*
+ * Fallback font, metrics tuned to match Benton Sans Pro's rendered size/line-box
+ * (measured from the actual webfont's OS/2 table vs. Helvetica Neue's) so the
+ * swap from fallback to webfont doesn't visibly reflow/flicker.
+ */
+@font-face {
+  font-family: benton-sans-pro-fallback;
+  src: local('Arial'), local('Helvetica Neue');
+  size-adjust: 104.48%;
+  ascent-override: 87.5%;
+  descent-override: 22%;
+  line-gap-override: 0%;
 }
 
 body {
   display: none;
   margin: 0;
-  background-color: var(--background-color);
-  color: var(--text-color);
-  font-family: var(--body-font-family);
-  font-size: var(--body-font-size-m);
-  line-height: 1.6;
+  background-color: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-family);
+  font-size: var(--font-size-body-text);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-body-loose);
 }
 
 body.appear {
@@ -98,26 +278,128 @@ footer .footer[data-block-status="loaded"] {
   visibility: visible;
 }
 
+/*
+ * Typography scale (design system, current naming).
+ * Each style pairs its semantic HTML tag (where one exists) with a .type-*
+ * class of the same name, so a plain authored heading/paragraph is styled
+ * automatically, and the class is available when the look is needed on a
+ * different tag. Prefixed "type-" (not "title-") to avoid colliding with
+ * component/block class names such as .page-title.
+ * All sizes are constant across breakpoints except .type-display and
+ * h1/.type-page-title, which scale up at the 768px breakpoint (see above).
+ */
 h1,
 h2,
 h3,
 h4,
 h5,
 h6 {
-  margin-top: 0.8em;
-  margin-bottom: 0.25em;
-  font-family: var(--heading-font-family);
-  font-weight: 600;
-  line-height: 1.25;
-  scroll-margin: 40px;
+  margin: 0 0 var(--spacing-general-page-gap-xs) 0;
+  font-family: var(--font-family);
+  line-height: var(--line-height-tight);
+  scroll-margin: 2.5rem;
 }
 
-h1 { font-size: var(--heading-font-size-xxl); }
-h2 { font-size: var(--heading-font-size-xl); }
-h3 { font-size: var(--heading-font-size-l); }
-h4 { font-size: var(--heading-font-size-m); }
-h5 { font-size: var(--heading-font-size-s); }
-h6 { font-size: var(--heading-font-size-xs); }
+.type-display,
+.type-page-title,
+.type-module-title,
+.type-module-subtitle,
+.type-entrance,
+.type-body,
+.type-notes,
+.type-h5,
+.type-number,
+.type-number-sm {
+  margin: 0;
+  font-family: var(--font-family);
+  line-height: var(--line-height-tight);
+  scroll-margin: 2.5rem;
+}
+
+/* D1 / Display title — hero banners, full-width mid-page banners */
+.type-display {
+  font-size: var(--font-size-main);
+  font-weight: var(--font-weight-regular);
+  color: var(--color-headline);
+}
+
+/* weight is chosen per hero banner instance, not fixed */
+.type-display.font-medium { font-weight: var(--font-weight-medium); }
+.type-display.font-bold { font-weight: var(--font-weight-bold); }
+
+/* H1 / Page title — page titles */
+h1,
+.type-page-title {
+  font-size: var(--font-size-page);
+  font-weight: var(--font-weight-regular);
+  color: var(--color-headline);
+}
+
+/* H2 / Module title — component headings */
+h2,
+.type-module-title {
+  font-size: var(--font-size-module-title);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-headline);
+}
+
+/* H3 / Module sub-title — component sub-headings (cards, mid-page banners, etc.) */
+h3,
+.type-module-subtitle {
+  font-size: var(--font-size-module-sub-title);
+  font-weight: var(--font-weight-regular);
+  color: var(--color-headline);
+}
+
+/* Entrance text — description text below page titles, article headings, press releases */
+.type-entrance {
+  font-size: var(--font-size-entrance);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-entrance);
+  color: var(--color-text);
+}
+
+/* P / Body text — body copy, paragraphs, navigation (always double spacing) */
+.type-body {
+  font-size: var(--font-size-body-text);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-body-loose);
+  color: var(--color-headline);
+}
+
+/* H4 / Notes — meta data, dates, article topics */
+h4,
+.type-notes {
+  font-size: var(--font-size-notes);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text);
+}
+
+/* H5 — no specific use-case defined */
+h5,
+.type-h5 {
+  font-size: var(--font-size-h5);
+  font-weight: var(--font-weight-regular);
+  color: var(--color-headline);
+}
+
+/* Numbers (Big) — product features, calculators, rates */
+.type-number {
+  font-size: var(--font-size-number);
+  font-weight: var(--font-weight-regular);
+  color: var(--color-headline);
+}
+
+/* Numbers (Small) — product features, calculators, rates */
+.type-number-sm {
+  font-size: var(--font-size-number-sml);
+  font-weight: var(--font-weight-regular);
+  color: var(--color-headline);
+}
+
+/* text alignment overrides */
+.text-left { text-align: left; }
+.text-center { text-align: center; }
 
 p,
 dl,
@@ -125,25 +407,62 @@ ol,
 ul,
 pre,
 blockquote {
-  margin-top: 0.8em;
-  margin-bottom: 0.25em;
+  margin: 0 0 var(--spacing-general-page-gap-sm) 0;
 }
+
+ul {
+  margin: 0 0 var(--spacing-general-page-gap-sm) 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+
+ul li {
+  margin: 0 0 0.3125rem 0.9375rem; /* 5px 15px */
+  padding: 0;
+}
+
+ul li::before {
+  content: "";
+  border-color: transparent transparent var(--primary-color);
+  border-style: solid;
+  border-width: 0 0.3125rem 0.5rem; /* 5px 8px */
+  display: block;
+  height: 0;
+  width: 0;
+  left: -1.875rem; /* 30px */
+  top: 0.875rem; /* 14px */
+  position: relative;
+}
+
+ol {
+  margin: 0 0 var(--spacing-general-page-gap-sm) 1.25rem;
+  padding: 0;
+}
+
+ol li {
+  margin: 0 0 0.625rem;
+  padding: 0;
+}
+
+ol ol,
+ol ul,
+ul ol,
+ul ul {
+    margin-bottom: 0;
+}
+
 
 code,
 pre {
-  font-size: var(--body-font-size-s);
+  font-size: var(--font-size-body-s);
 }
 
 pre {
-  padding: 16px;
-  border-radius: 8px;
-  background-color: var(--light-color);
+  padding: 1rem;
+  border-radius: var(--border-radius-sm);
+  background-color: var(--white-color);
   overflow-x: auto;
   white-space: pre;
-}
-
-main > div {
-  margin: 40px 16px;
 }
 
 input,
@@ -155,19 +474,19 @@ button {
 
 /* links */
 a:any-link {
-  color: var(--link-color);
+  color: var(--link-color-text);
   text-decoration: none;
   overflow-wrap: break-word;
 }
 
 a:hover {
-  color: var(--link-hover-color);
+  color: var(--link-color-text-hover);
   text-decoration: underline;
 }
 
-/* buttons */
+/* buttons (Figma: Buttons component set — Type x State x Size) */
 p.button-wrapper {
-  margin: 12px 0;
+  margin: 0.75rem 0;
 }
 
 a.button:any-link,
@@ -176,15 +495,18 @@ button.button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  min-height: var(--button-min-height);
   max-width: 100%;
   margin: 0;
-  border: 2px solid transparent;
-  border-radius: 2.4em;
-  padding: 0.5em 1.2em;
-  font: inherit;
-  font-weight: 500;
-  line-height: 1.25;
+  border: var(--button-border-width) solid transparent;
+  border-radius: var(--button-border-radius);
+  padding: var(--button-padding-block) var(--button-padding-inline);
+  font-family: var(--font-family);
+  font-size: var(--font-size-button); /* 14px */
+  font-weight: var(--button-font-weight);
+  line-height: var(--button-line-height);
   text-decoration: none;
+  text-transform: uppercase;
   cursor: pointer;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -197,47 +519,98 @@ button.button:disabled {
   pointer-events: none;
 }
 
+/* size modifiers: fixed design widths, content may grow past them */
+a.button.small,
+button.button.small {
+  width: 100%;
+  max-width: var(--button-width-small);
+}
+
+a.button.medium,
+button.button.medium {
+  width: 100%;
+  max-width: var(--button-width-medium);
+}
+
+a.button.large,
+button.button.large {
+  width: 100%;
+  max-width: var(--button-width-large);
+}
+
+/* button primary */
 a.button.primary,
-button.button.primary {
-  border-color: var(--text-color);
-  background-color: var(--text-color);
-  color: var(--background-color);
+button.button.primary,
+a.button.accent,
+button.button.accent {
+  border-color: var(--button-primary-color-border);
+  background-color: var(--button-primary-color-background);
+  color: var(--button-primary-color-text);
 }
 
 a.button.primary:hover,
 a.button.primary:focus-visible,
 button.button.primary:hover,
-button.button.primary:focus-visible {
-  border-color: var(--dark-color);
-  background-color: var(--dark-color);
-  color: var(--light-color);
+button.button.primary:focus-visible,
+a.button.accent:hover,
+a.button.accent:focus-visible,
+button.button.accent:hover,
+button.button.accent:focus-visible {
+  border-color: var(--button-primary-color-border-hover);
+  background-color: var(--button-primary-color-background-hover);
+  color: var(--button-primary-color-text-hover);
 }
 
-a.button.primary[aria-disabled="true"],
-a.button.primary[aria-disabled="true"]:hover,
-a.button.primary[aria-disabled="true"]:focus-visible,
-button.button.primary:disabled,
-button.button.primary:disabled:hover,
-button.button.primary:disabled:focus-visible {
-  background-color: var(--light-color);
-  border-color: var(--light-color);
-  color: var(--dark-color);
-}
-
+/* button secondary */
 a.button.secondary,
 button.button.secondary {
-  border-color: var(--text-color);
-  background-color: transparent;
-  color: var(--text-color);
+  border-color: var(--button-secondary-color-border);
+  background-color: var(--button-secondary-color-background);
+  color: var(--button-secondary-color-text);
 }
 
 a.button.secondary:hover,
 a.button.secondary:focus-visible,
 button.button.secondary:hover,
 button.button.secondary:focus-visible {
-  border-color: var(--dark-color);
-  background-color: var(--light-color);
-  color: var(--dark-color);
+  border-color: var(--button-secondary-color-border-hover);
+  background-color: var(--button-secondary-color-background-hover);
+  color: var(--button-secondary-color-text-hover);
+}
+
+/* button tertiary: text-only, fills on hover */
+a.button.tertiary,
+button.button.tertiary {
+  border-color: var(--button-tertiary-color-border);
+  background-color: var(--button-tertiary-color-background);
+  color: var(--button-tertiary-color-text);
+}
+
+a.button.tertiary:hover,
+a.button.tertiary:focus-visible,
+button.button.tertiary:hover,
+button.button.tertiary:focus-visible {
+  border-color: var(--button-tertiary-color-border-hover);
+  background-color: var(--button-tertiary-color-background-hover);
+  color: var(--button-tertiary-color-text-hover);
+}
+
+/* disabled: same treatment for every variant (declared last to win) */
+a.button.primary[aria-disabled="true"],
+a.button.primary[aria-disabled="true"]:hover,
+a.button.primary[aria-disabled="true"]:focus-visible,
+a.button.accent[aria-disabled="true"],
+a.button.accent[aria-disabled="true"]:hover,
+a.button.accent[aria-disabled="true"]:focus-visible,
+button.button.primary:disabled,
+button.button.primary:disabled:hover,
+button.button.primary:disabled:focus-visible,
+button.button.accent:disabled,
+button.button.accent:disabled:hover,
+button.button.accent:disabled:focus-visible {
+  border-color: var(--button-primary-color-border-disabled);
+  background-color: var(--button-primary-color-background-disabled);
+  color: var(--button-primary-color-text-disabled);
 }
 
 a.button.secondary[aria-disabled="true"],
@@ -246,36 +619,56 @@ a.button.secondary[aria-disabled="true"]:focus-visible,
 button.button.secondary:disabled,
 button.button.secondary:disabled:hover,
 button.button.secondary:disabled:focus-visible {
-  background-color: var(--light-color);
-  border-color: var(--light-color);
-  color: var(--dark-color);
+  border-color: var(--button-secondary-color-border-disabled);
+  background-color: var(--button-secondary-color-background-disabled);
+  color: var(--button-secondary-color-text-disabled);
 }
 
-/* high-impact call-to-action */
-a.button.accent,
-button.button.accent {
-  border-color: var(--link-color);
-  background-color: var(--link-color);
-  color: var(--background-color);
+a.button.tertiary[aria-disabled="true"],
+a.button.tertiary[aria-disabled="true"]:hover,
+a.button.tertiary[aria-disabled="true"]:focus-visible,
+button.button.tertiary:disabled,
+button.button.tertiary:disabled:hover,
+button.button.tertiary:disabled:focus-visible {
+  border-color: var(--button-tertiary-color-border-disabled);
+  background-color: var(--button-tertiary-color-background-disabled);
+  color: var(--button-tertiary-color-text-disabled);
 }
 
-a.button.accent:hover,
-a.button.accent:focus-visible,
-button.button.accent:hover,
-button.button.accent:focus-visible {
-  border-color: var(--link-hover-color);
-  background-color: var(--link-hover-color);
+/* cta link (Figma: Link component — uppercase action link with chevron) */
+a.cta-link:any-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--link-cta-gap);
+  font-family: var(--font-family);
+  font-size: var(--font-size-button); /* 14px */
+  font-weight: var(--link-cta-font-weight);
+  line-height: var(--link-cta-line-height);
+  color: var(--link-color-text);
+  text-transform: uppercase;
+  text-decoration: none;
 }
 
-a.button.accent[aria-disabled="true"],
-a.button.accent[aria-disabled="true"]:hover,
-a.button.accent[aria-disabled="true"]:focus-visible,
-button.button.accent:disabled,
-button.button.accent:disabled:hover,
-button.button.accent:disabled:focus-visible {
-  background-color: var(--light-color);
-  border-color: var(--light-color);
-  color: var(--dark-color);
+a.cta-link:hover,
+a.cta-link:focus-visible {
+  color: var(--link-color-text-hover);
+  text-decoration: none;
+}
+
+/* chevron follows the text colour; shown on tablet/desktop, hidden on mobile */
+a.cta-link::after {
+  content: "";
+  display: none;
+  width: var(--link-cta-icon-size);
+  height: var(--link-cta-icon-size);
+  background-color: currentcolor;
+  mask: url("/icons/chevron-right.svg") center / contain no-repeat;
+}
+
+@media (width >= 768px) {
+  a.cta-link::after {
+    display: inline-block;
+  }
 }
 
 main img {
@@ -286,8 +679,8 @@ main img {
 
 .icon {
   display: inline-block;
-  height: 24px;
-  width: 24px;
+  height: 1.5rem;
+  width: 1.5rem;
 }
 
 .icon img {
@@ -295,31 +688,82 @@ main img {
   width: 100%;
 }
 
-/* sections */
+/* Sections - Defaults */
 main > .section {
-  margin: 40px 0;
-}
-
-main > .section > div {
-  max-width: 1200px;
-  margin: auto;
-  padding: 0 24px;
+  padding: var(--spacing-general-page-gap-md) var(--spacing-general-page-gap-xs);
 }
 
 main > .section:first-of-type {
+  padding-top: 0;
+}
+
+main > .section > div {
+  max-width: var(--content-max-width);
+  margin: var(--spacing-general-page-gap-lg) auto auto auto;
+}
+
+main > .section > div:first-of-type {
   margin-top: 0;
 }
 
-@media (width >= 900px) {
-  main > .section > div {
-    padding: 0 32px;
-  }
+/* Section - Layout - Full Width */
+main > .section.width-full {
+  padding: 0;
 }
 
-/* section metadata */
-main .section.light,
-main .section.highlight {
-  background-color: var(--light-color);
-  margin: 0;
-  padding: 40px 0;
+main > .section.width-full > div {
+  max-width: 100%;
+  padding: 0;
+}
+
+/* Section - Layout - Page title Width */
+main > .section.width-page-title {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+main > .section.width-page-title > div {
+  max-width: 50rem; /* 800px */
+}
+
+/* Section - Block Spacing - None */
+main > .section.block-spacing-none {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+/* Section - Block Spacing - Small */
+main > .section.block-spacing-sm {
+  padding-top: var(--spacing-general-page-gap-sm);
+  padding-bottom: var(--spacing-general-page-gap-sm);
+}
+
+main > .section.block-spacing-sm > div:not(:first-of-type) {
+  margin-top: var(--spacing-general-page-gap-sm);
+}
+
+/* Section - Block Spacing - Medium */
+main > .section.block-spacing-md {
+  padding-top: var(--spacing-general-page-gap-md);
+  padding-bottom: var(--spacing-general-page-gap-md);
+}
+
+main > .section.block-spacing-md > div:not(:first-of-type) {
+  margin-top: var(--spacing-general-page-gap-lg);
+}
+
+/* Section - Block Spacing - Large */
+main > .section.block-spacing-lg {
+  padding-top: var(--spacing-general-page-gap-lg);
+  padding-bottom: var(--spacing-general-page-gap-lg);
+}
+
+main > .section.block-spacing-lg > div:not(:first-of-type) {
+  margin-top: var(--spacing-general-page-gap-lg);
+}
+
+@media (width >= 768px) {
+  main > .section > div {
+    padding: 0 2rem;
+  }
 }
