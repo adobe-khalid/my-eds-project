@@ -1,0 +1,14 @@
+.button-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-general-page-gap-xs); /* 15px */
+}
+
+/* Alignment classes */
+.button-group.align-left {
+  justify-content: flex-start;
+}
+
+.button-group.align-center {
+  justify-content: center;
+}

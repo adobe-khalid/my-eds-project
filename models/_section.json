@@ -26,13 +26,62 @@
           "description": "The label shown for this section in the Content Tree"
         },
         {
+          "component": "text",
+          "name": "id",
+          "label": "ID",
+          "description": "Optional anchor ID for linking directly to this section (for example, #my-section). Use only lowercase letters. Any uppercase characters will be automatically converted to lowercase."
+        },
+        {
           "component": "multiselect",
           "name": "style",
           "label": "Style",
           "options": [
             {
-              "name": "Highlight",
-              "value": "highlight"
+              "name": "Background Colors",
+              "children": [
+                {
+                  "name": "Neutral",
+                  "value": "colorway-neutral"
+                },
+                {
+                  "name": "Primary",
+                  "value": "colorway-primary"
+                }
+              ]
+            },
+            {
+              "name": "Layout",
+              "children": [
+                {
+                  "name": "Full Width",
+                  "value": "width-full"
+                },
+                {
+                  "name": "Page title Width",
+                  "value": "width-page-title"
+                }
+              ]
+            },
+            {
+              "name": "Block Spacing",
+              "children": [
+                {
+                  "name": "None",
+                  "value": "block-spacing-none"
+                },
+                {
+                  "name": "Small",
+                  "value": "block-spacing-sm"
+                },
+                {
+                  "name": "Medium",
+                  "value": "block-spacing-md"
+                },
+                {
+                  "name": "Large",
+                  "value": "block-spacing-lg"
+                }
+              ]
             }
           ]
         }
@@ -50,7 +99,11 @@
         "hero",
         "cards",
         "columns",
-        "fragment"
+        "fragment",
+        "button-group",
+        "page-title",
+        "embed",
+        "buttons-horizontal"
       ]
     }
   ]

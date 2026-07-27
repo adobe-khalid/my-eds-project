@@ -10,6 +10,7 @@ import {
   loadSections,
   loadCSS,
 } from './aem.js';
+import { decorateSectionIds } from './utils/sb-decorators.js';
 
 /**
  * Moves all the attributes from a given elmenet to another given element.
@@ -55,6 +56,23 @@ async function loadFonts() {
   } catch (e) {
     // do nothing
   }
+}
+
+/**
+ * Intercepts clicks on links pointing to a /modals/ path and opens them as a
+ * modal (via blocks/modal/modal.js) instead of navigating to them.
+ * @param {Element} element The container element to listen for clicks on
+ */
+function autolinkModals(element) {
+  element.addEventListener('click', async (e) => {
+    const origin = e.target.closest('a');
+
+    if (origin && origin.href && origin.href.includes('/modals/')) {
+      e.preventDefault();
+      const { openModal } = await import(`${window.hlx.codeBasePath}/blocks/modal/modal.js`);
+      openModal(origin.href);
+    }
+  });
 }
 
 /**
@@ -118,6 +136,7 @@ export function decorateMain(main) {
   decorateIcons(main);
   buildAutoBlocks(main);
   decorateSections(main);
+  decorateSectionIds(main);
   decorateBlocks(main);
   decorateButtons(main);
 }
@@ -151,6 +170,8 @@ async function loadEager(doc) {
  * @param {Element} doc The container element
  */
 async function loadLazy(doc) {
+  autolinkModals(doc);
+
   loadHeader(doc.querySelector('header'));
 
   const main = doc.querySelector('main');

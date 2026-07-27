@@ -20,12 +20,6 @@
         "name": "keywords",
         "multi": true,
         "label": "Keywords"
-      },
-      {
-        "component": "boolean",
-        "valueType": "boolean",
-        "name": "hideInNav",
-        "label": "Hide in Navigation"
       }
     ]
   },
@@ -135,15 +129,300 @@
         "description": "The label shown for this section in the Content Tree"
       },
       {
+        "component": "text",
+        "name": "id",
+        "label": "ID",
+        "description": "Optional anchor ID for linking directly to this section (for example, #my-section). Use only lowercase letters. Any uppercase characters will be automatically converted to lowercase."
+      },
+      {
         "component": "multiselect",
         "name": "style",
         "label": "Style",
         "options": [
           {
-            "name": "Highlight",
-            "value": "highlight"
+            "name": "Background Colors",
+            "children": [
+              {
+                "name": "Neutral",
+                "value": "colorway-neutral"
+              },
+              {
+                "name": "Primary",
+                "value": "colorway-primary"
+              }
+            ]
+          },
+          {
+            "name": "Layout",
+            "children": [
+              {
+                "name": "Full Width",
+                "value": "width-full"
+              },
+              {
+                "name": "Page title Width",
+                "value": "width-page-title"
+              }
+            ]
+          },
+          {
+            "name": "Block Spacing",
+            "children": [
+              {
+                "name": "None",
+                "value": "block-spacing-none"
+              },
+              {
+                "name": "Small",
+                "value": "block-spacing-sm"
+              },
+              {
+                "name": "Medium",
+                "value": "block-spacing-md"
+              },
+              {
+                "name": "Large",
+                "value": "block-spacing-lg"
+              }
+            ]
           }
         ]
+      }
+    ]
+  },
+  {
+    "id": "button-group",
+    "fields": [
+      {
+        "component": "multiselect",
+        "name": "classes",
+        "label": "Style",
+        "options": [
+          {
+            "name": "Alignment",
+            "children": [
+              {
+                "name": "Left",
+                "value": "align-left"
+              },
+              {
+                "name": "Center",
+                "value": "align-center"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "button-group-item",
+    "fields": [
+      {
+        "component": "multiselect",
+        "name": "classes",
+        "label": "Button Style",
+        "value": "primary",
+        "options": [
+          {
+            "name": "Variant",
+            "children": [
+              {
+                "name": "Primary",
+                "value": "primary"
+              },
+              {
+                "name": "Secondary",
+                "value": "secondary"
+              },
+              {
+                "name": "Tertiary",
+                "value": "tertiary"
+              }
+            ]
+          },
+          {
+            "name": "Size",
+            "children": [
+              {
+                "name": "Small",
+                "value": "small"
+              },
+              {
+                "name": "Medium",
+                "value": "medium"
+              },
+              {
+                "name": "Large",
+                "value": "large"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "component": "text",
+        "name": "linkText",
+        "label": "Text",
+        "value": "Button"
+      },
+      {
+        "component": "aem-content",
+        "name": "link",
+        "label": "Link",
+        "value": "#"
+      },
+      {
+        "component": "text",
+        "name": "linkTitle",
+        "label": "Title"
+      }
+    ]
+  },
+  {
+    "id": "buttons-horizontal",
+    "fields": [
+      {
+        "component": "select",
+        "name": "classes",
+        "label": "Variation",
+        "description": "Select one variation.",
+        "value": "button-icons",
+        "options": [
+          {
+            "name": "Button Icons",
+            "value": "button-icons"
+          },
+          {
+            "name": "Button Content Tiles",
+            "value": "button-content-tiles"
+          },
+          {
+            "name": "Button Icons With Intro",
+            "value": "button-icons-with-intro"
+          },
+          {
+            "name": "Button Icon With Illustration",
+            "value": "button-icon-with-illustration"
+          }
+        ]
+      },
+      {
+        "component": "text",
+        "name": "title",
+        "label": "Title",
+        "condition": {
+          "or": [
+            {
+              "in": [
+                "button-icons-with-intro",
+                {
+                  "var": "classes"
+                }
+              ]
+            },
+            {
+              "in": [
+                "button-icon-with-illustration",
+                {
+                  "var": "classes"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "component": "select",
+        "name": "titleType",
+        "label": "Title Tag Type",
+        "value": "h2",
+        "options": [
+          {
+            "name": "h2",
+            "value": "h2"
+          },
+          {
+            "name": "h3",
+            "value": "h3"
+          },
+          {
+            "name": "h4",
+            "value": "h4"
+          }
+        ],
+        "condition": {
+          "or": [
+            {
+              "in": [
+                "button-icons-with-intro",
+                {
+                  "var": "classes"
+                }
+              ]
+            },
+            {
+              "in": [
+                "button-icon-with-illustration",
+                {
+                  "var": "classes"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "component": "richtext",
+        "name": "description",
+        "label": "Description",
+        "condition": {
+          "or": [
+            {
+              "in": [
+                "button-icons-with-intro",
+                {
+                  "var": "classes"
+                }
+              ]
+            },
+            {
+              "in": [
+                "button-icon-with-illustration",
+                {
+                  "var": "classes"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "buttons-horizontal-item",
+    "fields": [
+      {
+        "component": "reference",
+        "name": "image",
+        "label": "Icon or Illustration",
+        "multi": false
+      },
+      {
+        "component": "aem-content",
+        "name": "link",
+        "label": "Button Link",
+        "value": "#"
+      },
+      {
+        "component": "text",
+        "name": "title",
+        "label": "Button Title"
+      },
+      {
+        "component": "text",
+        "name": "description",
+        "label": "Description"
       }
     ]
   },
@@ -186,6 +465,31 @@
     ]
   },
   {
+    "id": "embed",
+    "fields": [
+      {
+        "component": "aem-content",
+        "name": "link",
+        "label": "Embed URL",
+        "description": "YouTube, Vimeo, or X/Twitter link (any other URL renders as a generic iframe embed)"
+      },
+      {
+        "component": "reference",
+        "valueType": "string",
+        "name": "image",
+        "label": "Placeholder Image",
+        "multi": false,
+        "description": "Optional. Shown with a play button before the embed loads; if left empty, the embed lazy-loads when scrolled into view instead"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "imageAlt",
+        "label": "Placeholder Image Alt"
+      }
+    ]
+  },
+  {
     "id": "fragment",
     "fields": [
       {
@@ -217,6 +521,83 @@
         "name": "text",
         "value": "",
         "label": "Text",
+        "valueType": "string"
+      }
+    ]
+  },
+  {
+    "id": "page-title",
+    "fields": [
+      {
+        "component": "multiselect",
+        "name": "classes",
+        "label": "Style",
+        "valueType": "array",
+        "value": [
+          "page-title-entrance"
+        ],
+        "options": [
+          {
+            "name": "Text Alignment",
+            "children": [
+              {
+                "name": "Left",
+                "value": "text-left"
+              }
+            ]
+          },
+          {
+            "name": "RTE Custom Styles",
+            "children": [
+              {
+                "name": "Entrance",
+                "value": "page-title-entrance"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "component": "text",
+        "name": "title",
+        "label": "Title Text"
+      },
+      {
+        "component": "select",
+        "name": "titleType",
+        "label": "Title Tag Type",
+        "options": [
+          {
+            "name": "h1",
+            "value": "h1"
+          },
+          {
+            "name": "h2",
+            "value": "h2"
+          },
+          {
+            "name": "h3",
+            "value": "h3"
+          },
+          {
+            "name": "h4",
+            "value": "h4"
+          },
+          {
+            "name": "h5",
+            "value": "h5"
+          },
+          {
+            "name": "h6",
+            "value": "h6"
+          }
+        ]
+      },
+      {
+        "component": "richtext",
+        "name": "description",
+        "value": "",
+        "label": "Description",
         "valueType": "string"
       }
     ]
