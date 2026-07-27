@@ -9,7 +9,9 @@ export default function decorate(block) {
   const description = descriptionRow?.querySelector(':scope > div > div');
   if (description) {
     moveInstrumentation(descriptionRow, description);
-    description.classList.add('page-title-description', 'type-entrance');
+    description.classList.add('page-title-description');
+    /* Add entrance style class if the block has the 'page-title-entrance' class */
+    if (block.classList.contains('page-title-entrance')) description.classList.add('type-entrance');
   }
 
   block.replaceChildren(...[heading, description].filter(Boolean));

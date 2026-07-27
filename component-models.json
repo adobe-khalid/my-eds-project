@@ -532,6 +532,10 @@
         "component": "multiselect",
         "name": "classes",
         "label": "Style",
+        "valueType": "array",
+        "value": [
+          "page-title-entrance"
+        ],
         "options": [
           {
             "name": "Text Alignment",
@@ -539,6 +543,15 @@
               {
                 "name": "Left",
                 "value": "text-left"
+              }
+            ]
+          },
+          {
+            "name": "RTE Custom Styles",
+            "children": [
+              {
+                "name": "Entrance",
+                "value": "page-title-entrance"
               }
             ]
           }
