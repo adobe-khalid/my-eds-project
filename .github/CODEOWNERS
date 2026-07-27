@@ -1,0 +1,23 @@
+# CODEOWNERS
+# Each line is a file pattern followed by one or more owners.
+# Order matters: the last matching pattern takes precedence.
+# GitHub usernames or teams must be prefixed with @.
+# More info: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+
+# Default owner for everything in the repository
+* @kahlid_adobe @chethankuma_adobe
+
+# Blocks
+/blocks/ @kahlid_adobe
+
+# Scripts
+/scripts/ @pritams_adobe @kahlid_adobe @chethankuma_adobe
+
+# Styles
+/styles/ @kahlid_adobe @chethankuma_adobe
+
+# Models
+/models/ @kahlid_adobe @chethankuma_adobe
+
+# Tools
+/tools/ @kahlid_adobe @chethankuma_adobe

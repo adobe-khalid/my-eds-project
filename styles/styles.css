@@ -316,7 +316,7 @@ h6 {
   scroll-margin: 2.5rem;
 }
 
-/* D1 / Display title â€” hero banners, full-width mid-page banners */
+/* D1 / Display title — hero banners, full-width mid-page banners */
 .type-display {
   font-size: var(--font-size-main);
   font-weight: var(--font-weight-regular);
@@ -327,7 +327,7 @@ h6 {
 .type-display.font-medium { font-weight: var(--font-weight-medium); }
 .type-display.font-bold { font-weight: var(--font-weight-bold); }
 
-/* H1 / Page title â€” page titles */
+/* H1 / Page title — page titles */
 h1,
 .type-page-title {
   font-size: var(--font-size-page);
@@ -335,7 +335,7 @@ h1,
   color: var(--color-headline);
 }
 
-/* H2 / Module title â€” component headings */
+/* H2 / Module title — component headings */
 h2,
 .type-module-title {
   font-size: var(--font-size-module-title);
@@ -343,7 +343,7 @@ h2,
   color: var(--color-headline);
 }
 
-/* H3 / Module sub-title â€” component sub-headings (cards, mid-page banners, etc.) */
+/* H3 / Module sub-title — component sub-headings (cards, mid-page banners, etc.) */
 h3,
 .type-module-subtitle {
   font-size: var(--font-size-module-sub-title);
@@ -351,7 +351,7 @@ h3,
   color: var(--color-headline);
 }
 
-/* Entrance text â€” description text below page titles, article headings, press releases */
+/* Entrance text — description text below page titles, article headings, press releases */
 .type-entrance {
   font-size: var(--font-size-entrance);
   font-weight: var(--font-weight-regular);
@@ -359,7 +359,7 @@ h3,
   color: var(--color-text);
 }
 
-/* P / Body text â€” body copy, paragraphs, navigation (always double spacing) */
+/* P / Body text — body copy, paragraphs, navigation (always double spacing) */
 .type-body {
   font-size: var(--font-size-body-text);
   font-weight: var(--font-weight-regular);
@@ -367,7 +367,7 @@ h3,
   color: var(--color-headline);
 }
 
-/* H4 / Notes â€” meta data, dates, article topics */
+/* H4 / Notes — meta data, dates, article topics */
 h4,
 .type-notes {
   font-size: var(--font-size-notes);
@@ -375,7 +375,7 @@ h4,
   color: var(--color-text);
 }
 
-/* H5 â€” no specific use-case defined */
+/* H5 — no specific use-case defined */
 h5,
 .type-h5 {
   font-size: var(--font-size-h5);
@@ -383,14 +383,14 @@ h5,
   color: var(--color-headline);
 }
 
-/* Numbers (Big) â€” product features, calculators, rates */
+/* Numbers (Big) — product features, calculators, rates */
 .type-number {
   font-size: var(--font-size-number);
   font-weight: var(--font-weight-regular);
   color: var(--color-headline);
 }
 
-/* Numbers (Small) â€” product features, calculators, rates */
+/* Numbers (Small) — product features, calculators, rates */
 .type-number-sm {
   font-size: var(--font-size-number-sml);
   font-weight: var(--font-weight-regular);
@@ -484,7 +484,7 @@ a:hover {
   text-decoration: underline;
 }
 
-/* buttons (Figma: Buttons component set â€” Type x State x Size) */
+/* buttons (Figma: Buttons component set — Type x State x Size) */
 p.button-wrapper {
   margin: 0.75rem 0;
 }
@@ -635,7 +635,7 @@ button.button.tertiary:disabled:focus-visible {
   color: var(--button-tertiary-color-text-disabled);
 }
 
-/* cta link (Figma: Link component â€” uppercase action link with chevron) */
+/* cta link (Figma: Link component — uppercase action link with chevron) */
 a.cta-link:any-link {
   display: inline-flex;
   align-items: center;
