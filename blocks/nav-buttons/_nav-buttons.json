@@ -77,6 +77,12 @@
           "valueType": "string",
           "name": "link",
           "label": "Link"
+        },
+        {
+          "component": "boolean",
+          "valueType": "boolean",
+          "name": "classes_newtab",
+          "label": "Open Link in New Tab"
         }
       ]
     }

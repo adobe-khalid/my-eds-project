@@ -19,6 +19,10 @@ function createItem(row) {
   if (link) {
     item.href = link.href;
     item.title = link.title || text || '';
+    if (row.classList.contains('newtab')) {
+      item.target = '_blank';
+      item.rel = 'noopener';
+    }
   }
 
   const icon = iconField?.querySelector('img');
