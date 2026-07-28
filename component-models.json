@@ -533,6 +533,7 @@
         "valueType": "string",
         "name": "icon",
         "label": "Icon",
+        "description": "Upload SVG files only",
         "multi": false
       },
       {

@@ -10,7 +10,7 @@
 .nav-buttons-items {
   display: flex;
   flex-direction: column;
-  gap: 0.625rem; /* 10px */
+  row-gap: 0.625rem; /* 10px */
 }
 
 .nav-buttons-item {
