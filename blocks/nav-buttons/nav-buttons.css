@@ -1,3 +1,12 @@
+.nav-buttons-wrapper {
+    background: transparent
+}
+
+.nav-buttons {
+    max-width: var(--content-max-width);
+    margin: 0 auto;
+}
+
 .nav-buttons-items {
   display: flex;
   flex-direction: column;
@@ -5,13 +14,12 @@
 }
 
 .nav-buttons-item {
-  box-sizing: border-box;
   display: flex;
   align-items: center;
   min-height: 3.4375rem; /* 55px */
+  background-color: var(--white-color);
   padding: var(--spacing-general-page-gap-xs) var(--spacing-general-page-gap-base);
   gap: var(--spacing-general-page-gap-base);
-  background-color: var(--white-color);
   border: 1px solid var(--pale-grey-50-color);
   border-radius: 12px;
   text-decoration: none;
@@ -59,6 +67,10 @@
 }
 
 @media (width >= 1024px) {
+  .nav-buttons-wrapper {
+    background: var(--white-color);
+  }
+
   .nav-buttons-items {
     flex-direction: row;
   }
@@ -69,11 +81,11 @@
     flex-direction: column;
     justify-content: center;
     min-height: 9rem; /* 144px */
-    background-color: transparent;
     border: none;
   }
 
-  .nav-buttons-item:not(:last-child)::after {
+  .nav-buttons-item:not(:last-child)::after,
+  :where(.nav-buttons-items:not(:has(.nav-buttons-item:nth-child(5)))) .nav-buttons-item:last-child::after {
     content: "";
     position: absolute;
     inset-block: var(--spacing-general-page-gap-xs);
