@@ -103,7 +103,8 @@
         "button-group",
         "page-title",
         "embed",
-        "buttons-horizontal"
+        "buttons-horizontal",
+        "nav-buttons"
       ]
     }
   ]
