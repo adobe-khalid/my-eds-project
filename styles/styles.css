@@ -251,6 +251,14 @@
   line-gap-override: 0%;
 }
 
+html {
+  box-sizing: border-box;
+}
+ 
+*, *::before, *::after {
+  box-sizing: inherit;
+}
+
 body {
   display: none;
   margin: 0;
