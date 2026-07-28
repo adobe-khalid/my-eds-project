@@ -19,7 +19,8 @@
       "button-group",
       "page-title",
       "embed",
-      "buttons-horizontal"
+      "buttons-horizontal",
+      "nav-buttons"
     ]
   },
   {
@@ -53,6 +54,12 @@
       "image",
       "button",
       "title"
+    ]
+  },
+  {
+    "id": "nav-buttons",
+    "components": [
+      "nav-buttons-item"
     ]
   }
 ]
