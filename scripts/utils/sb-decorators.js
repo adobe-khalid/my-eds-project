@@ -27,3 +27,10 @@ export function decorateSectionIds(main) {
     delete section.dataset.id;
   });
 }
+
+/* ** Gets the language of the page.
+ * @returns {string} The language of the page
+ */
+export function getLang() {
+  return document.documentElement.lang || 'en';
+}
