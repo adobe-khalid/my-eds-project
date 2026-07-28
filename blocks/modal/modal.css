@@ -41,7 +41,7 @@ body.modal-open {
   width: 100%;
   max-width: var(--content-max-width);
   max-height: calc(100dvh - (2 * var(--nav-height)) - 3rem); /* 48px */
-  padding: var(--spacing-general-page-gap-md);
+  padding: 2.5rem; /* 40px */
   margin: 0 auto;
 }
 

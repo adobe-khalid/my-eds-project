@@ -130,6 +130,7 @@
 
   /* max width of section content, used site-wide */
   --content-max-width: 75rem; /* 1200px */
+  --content-max-width-md: 50rem; /* 800px */
 
   /* nav height */
   --nav-height: 4rem;
@@ -226,7 +227,8 @@
   color: var(--color-text)
 }
 
-.colorway-neutral {
+.colorway-neutral,
+.rte-colorway-neutral > .default-content-wrapper {
   --color-background: var(--white-color);
   --color-headline: var(--medium-grey-color);
   --color-text: var(--medium-grey-color);
@@ -725,13 +727,13 @@ main > .section.width-full > div {
 }
 
 /* Section - Layout - Page title Width */
-main > .section.width-page-title {
+main > .section.width-narrow {
   padding-top: 0;
   padding-bottom: 0;
 }
 
-main > .section.width-page-title > div {
-  max-width: 50rem; /* 800px */
+main > .section.width-narrow > div {
+  max-width: var(--content-max-width-md); /* 800px */
 }
 
 /* Section - Block Spacing - None */
@@ -768,6 +770,14 @@ main > .section.block-spacing-lg {
 
 main > .section.block-spacing-lg > div:not(:first-of-type) {
   margin-top: var(--spacing-general-page-gap-lg);
+}
+
+/* Section - RTE Background - Extra Large */
+main > .section.rte-colorway-neutral > .default-content-wrapper {
+  background-color: var(--color-background);
+  color: var(--color-text);
+  padding: var(--spacing-general-page-gap-md);
+  border-radius: var(--border-radius-md);
 }
 
 @media (width >= 768px) {

@@ -37,7 +37,7 @@
           "label": "Style",
           "options": [
             {
-              "name": "Background Colors",
+              "name": "Background",
               "children": [
                 {
                   "name": "Neutral",
@@ -57,8 +57,8 @@
                   "value": "width-full"
                 },
                 {
-                  "name": "Page title Width",
-                  "value": "width-page-title"
+                  "name": "Narrow Width",
+                  "value": "width-narrow"
                 }
               ]
             },
@@ -80,6 +80,28 @@
                 {
                   "name": "Large",
                   "value": "block-spacing-lg"
+                }
+              ]
+            },
+            {
+              "name": "Text Alignment",
+              "children": [
+                {
+                  "name": "Left",
+                  "value": "text-left"
+                },
+                {
+                  "name": "Center",
+                  "value": "text-center"
+                }
+              ]
+            },
+            {
+              "name": "RTE Background",
+              "children": [
+                {
+                  "name": "Neutral",
+                  "value": "rte-colorway-neutral"
                 }
               ]
             }

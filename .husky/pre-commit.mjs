@@ -2,8 +2,8 @@ import { exec } from "node:child_process";
 
 const run = (cmd) => new Promise((resolve, reject) => exec(
   cmd,
-  (error, stdout) => {
-    if (error) reject(error);
+  (error, stdout, stderr) => {
+    if (error) reject(new Error(stdout || stderr || error.message));
     else resolve(stdout);
   }
 ));
@@ -17,4 +17,12 @@ if (modifledPartials.length > 0) {
   const output = await run('npm run build:json --silent');
   console.log(output);
   await run('git add component-models.json component-definition.json component-filters.json');
+}
+
+// block the commit on any lint error (JS or CSS)
+try {
+  console.log(await run('npm run lint --silent'));
+} catch (error) {
+  console.error(error.message);
+  process.exit(1);
 }
