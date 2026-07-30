@@ -93,7 +93,10 @@
                   "name": "Button Group",
                   "model": "button-group",
                   "filter": "button-group",
-                  "classes": "align-left"
+                  "classes": [
+                    "align-left",
+                    "remove-top-spacing"
+                  ]
                 }
               }
             }
@@ -109,7 +112,9 @@
                 "template": {
                   "name": "Button",
                   "model": "button-group-item",
-                  "classes": "primary",
+                  "classes": [
+                    "primary"
+                  ],
                   "linkText": "Button",
                   "link": "#"
                 }

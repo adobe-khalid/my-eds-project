@@ -11,7 +11,7 @@
               "name": "Button Group",
               "model": "button-group",
               "filter": "button-group",
-              "classes": "align-left"
+              "classes": ["align-left", "remove-top-spacing"]
             }
           }
         }
@@ -27,7 +27,7 @@
             "template": {
               "name": "Button",
               "model": "button-group-item",
-              "classes": "primary",
+              "classes": ["primary"],
               "linkText": "Button",
               "link": "#"
             }
@@ -44,6 +44,7 @@
           "component": "multiselect",
           "name": "classes",
           "label": "Style",
+          "valueType": "array",
           "options": [
             {
               "name": "Alignment",
@@ -55,6 +56,19 @@
                 {
                   "name": "Center",
                   "value": "align-center"
+                }
+              ]
+            },
+            {
+              "name": "Spacing",
+              "children": [
+                {
+                  "name": "Default Top Spacing",
+                  "value": ""
+                },
+                {
+                  "name": "Remove Top Spacing",
+                  "value": "remove-top-spacing"
                 }
               ]
             }
@@ -69,7 +83,7 @@
           "component": "multiselect",
           "name": "classes",
           "label": "Button Style",
-          "value": "primary",
+          "valueType": "array",
           "options": [
             {
               "name": "Variant",

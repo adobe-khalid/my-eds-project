@@ -716,6 +716,11 @@ main > .section > div:first-of-type {
   margin-top: 0;
 }
 
+/* Block - Remove Top Spacing - lets any block opt out of the spacing above it */
+main > .section > div:has(> .remove-top-spacing) {
+  margin-top: 0;
+}
+
 /* Section - Layout - Full Width */
 main > .section.width-full {
   padding: 0;
@@ -748,7 +753,7 @@ main > .section.block-spacing-sm {
   padding-bottom: var(--spacing-general-page-gap-sm);
 }
 
-main > .section.block-spacing-sm > div:not(:first-of-type) {
+main > .section.block-spacing-sm > div:not(:first-of-type, :has(> .remove-top-spacing)) {
   margin-top: var(--spacing-general-page-gap-sm);
 }
 
@@ -758,7 +763,7 @@ main > .section.block-spacing-md {
   padding-bottom: var(--spacing-general-page-gap-md);
 }
 
-main > .section.block-spacing-md > div:not(:first-of-type) {
+main > .section.block-spacing-md > div:not(:first-of-type, :has(> .remove-top-spacing)) {
   margin-top: var(--spacing-general-page-gap-lg);
 }
 
@@ -768,7 +773,7 @@ main > .section.block-spacing-lg {
   padding-bottom: var(--spacing-general-page-gap-lg);
 }
 
-main > .section.block-spacing-lg > div:not(:first-of-type) {
+main > .section.block-spacing-lg > div:not(:first-of-type, :has(> .remove-top-spacing)) {
   margin-top: var(--spacing-general-page-gap-lg);
 }
 

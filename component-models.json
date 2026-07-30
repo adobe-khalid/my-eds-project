@@ -219,6 +219,7 @@
         "component": "multiselect",
         "name": "classes",
         "label": "Style",
+        "valueType": "array",
         "options": [
           {
             "name": "Alignment",
@@ -230,6 +231,19 @@
               {
                 "name": "Center",
                 "value": "align-center"
+              }
+            ]
+          },
+          {
+            "name": "Spacing",
+            "children": [
+              {
+                "name": "Default Top Spacing",
+                "value": ""
+              },
+              {
+                "name": "Remove Top Spacing",
+                "value": "remove-top-spacing"
               }
             ]
           }
@@ -244,7 +258,7 @@
         "component": "multiselect",
         "name": "classes",
         "label": "Button Style",
-        "value": "primary",
+        "valueType": "array",
         "options": [
           {
             "name": "Variant",
