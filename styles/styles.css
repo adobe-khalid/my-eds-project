@@ -123,7 +123,7 @@
   --spacing-general-section-padding-tb: 1.875rem; /* 30px */
   --spacing-general-page-gap-xs: 0.9375rem; /* 15px */
   --spacing-general-page-gap-base: 1.25rem; /* 20px */
-  --spacing-general-page-gap-sm: 1.5rem; /* 25px */
+  --spacing-general-page-gap-sm: 1.5rem; /* 24px */
   --spacing-general-page-gap-md: 1.875rem; /* 30px */
   --spacing-general-page-gap-lg: 2.5rem; /* 40px */
   --spacing-general-gap: 1.875rem; /* 30px */
@@ -254,7 +254,7 @@
 html {
   box-sizing: border-box;
 }
- 
+
 *, *::before, *::after {
   box-sizing: inherit;
 }
@@ -749,32 +749,31 @@ main > .section.block-spacing-none {
 
 /* Section - Block Spacing - Small */
 main > .section.block-spacing-sm {
+  --block-spacing-gap: var(--spacing-general-page-gap-sm);
+
   padding-top: var(--spacing-general-page-gap-sm);
   padding-bottom: var(--spacing-general-page-gap-sm);
 }
 
-main > .section.block-spacing-sm > div:not(:first-of-type, :has(> .remove-top-spacing)) {
-  margin-top: var(--spacing-general-page-gap-sm);
-}
-
 /* Section - Block Spacing - Medium */
 main > .section.block-spacing-md {
+  --block-spacing-gap: var(--spacing-general-page-gap-lg);
+
   padding-top: var(--spacing-general-page-gap-md);
   padding-bottom: var(--spacing-general-page-gap-md);
 }
 
-main > .section.block-spacing-md > div:not(:first-of-type, :has(> .remove-top-spacing)) {
-  margin-top: var(--spacing-general-page-gap-lg);
-}
-
 /* Section - Block Spacing - Large */
 main > .section.block-spacing-lg {
+  --block-spacing-gap: var(--spacing-general-page-gap-lg);
+
   padding-top: var(--spacing-general-page-gap-lg);
   padding-bottom: var(--spacing-general-page-gap-lg);
 }
 
-main > .section.block-spacing-lg > div:not(:first-of-type, :has(> .remove-top-spacing)) {
-  margin-top: var(--spacing-general-page-gap-lg);
+/* shared by all block-spacing-* variants; falls back to the default gap for block-spacing-none */
+main > .section[class*="block-spacing-"] > div:not(:first-of-type, :has(> .remove-top-spacing)) {
+  margin-top: var(--block-spacing-gap, var(--spacing-general-page-gap-lg));
 }
 
 /* Section - RTE Background - Extra Large */
@@ -783,4 +782,13 @@ main > .section.rte-colorway-neutral > .default-content-wrapper {
   color: var(--color-text);
   padding: var(--spacing-general-page-gap-md);
   border-radius: var(--border-radius-md);
+  border: 1px solid var(--pale-grey-50-color);
+}
+
+@media (width >= 768px) {
+  /* .section repeated (not a typo) pads specificity to match/beat the
+     block-spacing-* rules above, so this applies regardless of variant */
+  main > .section.section > .breadcrumb-wrapper + div {
+    margin-top: 0;
+  }
 }

@@ -9,8 +9,11 @@ import {
   loadSection,
   loadSections,
   loadCSS,
+  buildBlock,
+  decorateBlock,
+  loadBlock,
 } from './aem.js';
-import { decorateSectionIds } from './utils/sb-decorators.js';
+import { decorateSectionIds, redirectRootToLocale, getLocaleRoot } from './utils/sb-decorators.js';
 
 /**
  * Moves all the attributes from a given elmenet to another given element.
@@ -166,6 +169,26 @@ async function loadEager(doc) {
 }
 
 /**
+ * Builds and loads the auto-generated breadcrumb block as the first element
+ * of the first section, on every page except the home page (the locale root
+ * itself has no ancestors to show a trail for). Never authored - synthesized
+ * entirely from the current URL and query-index.json, so there's no
+ * _breadcrumb.json Universal Editor model for it.
+ * @param {Element} main The container element
+ */
+function loadBreadcrumb(main) {
+  if (window.location.pathname === getLocaleRoot()) return;
+  const firstSection = main.querySelector('.section');
+  if (!firstSection) return;
+  const breadcrumbBlock = buildBlock('breadcrumb', '');
+  const row = document.createElement('div');
+  row.append(breadcrumbBlock);
+  firstSection.prepend(row);
+  decorateBlock(breadcrumbBlock);
+  loadBlock(breadcrumbBlock);
+}
+
+/**
  * Loads everything that doesn't need to be delayed.
  * @param {Element} doc The container element
  */
@@ -175,6 +198,7 @@ async function loadLazy(doc) {
   loadHeader(doc.querySelector('header'));
 
   const main = doc.querySelector('main');
+  if (main) loadBreadcrumb(main);
   await loadSections(main);
 
   const { hash } = window.location;
@@ -198,6 +222,8 @@ function loadDelayed() {
 }
 
 async function loadPage() {
+  // bare site root has no page - send it to the default-locale home first
+  if (redirectRootToLocale()) return;
   await loadEager(document);
   await loadLazy(document);
   loadDelayed();

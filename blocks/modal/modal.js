@@ -2,6 +2,8 @@ import { loadFragment } from '../fragment/fragment.js';
 import {
   buildBlock, decorateBlock, loadBlock, loadCSS,
 } from '../../scripts/aem.js';
+import { getLocaleRoot } from '../../scripts/utils/sb-decorators.js';
+import { fetchPlaceholders } from '../../scripts/placeholders.js';
 
 const fragmentCache = new Map();
 
@@ -17,7 +19,10 @@ function getFragment(path) {
 export async function createModal(contentNodes, {
   direction = 'top', size = 'content-width', classes = [], attributes = {},
 } = {}) {
-  await loadCSS(`${window.hlx.codeBasePath}/blocks/modal/modal.css`);
+  const [, placeholders] = await Promise.all([
+    loadCSS(`${window.hlx.codeBasePath}/blocks/modal/modal.css`),
+    fetchPlaceholders(getLocaleRoot()),
+  ]);
   const dialog = document.createElement('dialog');
   dialog.classList.add(`modal-${direction}`, `modal-${size}`, ...[].concat(classes).filter(Boolean));
   Object.entries(attributes).forEach(([key, value]) => dialog.setAttribute(key, value));
@@ -29,7 +34,7 @@ export async function createModal(contentNodes, {
 
   const closeButton = document.createElement('button');
   closeButton.classList.add('close-button');
-  closeButton.setAttribute('aria-label', 'Close');
+  closeButton.setAttribute('aria-label', placeholders.close || 'Close');
   closeButton.type = 'button';
   dialog.prepend(closeButton);
 
