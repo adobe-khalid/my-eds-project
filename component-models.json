@@ -610,9 +610,6 @@
         "name": "classes",
         "label": "Style",
         "valueType": "array",
-        "value": [
-          "page-title-entrance"
-        ],
         "options": [
           {
             "name": "Text Alignment",
@@ -626,6 +623,10 @@
           {
             "name": "RTE Custom Styles",
             "children": [
+              {
+                "name": "None",
+                "value": ""
+              },
               {
                 "name": "Entrance",
                 "value": "page-title-entrance"
@@ -642,7 +643,7 @@
       {
         "component": "select",
         "name": "titleType",
-        "label": "Title Tag Type",
+        "label": "Title Tag",
         "options": [
           {
             "name": "h1",

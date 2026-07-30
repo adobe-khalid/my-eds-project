@@ -278,7 +278,10 @@
                 "template": {
                   "name": "Page Title",
                   "model": "page-title",
-                  "titleType": "h1"
+                  "titleType": "h1",
+                  "classes": [
+                    "page-title-entrance"
+                  ]
                 }
               }
             }

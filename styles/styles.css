@@ -779,9 +779,3 @@ main > .section.rte-colorway-neutral > .default-content-wrapper {
   padding: var(--spacing-general-page-gap-md);
   border-radius: var(--border-radius-md);
 }
-
-@media (width >= 768px) {
-  main > .section > div {
-    padding: 0 2rem;
-  }
-}
