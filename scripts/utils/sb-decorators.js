@@ -118,3 +118,15 @@ export function decorateSectionIds(main) {
 export function getLang() {
   return document.documentElement.lang || 'en';
 }
+
+// true on the AEM author instance, in both edit and preview - false on
+// aem.page/aem.live delivery or localhost
+export const isAuthorMode = () => window.hlx?.runmode === 'author';
+
+// true specifically inside Universal Editor's edit canvas (an iframe) - as
+// opposed to a logged-in author just previewing the page directly
+export const isAuthorEditMode = () => isAuthorMode() && window.parent !== window;
+
+// true when an author previews the page directly, not through Universal
+// Editor's edit canvas
+export const isAuthorPreviewMode = () => isAuthorMode() && window.parent === window;

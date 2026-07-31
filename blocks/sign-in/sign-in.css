@@ -13,13 +13,14 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-wrap: wrap;
   gap: 0.375rem; /* 6px */
   height: 100%;
   padding: 0.625rem; /* 10px */
   border: 0;
   border-radius: 0;
   background-color: var(--secondary-color);
-  color: var(--white-color);
+  color: inherit;
   font-size: var(--font-size-body-s);
   font-family: var(--font-family);
   font-weight: 700;
@@ -44,7 +45,6 @@
   }
 
   .sign-in {
-    height: var(--header-secondary-row-height);
     font-size: 1rem; /* 16px */
   }
 }

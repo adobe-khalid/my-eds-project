@@ -5,6 +5,8 @@
  * without importing each other (circular imports).
  */
 
+import { moveInstrumentation } from '../../scripts/scripts.js';
+
 // single source of truth for the aria-expanded string <-> boolean conversion
 export function isExpanded(el) {
   return el.getAttribute('aria-expanded') === 'true';
@@ -50,9 +52,6 @@ export const labels = {
   closeSearch: 'Close search',
   closeMenu: 'Close menu',
   search: 'Search',
-  signIn: 'Sign in',
-  resumeApplication: 'Resume application',
-  siteSelectorTitle: 'Choose your country or region',
   siteSelectorSearchPlaceholder: 'Start typing the country name',
   opensInNewWindow: 'Opens in a new window',
 };
@@ -72,11 +71,13 @@ const blockItemsCache = new WeakMap();
 
 // reads a repeatable-item block's rows into records, mapping cells to the
 // given field names by position - each record exposes field text, field
-// cells (for image/link fields), the item's first link, and the item itself
-export function readBlockItems(block, fieldNames) {
+// cells (for image/link fields), the item's first link, and the item itself.
+// `skip` drops the block's own leading field rows (e.g. an authored Title)
+// that precede the repeatable items, so they aren't misread as one
+export function readBlockItems(block, fieldNames, skip = 0) {
   if (!block) return [];
   if (blockItemsCache.has(block)) return blockItemsCache.get(block);
-  const items = [...block.children].map((item) => {
+  const items = [...block.children].slice(skip).map((item) => {
     const cells = [...item.children];
     const fields = {};
     const cellByName = {};
@@ -102,9 +103,15 @@ async function openHeaderDrawer(content, label) {
 }
 
 // parses a drawer block's authored items (blocks/sign-in, blocks/resume-application
-// - fields: kind, label, link, badge) into plain objects
-function parseDrawerItems(block) {
-  return readBlockItems(block, ['kind', 'label', 'link', 'badge']).map(({ fields, link }) => {
+// - fields: kind, label, link, badge) into plain objects. `skip` drops the
+// block's own leading Title row (see readBlockItems). Also keeps a
+// reference to each item's own row element and label field element, so
+// buildDrawerAccordion can move their real data-aue-* instrumentation onto
+// the built elements instead of losing it
+export function parseDrawerItems(block, skip = 0) {
+  return readBlockItems(block, ['kind', 'label', 'link', 'badge'], skip).map(({
+    fields, cells, link, item,
+  }) => {
     const kindText = fields.kind.toLowerCase();
     let kind = 'link';
     if (kindText.includes('channel')) kind = 'channel';
@@ -114,6 +121,8 @@ function parseDrawerItems(block) {
       label: fields.label,
       href: link?.getAttribute('href') || '',
       badge: fields.badge,
+      itemEl: item,
+      labelEl: cells.label?.querySelector('[data-aue-prop]') || cells.label,
     };
   });
 }
@@ -121,8 +130,14 @@ function parseDrawerItems(block) {
 // builds a multi-open accordion from a drawer block's parsed items: each
 // "channel" starts a collapsible section, the button/link items after it
 // become that section's CTAs/links. The channel matching activeChannelLabel
-// (case-insensitive) opens by default, else the first one does
-function buildDrawerAccordion(items, activeChannelLabel) {
+// (case-insensitive) opens by default, else the first one does - unless
+// `expandAll` (set by the inline authoring preview, see
+// buildDrawerAuthoringPreview) opens every channel at once, so authors can
+// see/edit everything without expanding each one. Also moves each row's real
+// data-aue-* instrumentation onto the built elements where available (a
+// no-op when there's none, e.g. items/labels with nothing to move), so the
+// preview stays directly editable
+export function buildDrawerAccordion(items, activeChannelLabel, { expandAll = false } = {}) {
   const accordion = document.createElement('div');
   accordion.className = 'nav-drawer-accordion';
   let buttons = null;
@@ -134,10 +149,15 @@ function buildDrawerAccordion(items, activeChannelLabel) {
       (label) => label.trim().toLowerCase() === activeChannelLabel.trim().toLowerCase(),
     );
 
-  const addChannel = (label) => {
-    const open = matchedLabel ? label === matchedLabel : !accordion.children.length;
+  // `channel` is a parsed item ({label, itemEl, labelEl}) for a real
+  // authored channel, or a synthetic {label: ''} for items that appear
+  // before any authored channel
+  const addChannel = (channel) => {
+    const open = expandAll
+      || (matchedLabel ? channel.label === matchedLabel : !accordion.children.length);
     const section = document.createElement('section');
     section.className = 'nav-drawer-channel';
+    if (channel.itemEl) moveInstrumentation(channel.itemEl, section);
     const panelId = nextPopoverId('nav-drawer-panel');
     const toggle = document.createElement('button');
     toggle.type = 'button';
@@ -145,7 +165,9 @@ function buildDrawerAccordion(items, activeChannelLabel) {
     setExpanded(toggle, open);
     toggle.setAttribute('aria-controls', panelId);
     toggle.innerHTML = '<span class="nav-drawer-channel-title"></span><span class="icon-mask nav-drawer-channel-arrow"></span>';
-    toggle.querySelector('.nav-drawer-channel-title').textContent = label;
+    const title = toggle.querySelector('.nav-drawer-channel-title');
+    title.textContent = channel.label;
+    if (channel.labelEl) moveInstrumentation(channel.labelEl, title);
 
     // same CSS grid-rows accordion track as the mega-menu flyout in header.js
     const panel = document.createElement('div');
@@ -169,14 +191,21 @@ function buildDrawerAccordion(items, activeChannelLabel) {
 
   items.forEach((item) => {
     if (item.kind === 'channel') {
-      addChannel(item.label);
+      addChannel(item);
       return;
     }
-    if (!buttons) addChannel(''); // items before any channel get an untitled one
+    if (!buttons) addChannel({ label: '' }); // items before any channel get an untitled one
     const link = document.createElement('a');
     link.href = item.href || '#';
     link.className = item.kind === 'button' ? 'button primary nav-drawer-button' : 'nav-drawer-link';
-    link.textContent = item.label;
+    if (item.itemEl) moveInstrumentation(item.itemEl, link);
+    // its own span (not link.textContent directly) so the item's own
+    // data-aue-resource (on `link`) and the label field's own data-aue-prop
+    // (on this span) never collide on the same element
+    const labelSpan = document.createElement('span');
+    labelSpan.textContent = item.label;
+    if (item.labelEl) moveInstrumentation(item.labelEl, labelSpan);
+    link.append(labelSpan);
     if (item.badge) {
       const badge = document.createElement('span');
       badge.className = 'nav-drawer-badge';
@@ -189,21 +218,40 @@ function buildDrawerAccordion(items, activeChannelLabel) {
   return accordion;
 }
 
+// builds a live, directly-editable preview of a drawer block's accordion,
+// shown inline below the trigger only in Universal Editor's edit mode (see
+// isAuthorEditMode) instead of only reachable by opening the drawer - shared
+// by sign-in and resume-application. `skip` drops the block's own leading
+// Title row (see readBlockItems). Every channel is expanded (expandAll), so
+// authors see/edit all of them at once instead of one at a time
+export function buildDrawerAuthoringPreview(block, activeChannelLabel, skip = 0) {
+  if (!block || !block.children.length) return null;
+  const items = parseDrawerItems(block, skip);
+  const preview = buildDrawerAccordion(items, activeChannelLabel, { expandAll: true });
+  preview.classList.add('nav-drawer-authoring-preview');
+  return preview;
+}
+
 // builds a drawer trigger that opens its authored block's items as a
 // right-side drawer accordion; shared by sign-in and resume-application.
 // Items are parsed immediately, not lazily at click time, since the caller
-// may hide/replace the block's DOM right after this returns.
+// may hide/replace the block's DOM right after this returns. `skip` drops
+// the block's own leading Title row (see readBlockItems); `titleEl`, if
+// given, is that row's own data-aue-prop element, moved onto the trigger's
+// rendered label so the title stays directly editable too
 export function decorateDrawerTrigger(block, {
-  className, icon, label, activeChannelLabel,
+  className, icon, label, activeChannelLabel, skip = 0, titleEl,
 }) {
   if (!block || !block.children.length) return null;
-  const items = parseDrawerItems(block);
+  const items = parseDrawerItems(block, skip);
   const trigger = document.createElement('button');
   trigger.type = 'button';
   trigger.className = className;
   trigger.setAttribute('aria-haspopup', 'dialog');
   trigger.innerHTML = `<span class="icon-mask ${icon}"></span><span class="${className}-label"></span>`;
-  trigger.querySelector(`.${className}-label`).textContent = label;
+  const labelEl = trigger.querySelector(`.${className}-label`);
+  labelEl.textContent = label;
+  if (titleEl) moveInstrumentation(titleEl, labelEl);
   trigger.addEventListener('click', () => {
     openHeaderDrawer(buildDrawerAccordion(items, activeChannelLabel), label);
   });

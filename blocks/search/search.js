@@ -7,6 +7,7 @@
 import {
   isExpanded, setExpanded, nextPopoverId, labels,
 } from '../header/header-commons.js';
+import { isAuthorEditMode } from '../../scripts/utils/sb-decorators.js';
 
 // self-decorates, then is read again by header.js for placement - cache per
 // block so the second call doesn't re-read block.children, now including
@@ -83,9 +84,11 @@ export function decorateSearch(block) {
 export default function decorate(block) {
   const built = decorateSearch(block);
   if (!built) return;
-  // built is a fresh widget derived from the authored field values (not the
-  // original elements) - keep the authored fields in the DOM (just hidden)
-  // instead of destroying them, so their instrumentation survives
-  [...block.children].forEach((child) => { child.hidden = true; });
+  // built is a fresh widget derived from the authored field values, not the
+  // original elements. Keep the fields in the DOM always; only hide them
+  // outside authoring, so authors can still see/edit them directly
+  if (!isAuthorEditMode()) {
+    [...block.children].forEach((child) => { child.hidden = true; });
+  }
   block.append(built);
 }

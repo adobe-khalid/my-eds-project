@@ -12,6 +12,8 @@ import { decorateButtons, decorateMain } from './scripts.js';
 
 let promiseChanges$ = Promise.resolve();
 
+window.hlx.runmode = 'author';
+
 async function applyChanges(event) {
   await promiseChanges$;
 

@@ -346,6 +346,7 @@
                 "resourceType": "core/franklin/components/block/v1/block",
                 "template": {
                   "name": "Resume Application",
+                  "model": "resume-application",
                   "filter": "resume-application"
                 }
               }
@@ -391,6 +392,7 @@
                 "resourceType": "core/franklin/components/block/v1/block",
                 "template": {
                   "name": "Sign In",
+                  "model": "sign-in",
                   "filter": "sign-in"
                 }
               }
@@ -421,6 +423,7 @@
                 "resourceType": "core/franklin/components/block/v1/block",
                 "template": {
                   "name": "Site Selector",
+                  "model": "site-selector",
                   "filter": "site-selector"
                 }
               }

@@ -7,24 +7,41 @@
  * renders correctly as the standard drawer on its own.
  */
 
-import { decorateDrawerTrigger, labels } from '../header/header-commons.js';
+import {
+  decorateDrawerTrigger, buildDrawerAuthoringPreview,
+} from '../header/header-commons.js';
 import { openCountryPicker } from '../site-selector/site-selector.js';
+import { isAuthorEditMode } from '../../scripts/utils/sb-decorators.js';
+import { moveInstrumentation } from '../../scripts/scripts.js';
+
+// the block's own authored Title field (see _sign-in.json) always renders as
+// the first row, ahead of the repeatable sign-in-item rows it also accepts.
+// Keeps the row's own data-aue-prop element so its real instrumentation can
+// move onto wherever the title text ends up being rendered
+function parseSignInTitle(block) {
+  const row = block?.children[0];
+  return {
+    text: row?.textContent.trim() || 'Sign in',
+    titleEl: row && (row.querySelector('[data-aue-prop]') || row),
+  };
+}
 
 // standard sites get the drawer accordion of channel/login links (see
 // decorateDrawerTrigger); the SBG multi-market site (opted in via
 // showCountrySelectorSignIn) instead opens the country picker as a drawer
 export function decorateSignIn(signInBlock, siteSelectorRegions, {
-  useCountrySelector, activeChannelLabel,
+  useCountrySelector, activeChannelLabel, siteSelectorTitle,
 } = {}) {
   const hasCountries = useCountrySelector
     && siteSelectorRegions.some((region) => region.countries.length);
+  const { text: label, titleEl } = parseSignInTitle(signInBlock);
 
   // fall back to the standard drawer whenever the country-selector variant
   // can't be built (not opted in, or no site-selector content authored), so
   // Sign In never silently disappears
   if (!hasCountries) {
     return decorateDrawerTrigger(signInBlock, {
-      className: 'sign-in', icon: 'icon-lock-closed', label: labels.signIn, activeChannelLabel,
+      className: 'sign-in', icon: 'icon-lock-closed', label, activeChannelLabel, skip: 1, titleEl,
     });
   }
 
@@ -33,8 +50,10 @@ export function decorateSignIn(signInBlock, siteSelectorRegions, {
   trigger.className = 'sign-in';
   trigger.setAttribute('aria-haspopup', 'dialog');
   trigger.innerHTML = '<span class="icon-mask icon-lock-closed"></span><span class="sign-in-label"></span>';
-  trigger.querySelector('.sign-in-label').textContent = labels.signIn;
-  trigger.addEventListener('click', () => openCountryPicker(siteSelectorRegions, {
+  const labelEl = trigger.querySelector('.sign-in-label');
+  labelEl.textContent = label;
+  if (titleEl) moveInstrumentation(titleEl, labelEl);
+  trigger.addEventListener('click', () => openCountryPicker(siteSelectorRegions, siteSelectorTitle, {
     direction: 'right',
     classes: ['header-drawer', 'site-selector-modal'],
   }));
@@ -44,10 +63,13 @@ export function decorateSignIn(signInBlock, siteSelectorRegions, {
 export default function decorate(block) {
   const built = decorateSignIn(block, []);
   if (!built) return;
-  // the drawer trigger collapses every authored sign-in-item into one
-  // button - replaceChildren would discard each item's data-aue-resource
-  // and make Universal Editor lose track of them, so keep the authored
-  // items in the DOM (just hidden) instead of destroying them
-  [...block.children].forEach((child) => { child.hidden = true; });
+  const rows = [...block.children];
+  // while authoring, this moves each row's real instrumentation onto itself
+  // first (see buildDrawerAuthoringPreview), so nothing editable is lost by
+  // hiding the now-redundant rows below - just relocated. skip: 1 drops the
+  // block's own Title row, already reflected in the trigger's own label
+  const preview = isAuthorEditMode() ? buildDrawerAuthoringPreview(block, undefined, 1) : null;
+  rows.forEach((row) => { row.hidden = true; });
   block.append(built);
+  if (preview) block.append(preview);
 }

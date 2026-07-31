@@ -872,19 +872,33 @@ main .modal dialog.header-drawer {
   }
 }
 
-.header-drawer .nav-drawer-accordion {
+/*
+ * Drawer accordion: opened by Sign In/Resume Application as a right-side
+ * .header-drawer, or shown inline as a live authoring preview (see
+ * buildDrawerAuthoringPreview in header-commons.js) - bare classes so both
+ * contexts share one look.
+ */
+.nav-drawer-accordion {
   display: flex;
   flex-direction: column;
+  width: 100%;
+  background-color: var(--white-color);
+}
+
+/* Author Edit Mode */
+.adobe-ue-edit .nav-drawer-accordion {
+  padding: 0.75rem; /* 12px */
+  border: 0.0625rem solid var(--pale-grey-50-color); /* 1px */
 }
 
 /* Figma omits this divider for whichever channel is currently open - its
    own expanded panel (margin-bottom: 20px below) already provides the
    visual separation, so a line right under it would look like a double edge */
-.header-drawer .nav-drawer-channel:not(:has(> .nav-drawer-channel-toggle[aria-expanded='true'])) {
+.nav-drawer-channel:not(:has(> .nav-drawer-channel-toggle[aria-expanded='true'])) {
   border-bottom: 0.0625rem solid var(--pale-grey-50-color); /* 1px */
 }
 
-.header-drawer .nav-drawer-channel-toggle {
+.nav-drawer-channel-toggle {
   display: flex;
   align-items: center;
   gap: 0.625rem; /* 10px */
@@ -899,40 +913,40 @@ main .modal dialog.header-drawer {
   cursor: pointer;
 }
 
-.header-drawer .nav-drawer-channel-title {
+.nav-drawer-channel-title {
   flex: 1 0 0;
 }
 
-.header-drawer .nav-drawer-channel-arrow {
+.nav-drawer-channel-arrow {
   width: 1.5rem; /* 24px */
   height: 1.5rem; /* 24px */
   transition: transform 0.2s ease;
 }
 
-.header-drawer .nav-drawer-channel-arrow::after {
+.nav-drawer-channel-arrow::after {
   mask-image: url('/icons/icn_arrow_solid_down.svg');
   background-color: var(--secondary-color);
 }
 
-.header-drawer .nav-drawer-channel-toggle[aria-expanded='true'] .nav-drawer-channel-arrow {
+.nav-drawer-channel-toggle[aria-expanded='true'] .nav-drawer-channel-arrow {
   transform: rotate(180deg);
 }
 
 /* same CSS grid 0fr->1fr row-track technique as .nav-accordion-panel above -
    `margin-bottom` only applies once expanded */
-.header-drawer .nav-drawer-channel-panel {
+.nav-drawer-channel-panel {
   display: grid;
   grid-template-rows: 0fr;
   overflow: hidden;
   transition: grid-template-rows 0.25s ease, margin-bottom 0.25s ease;
 }
 
-.header-drawer .nav-drawer-channel-toggle[aria-expanded='true'] + .nav-drawer-channel-panel {
+.nav-drawer-channel-toggle[aria-expanded='true'] + .nav-drawer-channel-panel {
   grid-template-rows: 1fr;
   margin-bottom: 1.25rem; /* 20px */
 }
 
-.header-drawer .nav-drawer-channel-panel-content {
+.nav-drawer-channel-panel-content {
   display: flex;
   flex-direction: column;
   gap: 0.9375rem; /* 15px */
@@ -943,34 +957,34 @@ main .modal dialog.header-drawer {
   transition: padding-block 0.25s ease;
 }
 
-.header-drawer .nav-drawer-channel-toggle[aria-expanded='true'] + .nav-drawer-channel-panel .nav-drawer-channel-panel-content {
+.nav-drawer-channel-toggle[aria-expanded='true'] + .nav-drawer-channel-panel .nav-drawer-channel-panel-content {
   padding-block: 0.9375rem; /* 15px */
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .header-drawer .nav-drawer-channel-panel {
+  .nav-drawer-channel-panel {
     transition: none;
   }
 }
 
-.header-drawer .nav-drawer-buttons,
-.header-drawer .nav-drawer-links {
+.nav-drawer-buttons,
+.nav-drawer-links {
   display: flex;
   flex-direction: column;
   gap: 0.9375rem; /* 15px */
 }
 
-.header-drawer .nav-drawer-buttons:empty,
-.header-drawer .nav-drawer-links:empty {
+.nav-drawer-buttons:empty,
+.nav-drawer-links:empty {
   display: none;
 }
 
-.header-drawer .nav-drawer-button {
+.nav-drawer-button {
   width: 100%;
   max-width: none;
 }
 
-.header-drawer .nav-drawer-link {
+.nav-drawer-link {
   display: inline-flex;
   align-items: center;
   gap: 0.625rem; /* 10px */
@@ -979,7 +993,7 @@ main .modal dialog.header-drawer {
   color: var(--secondary-color);
 }
 
-.header-drawer .nav-drawer-badge {
+.nav-drawer-badge {
   display: inline-flex;
   align-items: center;
   padding: 0.3125rem; /* 5px */

@@ -10,6 +10,8 @@
 import {
   isExpanded, setExpanded, nextPopoverId, readBlockItems, labels,
 } from '../header/header-commons.js';
+import { isAuthorEditMode } from '../../scripts/utils/sb-decorators.js';
+import { moveInstrumentation } from '../../scripts/scripts.js';
 
 // normalizes a reference (asset) field cell into an <img> - local media
 // renders as an <img>, an external DAM asset as an <a> to the asset URL
@@ -37,16 +39,36 @@ function cloneFlag(img) {
   return clone;
 }
 
+// the block's own authored Title field (see _site-selector.json) always
+// renders as the first row, ahead of the repeatable Region/Country rows it
+// also accepts. Keeps the row's own data-aue-prop element so its real
+// instrumentation can move onto wherever the title text ends up being
+// rendered (buildSiteSelectorPanel's heading)
+export function parseSiteSelectorTitle(block) {
+  const row = block?.children[0];
+  return {
+    text: row?.textContent.trim() || 'Choose your country or region',
+    titleEl: row && (row.querySelector('[data-aue-prop]') || row),
+  };
+}
+
 // parses the authored site-selector block into the country picker's data.
 // The markup doesn't carry the component type, so a "Region" heading (text
 // only) and a "Country" (link and/or flag) are told apart structurally, and
-// each country attaches to the most recent region
+// each country attaches to the most recent region. Also keeps a reference to
+// each row's own item element and label field element, so the authoring
+// preview (see buildSiteSelectorPanel's `instrument` option) can move their
+// real data-aue-* instrumentation onto the built elements instead of losing
+// it. `skip: 1` drops the block's own leading Title row
 export function parseSiteSelector(block) {
   const regions = [];
   let current = null;
-  readBlockItems(block, ['label', 'flag', 'link']).forEach(({ fields, cells, item }) => {
+  readBlockItems(block, ['label', 'flag', 'link'], 1).forEach(({ fields, cells, item }) => {
+    const labelEl = cells.label?.querySelector('[data-aue-prop]') || cells.label;
     if (!item.querySelector('a, img, picture')) {
-      current = { name: fields.label, countries: [] };
+      current = {
+        name: fields.label, countries: [], itemEl: item, labelEl,
+      };
       regions.push(current);
       return;
     }
@@ -58,6 +80,8 @@ export function parseSiteSelector(block) {
       label: fields.label,
       href: cells.link?.querySelector('a')?.getAttribute('href') || '#',
       flag: flagImage(cells.flag),
+      itemEl: item,
+      labelEl,
     });
   });
   return regions;
@@ -65,15 +89,19 @@ export function parseSiteSelector(block) {
 
 // builds the country-picker panel: a title, a live-filtering search box, and
 // one grid of countries per region - typing filters by name and hides
-// regions that end up empty, showing a status message when nothing matches
-function buildSiteSelectorPanel(regions, { title, searchPlaceholder }) {
+// regions that end up empty, showing a status message when nothing matches.
+// `instrument`, used only for the inline authoring preview (see decorate()),
+// moves each row's real data-aue-* instrumentation onto the built elements
+// instead of cloning/stripping it, so the preview stays directly editable
+function buildSiteSelectorPanel(regions, { title, searchPlaceholder, instrument = false }) {
   const panel = document.createElement('div');
   panel.className = 'site-selector-panel';
 
   const heading = document.createElement('h2');
   heading.className = 'site-selector-title';
   heading.id = nextPopoverId('site-selector-title');
-  heading.textContent = title;
+  heading.textContent = title.text;
+  if (title.titleEl) moveInstrumentation(title.titleEl, heading);
 
   const search = document.createElement('div');
   search.className = 'site-selector-search';
@@ -85,7 +113,9 @@ function buildSiteSelectorPanel(regions, { title, searchPlaceholder }) {
   input.className = 'site-selector-search-input';
   input.placeholder = searchPlaceholder;
   input.setAttribute('aria-label', searchPlaceholder);
-  input.autofocus = true;
+  // only for the modal/drawer popup, where focusing it on open is expected -
+  // the instrumented preview sits inline in the page and must not steal focus
+  if (!instrument) input.autofocus = true;
   search.append(input);
 
   const regionsWrap = document.createElement('div');
@@ -94,10 +124,12 @@ function buildSiteSelectorPanel(regions, { title, searchPlaceholder }) {
     if (!region.countries.length) return;
     const section = document.createElement('section');
     section.className = 'site-selector-region';
+    if (instrument && region.itemEl) moveInstrumentation(region.itemEl, section);
     if (region.name) {
       const regionTitle = document.createElement('h3');
       regionTitle.className = 'site-selector-region-title';
       regionTitle.textContent = region.name;
+      if (instrument && region.labelEl) moveInstrumentation(region.labelEl, regionTitle);
       section.append(regionTitle);
     }
     const list = document.createElement('ul');
@@ -106,13 +138,16 @@ function buildSiteSelectorPanel(regions, { title, searchPlaceholder }) {
       const li = document.createElement('li');
       li.className = 'site-selector-country';
       li.dataset.name = country.label.toLowerCase();
+      if (instrument && country.itemEl) moveInstrumentation(country.itemEl, li);
       const link = document.createElement('a');
       link.className = 'site-selector-country-link';
       link.href = country.href;
       link.target = '_blank';
       link.rel = 'noopener';
       if (country.flag) {
-        const flag = cloneFlag(country.flag);
+        // instrumenting reuses the real, still-editable <img> directly
+        // (moving it here, not cloning) instead of a decorative copy
+        const flag = instrument ? country.flag : cloneFlag(country.flag);
         flag.className = 'site-selector-flag';
         flag.alt = ''; // decorative - the country name text is the link's label
         link.append(flag);
@@ -120,6 +155,7 @@ function buildSiteSelectorPanel(regions, { title, searchPlaceholder }) {
       const name = document.createElement('span');
       name.className = 'site-selector-country-name';
       name.textContent = country.label;
+      if (instrument && country.labelEl) moveInstrumentation(country.labelEl, name);
       link.append(name);
       li.append(link);
       list.append(li);
@@ -158,10 +194,10 @@ function buildSiteSelectorPanel(regions, { title, searchPlaceholder }) {
 // Selector opens it as a full-width modal; the SBG Sign In "country
 // selector" variant reuses the same panel as a right-side .header-drawer -
 // both share this builder, differing only in `modalOptions`.
-export async function openCountryPicker(regions, modalOptions) {
+export async function openCountryPicker(regions, title, modalOptions) {
   const { openModal } = await import(`${window.hlx.codeBasePath}/blocks/modal/modal.js`);
   const panel = buildSiteSelectorPanel(regions, {
-    title: labels.siteSelectorTitle,
+    title,
     searchPlaceholder: labels.siteSelectorSearchPlaceholder,
   });
   openModal({
@@ -173,7 +209,7 @@ export async function openCountryPicker(regions, modalOptions) {
 
 // builds the header's site-selector trigger showing the current (first
 // authored) country's flag + name, opening the country-picker modal on click
-export function buildSiteSelectorTrigger(regions) {
+export function buildSiteSelectorTrigger(regions, title) {
   const [current] = regions.flatMap((region) => region.countries);
   if (!current) return null;
 
@@ -205,7 +241,7 @@ export function buildSiteSelectorTrigger(regions) {
   chevron.className = 'icon-mask icon-arrow-solid-down';
   chevron.setAttribute('aria-hidden', 'true');
   trigger.append(label, chevron);
-  trigger.addEventListener('click', () => openCountryPicker(regions, {
+  trigger.addEventListener('click', () => openCountryPicker(regions, title, {
     direction: 'top',
     size: 'full-width',
     classes: ['site-selector-modal'],
@@ -286,14 +322,31 @@ export function decorateSelector(list, { placeholder = false } = {}) {
 
 export default function decorate(block) {
   const regions = parseSiteSelector(block);
-  const built = buildSiteSelectorTrigger(regions);
+  const title = parseSiteSelectorTitle(block);
+  const built = buildSiteSelectorTrigger(regions, title);
   if (!built) return;
-  // many authored region/country rows collapse into this one trigger, so
-  // there's no 1:1 element to moveInstrumentation() onto - instead of
-  // replaceChildren (which would discard every row's data-aue-resource and
-  // make Universal Editor lose track of them entirely, the "region and
-  // country both disappear" symptom), keep the authored rows in the DOM,
-  // just visually hidden, so they stay selectable/editable/reorderable
-  [...block.children].forEach((child) => { child.hidden = true; });
+  const rows = [...block.children];
+  let preview;
+
+  if (isAuthorEditMode()) {
+    // reuse the exact picker panel as a live preview of what's authored,
+    // directly editable in place (see the `instrument` option), so authors
+    // can see and edit every region/country without opening the modal
+    preview = buildSiteSelectorPanel(regions, {
+      title,
+      searchPlaceholder: labels.siteSelectorSearchPlaceholder,
+      instrument: true,
+    });
+    preview.classList.add('site-selector-authoring-preview');
+  }
+
+  // the trigger collapses every authored region/country row into itself, so
+  // there's no 1:1 element to moveInstrumentation() onto for it - hide the
+  // now-redundant rows instead of destroying them (replaceChildren would
+  // discard their data-aue-resource). While authoring, `preview` above
+  // already moved each row's real instrumentation onto itself first, so
+  // nothing editable is actually lost, just relocated
+  rows.forEach((row) => { row.hidden = true; });
   block.append(built);
+  if (preview) block.append(preview);
 }

@@ -6,7 +6,9 @@ import {
   isExpanded, setExpanded, nextPopoverId, appendLabelWithIcon, labels, resolveLabels,
 } from './header-commons.js';
 import { decorateBrand } from '../brand/brand.js';
-import { parseSiteSelector, buildSiteSelectorTrigger } from '../site-selector/site-selector.js';
+import {
+  parseSiteSelector, parseSiteSelectorTitle, buildSiteSelectorTrigger,
+} from '../site-selector/site-selector.js';
 import { buildLanguageSelector } from '../language-selector/language-selector.js';
 import { decorateSignIn } from '../sign-in/sign-in.js';
 import { decorateResumeApplication } from '../resume-application/resume-application.js';
@@ -701,13 +703,13 @@ function buildMobileDrilldown(primaryNavClone, secondaryNavSection, drillOverlay
 
 // builds the site + language selector container; the language selector only
 // renders for the "language-selector" header variant (see decorate())
-function decorateSiteSelector(siteSelectorRegions, languageBlock, {
+function decorateSiteSelector(siteSelectorRegions, siteSelectorTitle, languageBlock, {
   includeLanguage = false,
 } = {}) {
   const container = document.createElement('div');
   container.className = 'nav-tools-selectors';
 
-  const site = buildSiteSelectorTrigger(siteSelectorRegions);
+  const site = buildSiteSelectorTrigger(siteSelectorRegions, siteSelectorTitle);
   if (site) container.append(site);
 
   if (includeLanguage) {
@@ -767,6 +769,7 @@ export default async function decorate(block) {
   // decorateSignIn (SBG's country-selector variant), so the block is only
   // ever read once regardless of how many places reuse its country data
   const siteSelectorRegions = parseSiteSelector(siteSelectorBlock);
+  const siteSelectorTitle = parseSiteSelectorTitle(siteSelectorBlock);
   const languageSelectorBlock = nav.querySelector('.language-selector');
   const signInBlock = nav.querySelector('.sign-in');
   const searchBlock = nav.querySelector('.search');
@@ -811,9 +814,12 @@ export default async function decorate(block) {
   }
 
   primaryRowInner.append(mobileDrilldown);
-  primaryRowInner.append(decorateSiteSelector(siteSelectorRegions, languageSelectorBlock, {
-    includeLanguage: showLanguageSelector,
-  }));
+  primaryRowInner.append(decorateSiteSelector(
+    siteSelectorRegions,
+    siteSelectorTitle,
+    languageSelectorBlock,
+    { includeLanguage: showLanguageSelector },
+  ));
   nav.append(primaryRow);
 
   const secondaryRow = document.createElement('div');
@@ -834,6 +840,7 @@ export default async function decorate(block) {
   const signInCta = decorateSignIn(signInBlock, siteSelectorRegions, {
     useCountrySelector: showCountrySelectorSignIn,
     activeChannelLabel: getActivePrimaryLabel(primaryNavSection),
+    siteSelectorTitle,
   });
   const resumeApplicationCta = decorateResumeApplication(resumeApplicationBlock);
   if (searchCta) tools.append(searchCta);

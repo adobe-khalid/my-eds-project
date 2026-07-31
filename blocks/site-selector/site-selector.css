@@ -1,8 +1,11 @@
 /*
- * Site selector trigger + country-picker modal. Trigger selectors are scoped
+ * Site selector trigger + country-picker panel. Trigger selectors are scoped
  * to `.site-selector`, not `header nav`, so the block styles itself wherever
- * placed; the modal appends under <main> (.site-selector-modal). The
- * .language-selector overrides live in blocks/language-selector.
+ * placed. The panel is used both inside the .site-selector-modal dialog and
+ * (in Universal Editor edit mode) inline as a read-only authoring preview -
+ * see decorate() in site-selector.js - so its classes are bare, not scoped
+ * to `.site-selector-modal`. The .language-selector overrides live in
+ * blocks/language-selector.
  */
 
 .site-selector {
@@ -51,8 +54,8 @@
   height: 1.5rem; /* 24px */
 }
 
-/* current-country flag on the trigger; the picker itself opens as a modal,
-   see .site-selector-modal further down */
+/* bare, reused as-is by the trigger's flag and the panel's country flags
+   (both in the modal and the inline authoring preview) */
 .site-selector-flag {
   width: 1.875rem; /* 30px */
   height: 1.875rem; /* 30px */
@@ -91,18 +94,19 @@
 }
 
 /*
- * Country picker, opened as a full-width modal by .site-selector-trigger, or
- * reused as a .header-drawer by the SBG Sign In variant (decorateSignIn).
- * The modal appends to <main>, so these rules sit at base scope.
+ * Country picker panel: opened as a full-width modal by .site-selector-trigger,
+ * reused as a .header-drawer by the SBG Sign In variant (decorateSignIn), or
+ * shown inline as a read-only authoring preview (see decorate() in
+ * site-selector.js) - bare classes so all three contexts share one look.
  */
-.site-selector-modal .site-selector-panel {
+.site-selector-panel {
   display: flex;
   flex-direction: column;
   gap: 1.875rem; /* 30px */
   padding-bottom: 1.875rem; /* 30px */
 }
 
-.site-selector-modal .site-selector-title {
+.site-selector-title {
   margin: 0;
   text-align: center;
   font-size: 1.5rem; /* 24px */
@@ -110,7 +114,7 @@
   color: var(--medium-grey-color);
 }
 
-.site-selector-modal .site-selector-search {
+.site-selector-search {
   display: flex;
   align-items: center;
   gap: 0.9375rem; /* 15px */
@@ -119,7 +123,7 @@
   border-radius: var(--border-radius-sm);
 }
 
-.site-selector-modal .site-selector-search-icon {
+.site-selector-search-icon {
   width: 1.0938rem; /* 17.5px */
   height: 1.0938rem; /* 17.5px */
   flex-shrink: 0;
@@ -127,7 +131,7 @@
   mask: url("/icons/search-filled.svg") center / contain no-repeat;
 }
 
-.site-selector-modal .site-selector-search-input {
+.site-selector-search-input {
   flex: 1;
   min-width: 0;
   border: 0;
@@ -141,45 +145,45 @@
 /* the wrapper's :focus-within outline below is this input's only focus
    indicator - without suppressing the input's own native ring too, both
    show at once */
-.site-selector-modal .site-selector-search-input:focus {
+.site-selector-search-input:focus {
   outline: none;
 }
 
 /* visible focus indicator on the whole search bar (the input itself has no
    border of its own to outline against) - WCAG 2.4.7 Focus Visible */
-.site-selector-modal .site-selector-search:focus-within {
+.site-selector-search:focus-within {
   outline: 0.125rem solid var(--secondary-color); /* 2px */
   outline-offset: 0.125rem; /* 2px */
 }
 
-.site-selector-modal .site-selector-search-input::placeholder {
+.site-selector-search-input::placeholder {
   color: var(--light-grey-color);
 }
 
-.site-selector-modal .site-selector-regions {
+.site-selector-regions {
   display: flex;
   flex-direction: column;
   gap: 2.1875rem; /* 35px */
 }
 
-.site-selector-modal .site-selector-region {
+.site-selector-region {
   display: flex;
   flex-direction: column;
   gap: 1.25rem; /* 20px */
 }
 
-.site-selector-modal .site-selector-region[hidden] {
+.site-selector-region[hidden] {
   display: none;
 }
 
-.site-selector-modal .site-selector-region-title {
+.site-selector-region-title {
   margin: 0;
   font-size: 1.25rem; /* 20px */
   font-weight: 400;
   color: var(--light-grey-color);
 }
 
-.site-selector-modal .site-selector-countries {
+.site-selector-countries {
   display: grid;
   grid-template-columns: 1fr;
   gap: 1.875rem 1.25rem; /* 30px, 20px */
@@ -195,21 +199,21 @@
   grid-template-columns: 1fr;
 }
 
-/* cancels styles.css's global `ul li` margin/`::before` marker - not a
-   descendant of `header nav`, so needs its own override */
-.site-selector-modal .site-selector-country {
+/* cancels styles.css's global `ul li` margin/`::before` marker - this list
+   isn't necessarily a descendant of `header nav`, so it needs its own */
+.site-selector-country {
   margin: 0;
 }
 
-.site-selector-modal .site-selector-country::before {
+.site-selector-country::before {
   content: none;
 }
 
-.site-selector-modal .site-selector-country[hidden] {
+.site-selector-country[hidden] {
   display: none;
 }
 
-.site-selector-modal .site-selector-country-link {
+.site-selector-country-link {
   display: flex;
   align-items: center;
   gap: 0.3125rem; /* 5px */
@@ -218,39 +222,41 @@
   text-decoration: none;
 }
 
-.site-selector-modal .site-selector-country-link:hover .site-selector-country-name {
+.site-selector-country-link:hover .site-selector-country-name {
   text-decoration: underline;
 }
 
-.site-selector-modal .site-selector-flag {
-  width: 1.875rem; /* 30px */
-  height: 1.875rem; /* 30px */
-  border-radius: 50%;
-  object-fit: cover;
-  flex-shrink: 0;
-}
-
-.site-selector-modal .site-selector-no-results {
+.site-selector-no-results {
   margin: 0;
   color: var(--light-grey-color);
 }
 
-.site-selector-modal .site-selector-no-results[hidden] {
+.site-selector-no-results[hidden] {
   display: none;
 }
 
 @media (width >= 768px) {
-  .site-selector-modal .site-selector-countries {
+  .site-selector-countries {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
 @media (width >= 1024px) {
-  .site-selector-modal .site-selector-title {
+  .site-selector-title {
     font-size: 1.75rem; /* 28px */
   }
 
-  .site-selector-modal .site-selector-countries {
+  .site-selector-countries {
     grid-template-columns: repeat(6, 1fr);
   }
+}
+
+/* authoring only: shown below the live trigger instead of opening the modal
+   (see decorate() in site-selector.js) - a bit of breathing room + a border
+   to read as a distinct preview area, not part of the trigger itself */
+.site-selector-authoring-preview {
+  margin-top: 0.625rem; /* 10px */
+  padding: 0.625rem; /* 10px */
+  border: 0.0625rem dashed var(--pale-grey-50-color); /* 1px */
+  border-radius: var(--border-radius-sm);
 }

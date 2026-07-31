@@ -8,6 +8,7 @@
 
 import { readBlockItems } from '../header/header-commons.js';
 import { decorateSelector } from '../site-selector/site-selector.js';
+import { isAuthorEditMode } from '../../scripts/utils/sb-decorators.js';
 
 // converts an authored language-selector block into the <ul> of options
 // decorateSelector expects (first item = active)
@@ -36,9 +37,11 @@ export default function decorate(block) {
   const built = buildLanguageSelector(block);
   if (!built) return;
   // the dropdown collapses every authored language-selector-item into one
-  // trigger - replaceChildren would discard each item's data-aue-resource
-  // and make Universal Editor lose track of them, so keep the authored
-  // items in the DOM (just hidden) instead of destroying them
-  [...block.children].forEach((child) => { child.hidden = true; });
+  // trigger - replaceChildren would discard each item's data-aue-resource.
+  // Keep the items in the DOM always; only hide them outside authoring, so
+  // authors can still see/edit every item directly below the trigger
+  if (!isAuthorEditMode()) {
+    [...block.children].forEach((child) => { child.hidden = true; });
+  }
   block.append(built);
 }

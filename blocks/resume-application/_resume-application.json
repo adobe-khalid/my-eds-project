@@ -9,6 +9,7 @@
             "resourceType": "core/franklin/components/block/v1/block",
             "template": {
               "name": "Resume Application",
+              "model": "resume-application",
               "filter": "resume-application"
             }
           }
@@ -32,6 +33,18 @@
     }
   ],
   "models": [
+    {
+      "id": "resume-application",
+      "fields": [
+        {
+          "component": "text",
+          "name": "title",
+          "label": "Title",
+          "value": "Resume application",
+          "valueType": "string"
+        }
+      ]
+    },
     {
       "id": "resume-application-item",
       "fields": [

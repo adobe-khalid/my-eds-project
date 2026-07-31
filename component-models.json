@@ -775,6 +775,18 @@
     ]
   },
   {
+    "id": "resume-application",
+    "fields": [
+      {
+        "component": "text",
+        "name": "title",
+        "label": "Title",
+        "value": "Resume application",
+        "valueType": "string"
+      }
+    ]
+  },
+  {
     "id": "resume-application-item",
     "fields": [
       {
@@ -836,6 +848,18 @@
     ]
   },
   {
+    "id": "sign-in",
+    "fields": [
+      {
+        "component": "text",
+        "name": "title",
+        "label": "Title",
+        "value": "Sign in",
+        "valueType": "string"
+      }
+    ]
+  },
+  {
     "id": "sign-in-item",
     "fields": [
       {
@@ -874,6 +898,18 @@
         "component": "text",
         "name": "badge",
         "label": "Badge (optional, e.g. New)",
+        "valueType": "string"
+      }
+    ]
+  },
+  {
+    "id": "site-selector",
+    "fields": [
+      {
+        "component": "text",
+        "name": "title",
+        "label": "Title",
+        "value": "Choose your country or region",
         "valueType": "string"
       }
     ]
