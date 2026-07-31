@@ -1,24 +1,18 @@
 /**
  * Sign In is an authorable header block: it decorates itself (default export)
  * into a drawer trigger, per the standard EDS block contract. Items flagged
- * as a channel heading start a new category (e.g. Personal, Business); the
- * items after render as its links. It's normally authored in the nav fragment
- * (Universal Editor), where blocks/header/header.js additionally calls the
- * named `decorateSignIn` export directly with header-only context (the
- * site-selector's shared country data, for the SBG "country selector"
- * variant, and the active nav channel to open by default) - but the block
- * also renders correctly (as the standard drawer variant) if authored/
- * previewed on its own.
+ * as a channel heading start a new category; the items after render as its
+ * links. header.js calls `decorateSignIn` directly with header-only context
+ * (site-selector's country data, active nav channel), but the block also
+ * renders correctly as the standard drawer on its own.
  */
 
 import { decorateDrawerTrigger, labels } from '../header/header-commons.js';
 import { openCountryPicker } from '../site-selector/site-selector.js';
 
-// builds the header's Sign In trigger. Standard sites get the drawer
-// accordion of channel/login links (see decorateDrawerTrigger); the SBG
-// multi-market site (opted in via the showCountrySelectorSignIn page
-// metadata) instead opens the country-picker as a right-side drawer (see
-// openCountryPicker) - the Sign In epic's "country selector" variant
+// standard sites get the drawer accordion of channel/login links (see
+// decorateDrawerTrigger); the SBG multi-market site (opted in via
+// showCountrySelectorSignIn) instead opens the country picker as a drawer
 export function decorateSignIn(signInBlock, siteSelectorRegions, {
   useCountrySelector, activeChannelLabel,
 } = {}) {
@@ -49,5 +43,11 @@ export function decorateSignIn(signInBlock, siteSelectorRegions, {
 
 export default function decorate(block) {
   const built = decorateSignIn(block, []);
-  if (built) block.replaceChildren(built);
+  if (!built) return;
+  // the drawer trigger collapses every authored sign-in-item into one
+  // button - replaceChildren would discard each item's data-aue-resource
+  // and make Universal Editor lose track of them, so keep the authored
+  // items in the DOM (just hidden) instead of destroying them
+  [...block.children].forEach((child) => { child.hidden = true; });
+  block.append(built);
 }

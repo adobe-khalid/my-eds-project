@@ -1,12 +1,8 @@
 /*
- * Site selector trigger + country-picker modal styles (blocks/site-selector).
- * The trigger is rendered into the header by blocks/header/header.js
- * (buildSiteSelectorTrigger); the country picker opens via the modal block and
- * is reused by the SBG Sign In country-selector variant. Trigger selectors are
- * scoped to the `.site-selector` block class, not `header nav`, so the block
- * styles itself wherever it's placed; the modal appends under <main> and
- * already sits at base scope (.site-selector-modal). The .language-selector
- * overrides live in blocks/language-selector.
+ * Site selector trigger + country-picker modal. Trigger selectors are scoped
+ * to `.site-selector`, not `header nav`, so the block styles itself wherever
+ * placed; the modal appends under <main> (.site-selector-modal). The
+ * .language-selector overrides live in blocks/language-selector.
  */
 
 .site-selector {
@@ -95,11 +91,9 @@
 }
 
 /*
- * Site selector country picker, opened by .site-selector-trigger as a
- * full-width modal (see buildSiteSelectorTrigger) - the same content is reused
- * by the SBG Sign In "country selector" variant, opened as a .header-drawer
- * instead (see decorateSignIn). The modal block appends the dialog to <main>,
- * so these rules sit at base scope, not under `header nav`.
+ * Country picker, opened as a full-width modal by .site-selector-trigger, or
+ * reused as a .header-drawer by the SBG Sign In variant (decorateSignIn).
+ * The modal appends to <main>, so these rules sit at base scope.
  */
 .site-selector-modal .site-selector-panel {
   display: flex;
@@ -194,18 +188,15 @@
   list-style: none;
 }
 
-/* the SBG Sign In country-selector variant reuses this same country list
-   inside the narrow (400px) .header-drawer panel instead of the full-width
-   modal - stays single-column regardless of viewport width, overriding the
-   multi-column breakpoints below (higher specificity, so no !important needed) */
+/* SBG Sign In's .header-drawer reuses this list in a narrow panel - stays
+   single-column, overriding the multi-column breakpoints below (higher
+   specificity, no !important needed) */
 .header-drawer.site-selector-modal .site-selector-countries {
   grid-template-columns: 1fr;
 }
 
-/* cancels styles.css's global `ul li` margin and `::before` triangle marker
-   - this list isn't a descendant of `header nav` (the modal appends it to
-   <main> instead), so it needs its own override rather than relying on the
-   matching `header nav ul li::before` rule above */
+/* cancels styles.css's global `ul li` margin/`::before` marker - not a
+   descendant of `header nav`, so needs its own override */
 .site-selector-modal .site-selector-country {
   margin: 0;
 }

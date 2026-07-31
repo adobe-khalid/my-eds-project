@@ -1,10 +1,7 @@
 /*
- * Shared primitives for the header block (header.js) and the authorable
- * header blocks it places (brand, search, site-selector, language-selector,
- * sign-in, resume-application). Each of those blocks self-decorates using
- * these helpers; header.js also imports each block's named export(s)
- * directly to re-render them with header-only context not available to a
- * standalone instance. Keeping these here lets those blocks import them
+ * Shared primitives for header.js and the authorable header blocks it places
+ * (brand, search, site-selector, language-selector, sign-in,
+ * resume-application). Keeping these here lets those blocks import them
  * without importing each other (circular imports).
  */
 
@@ -40,11 +37,10 @@ export function appendLabelWithIcon(el, text, iconClass) {
   }
 }
 
-// user-facing header strings, resolved from placeholders.json in the header's
-// decorate() (via resolveLabels) with English fallbacks (see CLAUDE.md: no
-// hardcoded user-facing text). The header is a single site-wide instance, so a
-// module-level store is safe - resolveLabels runs before any event handler
-// that reads it can fire, and every importer shares this one object reference.
+// user-facing header strings, resolved from placeholders.json in decorate()
+// (via resolveLabels) with English fallbacks (see CLAUDE.md: no hardcoded
+// user-facing text). Module-level is safe since the header is a single
+// site-wide instance and every importer shares this one object.
 export const labels = {
   openNav: 'Open navigation',
   closeNav: 'Close navigation',
@@ -75,9 +71,8 @@ export function resolveLabels(placeholders) {
 const blockItemsCache = new WeakMap();
 
 // reads a repeatable-item block's rows into records, mapping cells to the
-// given field names by position (model order) - each record exposes field
-// text, field cells (for image/link fields), the item's first link, and
-// the item itself
+// given field names by position - each record exposes field text, field
+// cells (for image/link fields), the item's first link, and the item itself
 export function readBlockItems(block, fieldNames) {
   if (!block) return [];
   if (blockItemsCache.has(block)) return blockItemsCache.get(block);
@@ -123,12 +118,10 @@ function parseDrawerItems(block) {
   });
 }
 
-// builds a multi-open accordion from a drawer block's already-parsed items
-// (see parseDrawerItems): each "channel" item starts a collapsible section,
-// the button/link items after it become that section's CTAs/links. The
-// channel matching activeChannelLabel (e.g. the current page's primary-nav
-// section, case-insensitive) opens by default; with no match (or no label
-// given) the first channel does instead
+// builds a multi-open accordion from a drawer block's parsed items: each
+// "channel" starts a collapsible section, the button/link items after it
+// become that section's CTAs/links. The channel matching activeChannelLabel
+// (case-insensitive) opens by default, else the first one does
 function buildDrawerAccordion(items, activeChannelLabel) {
   const accordion = document.createElement('div');
   accordion.className = 'nav-drawer-accordion';
@@ -198,8 +191,8 @@ function buildDrawerAccordion(items, activeChannelLabel) {
 
 // builds a drawer trigger that opens its authored block's items as a
 // right-side drawer accordion; shared by sign-in and resume-application.
-// Items are parsed immediately, not lazily at click time, so the caller can
-// safely replace/discard the block's DOM right after this returns.
+// Items are parsed immediately, not lazily at click time, since the caller
+// may hide/replace the block's DOM right after this returns.
 export function decorateDrawerTrigger(block, {
   className, icon, label, activeChannelLabel,
 }) {

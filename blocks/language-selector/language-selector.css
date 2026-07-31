@@ -1,9 +1,7 @@
 /*
- * Language selector styles (blocks/language-selector). Rendered into the header
- * by blocks/header/header.js (buildLanguageSelector); reuses the site-selector
- * trigger/options base styles (blocks/site-selector) and overrides them here.
- * Selectors are scoped to the `.language-selector` block class, not
- * `header nav`, so the block styles itself wherever it's placed.
+ * Language selector: reuses site-selector's trigger/options base styles,
+ * overridden here. Scoped to `.language-selector`, not `header nav`, so the
+ * block styles itself wherever it's placed.
  */
 
 .language-selector .site-selector-options {

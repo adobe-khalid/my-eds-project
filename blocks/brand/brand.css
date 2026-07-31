@@ -1,8 +1,6 @@
 /*
- * Brand home link styles (blocks/brand). Rendered into the header by
- * blocks/header/header.js (decorateBrand); selectors are scoped to the
- * `.brand` block class so the block styles itself regardless of where it's
- * placed, not just inside `header nav`.
+ * Brand home link. Scoped to `.brand` so the block styles itself regardless
+ * of where it's placed, not just inside `header nav`.
  */
 
 /* centered on mobile only (deviates from Figma's hamburger-grouped-left

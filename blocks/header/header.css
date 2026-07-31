@@ -1,17 +1,13 @@
 /*
  * header and nav layout - see header.js decorate() for the DOM structure.
+ * Figma's one-row-to-two-row switch happens at Desktop (1440px), so the
+ * structural switch below is at 1024px (matches header.js's `isDesktop`);
+ * 768px only adjusts spacing/sizing.
  *
- * Figma switches from a one-row to a two-row header only at Desktop (1440px),
- * not at the 768px tablet breakpoint, so the structural switch below happens
- * at 1024px (matching header.js's `isDesktop` matchMedia) while 768px only
- * adjusts spacing/sizing.
- *
- * The authorable header blocks own their own styles in their own CSS files
- * (blocks/brand, blocks/search, blocks/sign-in, blocks/site-selector,
- * blocks/language-selector, blocks/resume-application), all injected via their
- * loadBlock when the nav fragment loads. What stays here is the nav shell/
- * layout, the shared icon-mask registry, and the drawer accordion shared by
- * sign-in and resume-application (whose JS lives in header-commons.js).
+ * The authorable header blocks (brand, search, sign-in, site-selector,
+ * language-selector, resume-application) own their own styles. What stays
+ * here is the nav shell/layout, the icon-mask registry, and the drawer
+ * accordion shared by sign-in/resume-application (JS in header-commons.js).
  */
 
 /* recolors monochrome SVG icons via CSS mask + currentcolor instead of an
@@ -195,11 +191,9 @@ header nav .nav-secondary-sections {
   border-top: 0.0625rem solid rgb(from var(--white-color) r g b / 15%); /* 1px */
 }
 
-/* mobile/tablet drawer's primary-nav drill-down: a gradient tab strip of
-   top-level primary nav items, plus a white panel below. Grows from zero to
-   full height on hamburger open/close. The transform transition (drill-mode
-   entry) lives only on .nav-mobile-drill-active below, not here, so back
-   resets this instantly instead of animating */
+/* mobile/tablet drill-down: gradient tab strip + white panel, growing from
+   zero on hamburger open/close. The transform transition lives only on
+   .nav-mobile-drill-active below, so back resets this instantly */
 header nav .nav-mobile-drilldown {
   grid-area: primary-drawer;
   position: absolute;
@@ -267,10 +261,9 @@ header nav .nav-mobile-tab[aria-selected='true']::after {
   opacity: 1;
 }
 
-/* external L1 items (see buildMobileDrilldown) are plain links, not
-   selectable tabs - laid out as a row (icon beside label) instead of the
-   column stack the other tabs use to reserve space for their underline
-   indicator, which this variant never shows */
+/* external L1 items (see buildMobileDrilldown) are plain links, not tabs -
+   laid out as a row (icon beside label), not the column stack other tabs
+   use to reserve space for an underline indicator this variant never shows */
 header nav .nav-mobile-tab-external {
   flex-direction: row;
   align-items: center;
@@ -287,10 +280,9 @@ header nav .nav-mobile-panel {
   background-color: var(--white-color);
 }
 
-/* takeover used by createMobileDrillOverlay in header.js: replaces the
-   drawer's tab strip + secondary list with a back row + current level's
-   children. Revealed underneath as .nav-mobile-drilldown exits (above); only
-   animates itself when fully closing (.nav-mobile-drill-closing below) */
+/* createMobileDrillOverlay's takeover: back row + current level's children,
+   revealed underneath as .nav-mobile-drilldown exits; only animates itself
+   when fully closing (.nav-mobile-drill-closing below) */
 header nav .nav-mobile-drill-overlay {
   position: absolute;
   inset: var(--nav-height) 0 0;
@@ -483,10 +475,9 @@ header nav .sign-in .icon-mask {
   height: 1.875rem; /* 30px */
 }
 
-/* mobile masthead only shows one highlighted CTA at a time - when
-   resume-application is also authored it takes the fill and sign-in reverts
-   to a plain icon (tablet/desktop already give resume-application its own
-   unconditional fill, so this is a no-op there) */
+/* mobile masthead shows one highlighted CTA at a time - resume-application
+   takes the fill when present, sign-in reverts to a plain icon (a no-op at
+   tablet/desktop, which fill resume-application unconditionally) */
 header nav .nav-secondary-tools:has(.resume-application) .sign-in {
   background-color: transparent;
 }
@@ -839,12 +830,10 @@ header nav .nav-secondary-tools:has(.resume-application) .sign-in {
 }
 
 /*
- * Header drawer (Sign in / Resume application): opened via the modal block
- * (direction: right), which appends the dialog to <main> - so these rules
- * target `.header-drawer` + its `.nav-drawer-*` content directly, not
- * `header nav`, and rely on the global `.icon-mask` utility defined above.
- * The drawer accordion is built by the shared drawer toolkit in
- * blocks/header/header-commons.js (used by sign-in and resume-application).
+ * Header drawer (Sign in / Resume application): the modal block appends the
+ * dialog to <main>, so these rules target `.header-drawer` + `.nav-drawer-*`
+ * directly, not `header nav`. Accordion built by header-commons.js's shared
+ * drawer toolkit.
  */
 main .modal dialog.header-drawer {
   inset: var(--nav-height) 0 0 auto;

@@ -1,13 +1,10 @@
 /**
  * Site Selector is an authorable header block: it decorates itself (default
- * export) into a country trigger, per the standard EDS block contract. It's
- * normally authored in the nav fragment (Universal Editor), where
- * blocks/header/header.js additionally calls the named `parseSiteSelector`/
- * `buildSiteSelectorTrigger` exports directly to place the result in its own
- * layout position - but the block also renders correctly if authored/
- * previewed on its own. This module also owns the country-picker panel/modal,
- * which the SBG Sign In "country selector" variant reuses (blocks/sign-in
- * imports `openCountryPicker`).
+ * export) into a country trigger, per the standard EDS block contract.
+ * header.js calls `parseSiteSelector`/`buildSiteSelectorTrigger` directly for
+ * placement, but the block also renders correctly on its own. Also owns the
+ * country-picker panel/modal, reused by the SBG Sign In "country selector"
+ * variant via `openCountryPicker`.
  */
 
 import {
@@ -27,6 +24,17 @@ function flagImage(cell) {
   built.loading = 'lazy';
   built.alt = '';
   return built;
+}
+
+// trigger/picker only clone this flag <img> for a decorative render - strip
+// any data-aue-*/data-richtext-* so Universal Editor doesn't see the same
+// resource twice (the real one stays in its original, hidden row)
+function cloneFlag(img) {
+  const clone = img.cloneNode(true);
+  [...clone.attributes].forEach(({ nodeName }) => {
+    if (nodeName.startsWith('data-aue-') || nodeName.startsWith('data-richtext-')) clone.removeAttribute(nodeName);
+  });
+  return clone;
 }
 
 // parses the authored site-selector block into the country picker's data.
@@ -104,7 +112,7 @@ function buildSiteSelectorPanel(regions, { title, searchPlaceholder }) {
       link.target = '_blank';
       link.rel = 'noopener';
       if (country.flag) {
-        const flag = country.flag.cloneNode(true);
+        const flag = cloneFlag(country.flag);
         flag.className = 'site-selector-flag';
         flag.alt = ''; // decorative - the country name text is the link's label
         link.append(flag);
@@ -146,12 +154,10 @@ function buildSiteSelectorPanel(regions, { title, searchPlaceholder }) {
   return panel;
 }
 
-// opens the country picker via the (lazily imported) modal block. The header's
-// Site Selector opens it as a full-width top-down modal; the SBG Sign In
-// "country selector" variant reuses the same panel/copy (Figma reuses the
-// fragment as-is) as a right-side .header-drawer - so both share this builder
-// and differ only in `modalOptions`. The .header-drawer.site-selector-modal
-// CSS override keeps the country list single-column inside the narrower drawer.
+// opens the country picker via the (lazily imported) modal block. Site
+// Selector opens it as a full-width modal; the SBG Sign In "country
+// selector" variant reuses the same panel as a right-side .header-drawer -
+// both share this builder, differing only in `modalOptions`.
 export async function openCountryPicker(regions, modalOptions) {
   const { openModal } = await import(`${window.hlx.codeBasePath}/blocks/modal/modal.js`);
   const panel = buildSiteSelectorPanel(regions, {
@@ -178,7 +184,7 @@ export function buildSiteSelectorTrigger(regions) {
   trigger.className = 'site-selector-trigger';
   trigger.setAttribute('aria-haspopup', 'dialog');
   if (current.flag) {
-    const flag = current.flag.cloneNode(true);
+    const flag = cloneFlag(current.flag);
     flag.className = 'site-selector-flag';
     flag.alt = ''; // decorative - the country name text labels the trigger
     trigger.append(flag);
@@ -208,12 +214,10 @@ export function buildSiteSelectorTrigger(regions) {
   return selector;
 }
 
-// builds a site/language selector dropdown: the first authored item is the
-// active option, any following items become flyout options. `placeholder`
-// (language selector, see blocks/language-selector) renders radio inputs that
-// only update the trigger label instead of real links - non-functional for now.
-// Exported for the language selector; the site selector uses the modal trigger
-// above instead.
+// builds a site/language dropdown: first item is the active option, the rest
+// become flyout options. `placeholder` (language selector) renders radio
+// inputs that only update the trigger label, not real links - non-functional
+// for now. Site selector uses the modal trigger above instead.
 export function decorateSelector(list, { placeholder = false } = {}) {
   const selector = document.createElement('div');
   selector.className = placeholder ? 'site-selector language-selector' : 'site-selector';
@@ -283,5 +287,13 @@ export function decorateSelector(list, { placeholder = false } = {}) {
 export default function decorate(block) {
   const regions = parseSiteSelector(block);
   const built = buildSiteSelectorTrigger(regions);
-  if (built) block.replaceChildren(built);
+  if (!built) return;
+  // many authored region/country rows collapse into this one trigger, so
+  // there's no 1:1 element to moveInstrumentation() onto - instead of
+  // replaceChildren (which would discard every row's data-aue-resource and
+  // make Universal Editor lose track of them entirely, the "region and
+  // country both disappear" symptom), keep the authored rows in the DOM,
+  // just visually hidden, so they stay selectable/editable/reorderable
+  [...block.children].forEach((child) => { child.hidden = true; });
+  block.append(built);
 }

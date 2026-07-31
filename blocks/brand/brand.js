@@ -1,16 +1,12 @@
 /**
  * Brand is an authorable header block: it decorates itself into a home link
- * (shield + wordmark) via its default export, per the standard EDS block
- * contract. It's normally authored in the nav fragment (Universal Editor),
- * where blocks/header/header.js additionally calls the named `decorateBrand`
- * export directly to place the result in its own layout position - but the
- * block also renders correctly if authored/previewed on its own.
+ * (shield + wordmark) via its default export. header.js calls `decorateBrand`
+ * directly for placement, but the block also renders correctly on its own.
  */
 
-// decorates the brand into a single home link wrapping shield + wordmark;
-// source is either the .brand block (reference fields) or, pre-migration,
-// two authored Image components - a reference renders as <img> for local
-// media but as <a> to the asset for external DAM assets, so both are handled
+// wraps shield + wordmark in a home link; source is either the .brand block
+// (reference fields) or, pre-migration, two Image components - a reference
+// renders as <img> for local media or <a> for an external DAM asset
 export function decorateBrand(section) {
   if (!section) return null;
   // idempotent: this block self-decorates (default export) and is then read

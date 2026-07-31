@@ -1,12 +1,8 @@
 /*
- * Sign In trigger styles (blocks/sign-in). Rendered into the header by
- * blocks/header/header.js (decorateSignIn). The drawer accordion the trigger
- * opens (.header-drawer .nav-drawer-*) is shared with resume-application and
- * lives in header.css; the shared icon-size / padding rules stay there too.
- * Selectors are scoped to the `.sign-in` block class, not `header nav`, so
- * the block styles itself wherever it's placed. The mobile masthead
- * highlight-priority override (when resume-application is also present) is a
- * header-layout concern and lives in header.css instead.
+ * Sign In trigger. The drawer accordion it opens (.header-drawer
+ * .nav-drawer-*), shared icon-size/padding rules, and the mobile
+ * highlight-priority override all live in header.css instead. Scoped to
+ * `.sign-in`, not `header nav`, so the block styles itself wherever placed.
  */
 
 .icon-lock-closed::after {

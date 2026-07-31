@@ -1,10 +1,7 @@
 /*
- * Search toggle + expanding search bar styles (blocks/search). Rendered into
- * the header by blocks/header/header.js (decorateSearch). The shared icon-size
- * rule (.search-toggle .icon-mask, .sign-in .icon-mask) and the shared
- * search/sign-in padding stay in header.css. Selectors are scoped to the
- * `.search` block class, not `header nav`, so the block styles itself
- * wherever it's placed.
+ * Search toggle + expanding search bar. Shared icon-size/padding rules with
+ * sign-in stay in header.css. Scoped to `.search`, not `header nav`, so the
+ * block styles itself wherever it's placed.
  */
 
 .search {

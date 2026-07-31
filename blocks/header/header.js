@@ -12,10 +12,11 @@ import { decorateSignIn } from '../sign-in/sign-in.js';
 import { decorateResumeApplication } from '../resume-application/resume-application.js';
 import { decorateSearch } from '../search/search.js';
 
+// same breakpoint as header.css's 1024px switch from the mobile drawer/drill
+// nav to the desktop mega-menu - gates every desktop-vs-mobile branch below
 const isDesktop = window.matchMedia('(min-width: 1024px)');
 
-// reduced-motion disables the CSS transitions/animations this file relies on
-// for cleanup timing (transitionend/animationend never fires), so those
+// reduced-motion means transitionend/animationend never fire, so cleanup
 // paths need a synchronous fallback instead - see createMobileDrillOverlay
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -41,18 +42,15 @@ function fetchNavIndex() {
   return cachedNavIndex;
 }
 
-// site-wide flags (e.g. the SBG country-selector Sign In variant) are
-// authored once on the locale root (home page) rather than per-page - every
-// page shares this value via the already-fetched index instead of its own
-// metadata, so enabling it once on the home page turns it on site-wide
+// site-wide flags (e.g. SBG's country-selector Sign In) are authored once on
+// the home page - read from the shared index so every page picks it up
 function isSiteWideFlagEnabled(rows, flagName) {
   const homeRow = rows.find((row) => row.path === getLocaleRoot());
   return homeRow?.[flagName] === 'true' || homeRow?.[flagName] === true;
 }
 
-// Universal Editor produces flat <p><a></a></p> paragraphs when authors link
-// text without the bullet-list toolbar button - normalize that into a real
-// <ul><li> list so nav decoration can rely on that shape regardless of authoring
+// UE produces flat <p><a> paragraphs when authors skip the bullet-list
+// button - normalize into <ul><li> so nav decoration can rely on one shape
 function normalizeNavParagraphs(wrapper) {
   if (!wrapper || wrapper.querySelector(':scope > ul')) return;
   const paragraphs = [...wrapper.querySelectorAll(':scope > p')].filter((p) => p.querySelector('a'));
@@ -67,18 +65,15 @@ function normalizeNavParagraphs(wrapper) {
   wrapper.append(list);
 }
 
-// the opt-in boolean has been indexed under two column names over time
-// (externalLink via helix-query.yaml; isExternalLink in older indices) -
-// accept either, otherwise a stale index silently drops the external
-// treatment
+// accepts both column names (externalLink current, isExternalLink legacy) so
+// a stale index doesn't silently drop the external treatment
 function isExternalRow(row) {
   const flag = row.externalLink ?? row.isExternalLink;
   return flag === 'true' || flag === true;
 }
 
-// a placeholder page exists only to organize its children in the nav (no
-// real content of its own) - its L2 label should stay a pure accordion
-// toggle, never navigable, even once expanded (see decorateSecondaryMegaMenu)
+// a placeholder page only organizes children in the nav - its L2 label stays
+// a pure accordion toggle, never navigable (see decorateSecondaryMegaMenu)
 function isPlaceholderRow(row) {
   return row.isPlaceholder === 'true' || row.isPlaceholder === true;
 }
@@ -90,9 +85,8 @@ function normalizeExternalUrl(url) {
   return hasScheme ? url : `https://${url}`;
 }
 
-// href for an index row: authored externalLinkUrl when opted into
-// externalLink, otherwise its own page path (decorateNavList below detects
-// the resulting cross-origin href on its own and adds the external treatment)
+// href for an index row: authored externalLinkUrl if opted into externalLink,
+// else its own path - decorateNavList detects the cross-origin result itself
 function rowHref(row) {
   return (isExternalRow(row) && row.externalLinkUrl)
     ? normalizeExternalUrl(row.externalLinkUrl)
@@ -125,10 +119,9 @@ function buildNavList(rows, parentPath) {
   return list;
 }
 
-// builds the primary-nav (top-level tabs) and secondary-nav (one list per
-// tab) sections from the page index; authored trailing external links
-// (#primary-nav-external, for off-site items with no indexed page) are
-// appended after the index-driven tabs
+// builds primary-nav tabs + one secondary-nav list per tab from the page
+// index; authored #primary-nav-external links (off-site, no indexed page)
+// are appended after
 async function buildNavFromIndex(externalSection) {
   const rows = await fetchNavIndex();
   // top-level items are children of the locale root (SB content is authored
@@ -174,6 +167,8 @@ async function buildNavFromIndex(externalSection) {
   return { primaryNavSection, secondaryNavSection };
 }
 
+// wired up by toggleMenu below while the mobile drawer is open, so Escape
+// closes it and returns focus to the hamburger button
 function closeOnEscape(e) {
   if (e.code === 'Escape' && !isDesktop.matches) {
     const nav = document.getElementById('nav');
@@ -258,12 +253,10 @@ function createNavLink(anchor, className) {
   return link;
 }
 
-// applies the external-link treatment (link-out icon, new tab) to an anchor
-// whose href resolves cross-origin; returns whether it did. Shared by
-// decorateNavList (desktop lists) and the mobile drill-down builders below -
-// those build fresh <a> elements rather than reusing/cloning the ones
-// decorateNavList mutates, so they need to apply this independently instead
-// of inheriting attributes that were never copied over
+// marks a cross-origin anchor external (link-out icon, new tab); returns
+// whether it did. Shared by decorateNavList and the mobile drill builders,
+// which build fresh <a>s instead of reusing decorateNavList's, so they must
+// apply it themselves
 function markExternalLink(a) {
   // <a> resolves href to absolute, exposing .origin directly
   if (a.origin === window.location.origin) return false;
@@ -399,12 +392,10 @@ function buildAccordionFlyout(list) {
   return flyout;
 }
 
-// wires up secondary-nav's accordion flyout mega menu: clicking an item with
-// a nested list opens the flyout on desktop, or drills into the shared
-// mobile overlay on mobile/tablet. A second click on an already-open label
-// navigates through to its own L2 page - unless the page is a placeholder
-// (see isPlaceholderRow), in which case the label is a pure accordion toggle
-// and a second click just collapses the flyout again
+// wires the secondary-nav mega menu: opens the flyout on desktop or drills
+// into the mobile overlay; a second click on an already-open label navigates
+// through, unless it's a placeholder (see isPlaceholderRow), which just
+// collapses it again
 function decorateSecondaryMegaMenu(nav, secondaryNavSection, drillOverlay) {
   if (!secondaryNavSection) return;
   const items = [...secondaryNavSection.querySelectorAll(':scope .default-content-wrapper > ul > li')];
@@ -497,10 +488,9 @@ function buildDrillItem(li, onDrill) {
   return row;
 }
 
-// reusable mobile/tablet drill-down takeover: a back row + the current
-// level's rows, with a navigation stack so "back" steps up one level at a
-// time and closes (restoring the drawer's normal content) once it empties -
-// shared by the primary-nav drill panel and secondary-nav's mega menu
+// mobile/tablet drill-down takeover: a back row + current level's rows, with
+// a stack so "back" steps up one level at a time and closes once empty -
+// shared by the primary drill panel and secondary-nav mega menu
 function createMobileDrillOverlay(nav) {
   const overlay = document.createElement('div');
   overlay.className = 'nav-mobile-drill-overlay';
@@ -592,12 +582,10 @@ function createMobileDrillOverlay(nav) {
   return { element: overlay, open };
 }
 
-// builds the mobile/tablet drawer's primary-nav drill-down: a tab strip of
-// top-level primary items plus a panel showing "Home" + the selected tab's
-// children. A tab's children come from secondaryNavSection by index (the
-// same convention decoratePrimaryTabs uses for desktop), not the primary
-// item's own nested list. Built from a clone of the primary nav (see
-// decorate()) so it doesn't interfere with desktop's separate flat tab list.
+// builds the mobile drawer's primary drill-down: a tab strip + a panel
+// showing "Home" + the selected tab's children (from secondaryNavSection by
+// index, same convention as decoratePrimaryTabs). Built from a clone of the
+// primary nav so it doesn't interfere with desktop's flat tab list.
 function buildMobileDrilldown(primaryNavClone, secondaryNavSection, drillOverlay) {
   const drilldown = document.createElement('div');
   drilldown.className = 'nav-mobile-drilldown';
@@ -638,12 +626,10 @@ function buildMobileDrilldown(primaryNavClone, secondaryNavSection, drillOverlay
     });
   };
 
-  // ARIA tabs pattern: roving tabindex (only the selected tab is tabbable)
-  // with arrow/Home/End key navigation; the single panel is relabelled per
-  // tab. tabButtons only holds *selectable* tabs (external items are plain
-  // links, see below, and are skipped here) - each button's true `items`/
-  // `secondaryLists` index is read back from its dataset rather than assumed
-  // to equal its position in this array, since the two can now differ
+  // ARIA tabs pattern: roving tabindex + arrow/Home/End navigation, panel
+  // relabelled per tab. tabButtons only holds selectable tabs (external items
+  // are plain links, skipped below), so each button's real index is read
+  // from its dataset, not its position in this array
   const tabButtons = [];
   const selectTab = (itemIndex) => {
     tabButtons.forEach((t) => {
@@ -701,11 +687,10 @@ function buildMobileDrilldown(primaryNavClone, secondaryNavSection, drillOverlay
     tabs.append(tab);
   });
 
-  // a tablist's DOM children are normally all expected to be role="tab", but
-  // the external-item link above is a plain navigable link, not a tab - it
-  // has to stay interleaved in the visual tab strip in authored order, so
-  // aria-owns (rather than moving it out of the DOM) tells AT which children
-  // are the actual owned tabs without touching layout
+  // a tablist's children are normally expected to be role="tab", but the
+  // external-item link above is a plain link that must stay interleaved in
+  // visual order - aria-owns tells AT which children are real tabs without
+  // touching layout
   if (tabButtons.length) {
     tabs.setAttribute('aria-owns', tabButtons.map((t) => t.id).join(' '));
     selectTab(Number(tabButtons[0].dataset.itemIndex));
@@ -737,13 +722,10 @@ function decorateSiteSelector(siteSelectorRegions, languageBlock, {
  * @param {Element} block The header block element
  */
 export default async function decorate(block) {
-  // the header is a single site-wide block auto-injected on every page (see
-  // loadHeader in aem.js), not an authored block instance, so variants are
-  // exposed as page metadata (Page Properties) instead of block variant
-  // classes; the language selector is one such per-page variant. AEM
-  // lowercases page-property names when exporting them as <meta> tags, so
-  // this must be read in lowercase too - getMetadata() does an exact-case
-  // match against the real attribute
+  // the header is auto-injected sitewide (see loadHeader), not authored
+  // per-page, so variants like the language selector are page metadata, not
+  // block classes - read lowercase since AEM lowercases property names in
+  // <meta> tags
   const showLanguageSelector = getMetadata('showlanguageselector') === 'true';
 
   const navMeta = getMetadata('nav');
@@ -772,11 +754,10 @@ export default async function decorate(block) {
   nav.id = 'nav';
   while (fragment.firstElementChild) nav.append(fragment.firstElementChild);
 
-  // brand, site/language, sign-in, and resume-application are all authored
-  // blocks located by class anywhere in the nav fragment; primary/secondary
-  // nav are derived from the page index instead (see buildNavFromIndex).
-  // Grabbed before nav is cleared below - brand keeps a legacy fallback
-  // (authored images in the first section) for pre-migration content.
+  // brand/site/language/sign-in/resume-application are authored blocks found
+  // by class; primary/secondary nav come from the page index instead (see
+  // buildNavFromIndex). Grabbed before nav is cleared below; brand keeps a
+  // legacy first-section fallback for pre-migration content.
   const brandSection = nav.querySelector('.brand')
     || nav.querySelector(':scope > #brand')
     || nav.children[0];
@@ -886,11 +867,10 @@ export default async function decorate(block) {
     // click on a trigger is left for that trigger's own handler to toggle
     if (e.target.closest(POPOVER_PANELS)) return;
     const trigger = e.target.closest(ANY_POPOVER_TRIGGER);
-    // a click on a DIFFERENT L2 trigger already collapses every other L2
-    // sibling itself (see decorateSecondaryMegaMenu) right before opening -
-    // this global closer racing to flip the same siblings first was
-    // observed to make the newly-clicked one fail to open, so leave L2-to-L2
-    // switching entirely to that handler; still dismiss search/site-selector
+    // a different L2 trigger already collapses its siblings itself (see
+    // decorateSecondaryMegaMenu) before opening - racing this global closer
+    // to flip them first broke the newly-clicked one, so leave L2-to-L2
+    // switching to that handler; still dismiss search/site-selector
     if (trigger?.matches(SECONDARY_NAV_LINK)) return;
     closeDesktopPopovers(nav, trigger);
   });

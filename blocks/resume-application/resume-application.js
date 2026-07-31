@@ -1,13 +1,9 @@
 /**
  * Resume Application is an authorable header block: it decorates itself
- * (default export) into a drawer trigger, per the standard EDS block
- * contract, opening the authored items as a right-side drawer accordion
- * (shared drawer toolkit in blocks/header/header-commons.js). It's normally
- * authored in the nav fragment (Universal Editor), where
- * blocks/header/header.js additionally calls the named
- * `decorateResumeApplication` export directly to place the result in its own
- * layout position - but the block also renders correctly if authored/
- * previewed on its own.
+ * (default export) into a drawer trigger opening the authored items as a
+ * right-side accordion (shared toolkit in header-commons.js). header.js
+ * calls `decorateResumeApplication` directly for placement, but the block
+ * also renders correctly on its own.
  */
 
 import { decorateDrawerTrigger, labels } from '../header/header-commons.js';
@@ -24,5 +20,11 @@ export function decorateResumeApplication(block) {
 
 export default function decorate(block) {
   const built = decorateResumeApplication(block);
-  if (built) block.replaceChildren(built);
+  if (!built) return;
+  // the drawer trigger collapses every authored item into one button -
+  // replaceChildren would discard each item's data-aue-resource and make
+  // Universal Editor lose track of them, so keep the authored items in the
+  // DOM (just hidden) instead of destroying them
+  [...block.children].forEach((child) => { child.hidden = true; });
+  block.append(built);
 }

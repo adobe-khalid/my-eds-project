@@ -1,13 +1,9 @@
 /**
  * Language Selector is an authorable header block: it decorates itself
- * (default export) into a dropdown, per the standard EDS block contract. It's
- * normally authored in the nav fragment (Universal Editor), where
- * blocks/header/header.js additionally calls the named `buildLanguageSelector`
- * export directly to place the result in its own layout position (only for
- * the language-selector header variant) - but the block also renders
- * correctly if authored/previewed on its own. Renders as a dropdown reusing
- * the site-selector's trigger/options markup and styles (see
- * blocks/site-selector).
+ * (default export) into a dropdown, reusing site-selector's trigger/options
+ * markup and styles. header.js calls `buildLanguageSelector` directly for
+ * placement (language-selector header variant only), but the block also
+ * renders correctly on its own.
  */
 
 import { readBlockItems } from '../header/header-commons.js';
@@ -38,5 +34,11 @@ export function buildLanguageSelector(block) {
 
 export default function decorate(block) {
   const built = buildLanguageSelector(block);
-  if (built) block.replaceChildren(built);
+  if (!built) return;
+  // the dropdown collapses every authored language-selector-item into one
+  // trigger - replaceChildren would discard each item's data-aue-resource
+  // and make Universal Editor lose track of them, so keep the authored
+  // items in the DOM (just hidden) instead of destroying them
+  [...block.children].forEach((child) => { child.hidden = true; });
+  block.append(built);
 }

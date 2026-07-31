@@ -1,20 +1,16 @@
 /**
  * Search is an authorable header block: it decorates itself (default export)
- * into a toggle + expanding search bar, per the standard EDS block contract.
- * It's normally authored in the nav fragment (Universal Editor), where
- * blocks/header/header.js additionally calls the named `decorateSearch`
- * export directly to place the result in its own layout position - but the
- * block also renders correctly if authored/previewed on its own.
+ * into a toggle + expanding search bar. header.js calls `decorateSearch`
+ * directly for placement, but the block also renders correctly on its own.
  */
 
 import {
   isExpanded, setExpanded, nextPopoverId, labels,
 } from '../header/header-commons.js';
 
-// this block self-decorates (default export) and is then read again directly
-// by header.js for placement - cache the parsed authored fields per block
-// element so the second call doesn't re-read block.children, which the first
-// call has by then already replaced with the rendered toggle + form
+// self-decorates, then is read again by header.js for placement - cache per
+// block so the second call doesn't re-read block.children, now including
+// the appended widget from the first call
 const parsedCache = new WeakMap();
 function parseSearchBlock(block) {
   if (parsedCache.has(block)) return parsedCache.get(block);
@@ -86,5 +82,10 @@ export function decorateSearch(block) {
 
 export default function decorate(block) {
   const built = decorateSearch(block);
-  if (built) block.replaceChildren(built);
+  if (!built) return;
+  // built is a fresh widget derived from the authored field values (not the
+  // original elements) - keep the authored fields in the DOM (just hidden)
+  // instead of destroying them, so their instrumentation survives
+  [...block.children].forEach((child) => { child.hidden = true; });
+  block.append(built);
 }

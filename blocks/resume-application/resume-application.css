@@ -1,10 +1,8 @@
 /*
- * Resume application trigger styles (blocks/resume-application). Rendered into
- * the header by blocks/header/header.js (decorateResumeApplication). The drawer
- * accordion it opens (.header-drawer .nav-drawer-*) is shared with sign-in and
- * lives in header.css. Selectors are scoped to the `.resume-application`
- * block class, not `header nav`, so the block styles itself wherever it's
- * placed.
+ * Resume application trigger. The drawer accordion it opens (.header-drawer
+ * .nav-drawer-*) is shared with sign-in and lives in header.css. Scoped to
+ * `.resume-application`, not `header nav`, so the block styles itself
+ * wherever it's placed.
  */
 
 .icon-document::after {
