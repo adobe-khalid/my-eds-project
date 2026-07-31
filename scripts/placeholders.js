@@ -21,28 +21,19 @@ import { toCamelCase } from './aem.js';
 export async function fetchPlaceholders(prefix = 'default') {
   window.placeholders = window.placeholders || {};
   if (!window.placeholders[prefix]) {
-    window.placeholders[prefix] = new Promise((resolve) => {
-      fetch(`${prefix === 'default' ? '' : prefix}/placeholders.json`)
-        .then((resp) => {
-          if (resp.ok) {
-            return resp.json();
-          }
-          return {};
-        }).then((json) => {
-          const placeholders = {};
-          json.data
-            .filter((placeholder) => placeholder.Key)
-            .forEach((placeholder) => {
-              placeholders[toCamelCase(placeholder.Key)] = placeholder.Text;
-            });
-          window.placeholders[prefix] = placeholders;
-          resolve(window.placeholders[prefix]);
-        }).catch(() => {
-          // error loading placeholders
-          window.placeholders[prefix] = {};
-          resolve(window.placeholders[prefix]);
-        });
-    });
+    window.placeholders[prefix] = fetch(`${prefix === 'default' ? '' : prefix}/placeholders.json`)
+      // a non-ok response falls through to an empty `data` array below,
+      // rather than `{}` (whose missing `.data` would throw in the next
+      // step and only resolve to `{}` by accident, via the trailing catch)
+      .then((resp) => (resp.ok ? resp.json() : { data: [] }))
+      .then((json) => (json.data || [])
+        .filter((placeholder) => placeholder.Key)
+        .reduce((acc, placeholder) => {
+          // some placeholder sheets use a `Value` column instead of `Text`
+          acc[toCamelCase(placeholder.Key)] = placeholder.Text || placeholder.Value || '';
+          return acc;
+        }, {}))
+      .catch(() => ({}));
   }
-  return window.placeholders[`${prefix}`];
+  return window.placeholders[prefix];
 }

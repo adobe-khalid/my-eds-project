@@ -1,0 +1,70 @@
+/*
+ * Resume application trigger styles (blocks/resume-application). Rendered into
+ * the header by blocks/header/header.js (decorateResumeApplication). The drawer
+ * accordion it opens (.header-drawer .nav-drawer-*) is shared with sign-in and
+ * lives in header.css. Selectors are scoped to the `.resume-application`
+ * block class, not `header nav`, so the block styles itself wherever it's
+ * placed.
+ */
+
+.icon-document::after {
+  mask-image: url('/icons/icn_hourglass.svg');
+}
+
+.resume-application {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem; /* 6px */
+  height: 100%;
+  padding: 0.625rem; /* 10px */
+  border: 0;
+  border-radius: 0;
+  background-color: var(--secondary-color);
+  color: inherit;
+  font-family: var(--font-family);
+  font-size: var(--font-size-body-s);
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.resume-application .icon-mask {
+  width: 1.875rem; /* 30px */
+  height: 1.875rem; /* 30px */
+}
+
+.resume-application-label {
+  display: none;
+}
+
+@media (width >= 768px) {
+  /* icon stays 30px as at mobile, a distinct size from desktop's 24px
+     (see the 1024px breakpoint below) */
+  .resume-application {
+    gap: 0.3125rem; /* 5px */
+    padding: 0 1.25rem 0 0.625rem; /* 20px, 10px */
+    font-size: 1rem; /* 16px */
+  }
+
+  .resume-application-label {
+    display: block;
+  }
+}
+
+@media (width >= 1024px) {
+  .resume-application {
+    height: var(--header-secondary-row-height);
+    gap: 0.625rem; /* 10px */
+    padding: 0 0.9375rem 0 0.5rem; /* 15px, 8px */
+    background-color: var(--secondary-135-color);
+  }
+
+  .resume-application .icon-mask {
+    width: 1.5rem; /* 24px */
+    height: 1.5rem; /* 24px */
+  }
+
+  .resume-application-label {
+    display: block;
+  }
+}

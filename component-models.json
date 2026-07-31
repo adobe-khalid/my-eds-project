@@ -30,6 +30,12 @@
       {
         "component": "boolean",
         "valueType": "boolean",
+        "name": "isPlaceholder",
+        "label": "Placeholder Page (nav label isn't a direct link)"
+      },
+      {
+        "component": "boolean",
+        "valueType": "boolean",
         "name": "externalLink",
         "label": "Is External URL"
       },
@@ -45,6 +51,12 @@
             true
           ]
         }
+      },
+      {
+        "component": "boolean",
+        "valueType": "boolean",
+        "name": "showCountrySelectorSignIn",
+        "label": "Sign In shows country selector (SBG multi-market site)"
       }
     ]
   },
@@ -234,6 +246,32 @@
             ]
           }
         ]
+      }
+    ]
+  },
+  {
+    "id": "brand",
+    "fields": [
+      {
+        "component": "reference",
+        "valueType": "string",
+        "name": "shield",
+        "label": "Shield logo",
+        "multi": false
+      },
+      {
+        "component": "reference",
+        "valueType": "string",
+        "name": "wordmark",
+        "label": "Wordmark logo",
+        "multi": false
+      },
+      {
+        "component": "text",
+        "name": "name",
+        "label": "Accessible name",
+        "value": "Standard Bank",
+        "valueType": "string"
       }
     ]
   },
@@ -587,6 +625,23 @@
     ]
   },
   {
+    "id": "language-selector-item",
+    "fields": [
+      {
+        "component": "text",
+        "name": "label",
+        "label": "Label",
+        "valueType": "string"
+      },
+      {
+        "component": "aem-content",
+        "name": "link",
+        "label": "Link",
+        "value": "#"
+      }
+    ]
+  },
+  {
     "id": "nav-buttons-item",
     "fields": [
       {
@@ -716,6 +771,145 @@
         "value": "",
         "label": "Description",
         "valueType": "string"
+      }
+    ]
+  },
+  {
+    "id": "resume-application-item",
+    "fields": [
+      {
+        "component": "select",
+        "name": "kind",
+        "label": "Type",
+        "value": "link",
+        "options": [
+          {
+            "name": "Channel heading",
+            "value": "channel"
+          },
+          {
+            "name": "Primary button",
+            "value": "button"
+          },
+          {
+            "name": "Secondary link",
+            "value": "link"
+          }
+        ]
+      },
+      {
+        "component": "text",
+        "name": "label",
+        "label": "Label",
+        "valueType": "string"
+      },
+      {
+        "component": "aem-content",
+        "name": "link",
+        "label": "Link (not used for a Channel heading)",
+        "value": "#"
+      },
+      {
+        "component": "text",
+        "name": "badge",
+        "label": "Badge (optional, e.g. New)",
+        "valueType": "string"
+      }
+    ]
+  },
+  {
+    "id": "search",
+    "fields": [
+      {
+        "component": "aem-content",
+        "name": "action",
+        "label": "Search results page",
+        "value": "#"
+      },
+      {
+        "component": "text",
+        "name": "label",
+        "label": "Label",
+        "value": "Search",
+        "valueType": "string"
+      }
+    ]
+  },
+  {
+    "id": "sign-in-item",
+    "fields": [
+      {
+        "component": "select",
+        "name": "kind",
+        "label": "Type",
+        "value": "link",
+        "options": [
+          {
+            "name": "Channel heading",
+            "value": "channel"
+          },
+          {
+            "name": "Primary button",
+            "value": "button"
+          },
+          {
+            "name": "Secondary link",
+            "value": "link"
+          }
+        ]
+      },
+      {
+        "component": "text",
+        "name": "label",
+        "label": "Label",
+        "valueType": "string"
+      },
+      {
+        "component": "aem-content",
+        "name": "link",
+        "label": "Link (not used for a Channel heading)",
+        "value": "#"
+      },
+      {
+        "component": "text",
+        "name": "badge",
+        "label": "Badge (optional, e.g. New)",
+        "valueType": "string"
+      }
+    ]
+  },
+  {
+    "id": "site-selector-region",
+    "fields": [
+      {
+        "component": "text",
+        "name": "label",
+        "label": "Region name",
+        "valueType": "string"
+      }
+    ]
+  },
+  {
+    "id": "site-selector-country",
+    "fields": [
+      {
+        "component": "text",
+        "name": "label",
+        "label": "Country name",
+        "valueType": "string"
+      },
+      {
+        "component": "reference",
+        "valueType": "string",
+        "name": "flag",
+        "label": "Flag",
+        "multi": false
+      },
+      {
+        "component": "aem-content",
+        "name": "link",
+        "label": "Link",
+        "value": "#"
       }
     ]
   }

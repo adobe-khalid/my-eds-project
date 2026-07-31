@@ -126,7 +126,13 @@
         "page-title",
         "embed",
         "buttons-horizontal",
-        "nav-buttons"
+        "nav-buttons",
+        "resume-application",
+        "site-selector",
+        "language-selector",
+        "sign-in",
+        "brand",
+        "search"
       ]
     }
   ]

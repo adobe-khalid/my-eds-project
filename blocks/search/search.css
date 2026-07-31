@@ -1,0 +1,115 @@
+/*
+ * Search toggle + expanding search bar styles (blocks/search). Rendered into
+ * the header by blocks/header/header.js (decorateSearch). The shared icon-size
+ * rule (.search-toggle .icon-mask, .sign-in .icon-mask) and the shared
+ * search/sign-in padding stay in header.css. Selectors are scoped to the
+ * `.search` block class, not `header nav`, so the block styles itself
+ * wherever it's placed.
+ */
+
+.search {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.icon-search::after {
+  mask-image: url('/icons/search.svg');
+}
+
+.search-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  border: 0;
+  background: none;
+  color: inherit;
+  padding: 0.625rem; /* 10px */
+  cursor: pointer;
+}
+
+.search-label {
+  display: none;
+}
+
+.search-form {
+  display: none;
+  align-items: center;
+  gap: 0.5rem; /* 8px */
+}
+
+.search.search-active .search-form {
+  display: flex;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--nav-height);
+  padding: 0 1rem; /* 16px */
+  background-color: var(--white-color);
+  z-index: 3; /* above header.css's .nav-wrapper (z-index: 2), so the full-width bar covers the nav */
+}
+
+.search.search-active .search-toggle {
+  display: none;
+}
+
+.search-input {
+  flex: 1 1 auto;
+  height: 2.5rem; /* 40px */
+  border: 0.0625rem solid var(--pale-grey-50-color); /* 1px */
+  border-radius: 1.25rem; /* 20px */
+  padding: 0 1rem; /* 16px */
+  color: var(--dark-grey-color);
+  font-family: var(--font-family);
+  font-size: var(--font-size-body-s);
+}
+
+.search-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem; /* 24px */
+  height: 1.5rem; /* 24px */
+  flex: none;
+  border: 0;
+  background: none;
+  color: var(--dark-grey-color);
+  padding: 0;
+  cursor: pointer;
+}
+
+.search-close .icon-mask {
+  width: 0.8125rem; /* 13px */
+  height: 0.8125rem; /* 13px */
+}
+
+.search-close .icon-mask::after {
+  mask-image: url('/icons/icn_close_standard.svg');
+}
+
+@media (width >= 1024px) {
+  .search-toggle {
+    gap: 0.3125rem; /* 5px */
+    width: auto;
+    height: var(--header-secondary-row-height);
+  }
+
+  .search-label {
+    display: block;
+    font-size: 1rem; /* 16px */
+    font-weight: 700;
+  }
+
+  .search.search-active .search-form {
+    position: fixed;
+    inset: auto 0;
+    top: var(--header-primary-row-height);
+    height: var(--header-secondary-row-height);
+    max-width: var(--header-max-width);
+    margin: 0 auto;
+    padding: 0 7.5rem; /* 120px */
+    border-radius: 0;
+  }
+}

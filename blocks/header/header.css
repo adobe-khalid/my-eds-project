@@ -1,52 +1,60 @@
-/* header and nav layout */
+/*
+ * header and nav layout - see header.js decorate() for the DOM structure.
+ *
+ * Figma switches from a one-row to a two-row header only at Desktop (1440px),
+ * not at the 768px tablet breakpoint, so the structural switch below happens
+ * at 1024px (matching header.js's `isDesktop` matchMedia) while 768px only
+ * adjusts spacing/sizing.
+ *
+ * The authorable header blocks own their own styles in their own CSS files
+ * (blocks/brand, blocks/search, blocks/sign-in, blocks/site-selector,
+ * blocks/language-selector, blocks/resume-application), all injected via their
+ * loadBlock when the nav fragment loads. What stays here is the nav shell/
+ * layout, the shared icon-mask registry, and the drawer accordion shared by
+ * sign-in and resume-application (whose JS lives in header-commons.js).
+ */
+
+/* recolors monochrome SVG icons via CSS mask + currentcolor instead of an
+   <img>/decorateIcons() - unscoped because blocks/modal content (.header-drawer,
+   further down) uses it outside `header` too */
+.icon-mask {
+  position: relative;
+  display: inline-flex;
+}
+
+.icon-mask::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: currentcolor;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
+}
+
 header .nav-wrapper {
-  background-color: var(--pale-grey-25-color);;
   width: 100%;
   z-index: 2;
   position: fixed;
+  top: 0;
+  left: 0;
+  isolation: isolate;
 }
 
+/* single-row layout (< 1024px) uses --primary-color; --accent-1-color is
+   desktop-only, set at the 1024px breakpoint below */
 header nav {
   box-sizing: border-box;
+  font-family: var(--font-family);
+  background-color: var(--primary-color);
+  color: var(--white-color);
   display: grid;
   grid-template:
-    'hamburger brand tools' var(--nav-height)
-    'sections sections sections' 1fr / auto 1fr auto;
+    'hamburger brand tools' var(--nav-height) / auto 1fr auto;
   align-items: center;
-  gap: 0 24px;
-  margin: auto;
-  max-width: 1248px;
+  gap: 1.25rem; /* 20px */
   height: var(--nav-height);
-  padding: 0 24px;
-  font-family: var(--font-family);
-}
-
-header nav[aria-expanded='true'] {
-  grid-template:
-    'hamburger brand' var(--nav-height)
-    'sections sections' 1fr
-    'tools tools' var(--nav-height) / auto 1fr;
-  overflow-y: auto;
-  min-height: 100dvh;
-}
-
-@media (width >= 900px) {
-  header .nav-wrapper {
-    position: relative;
-  }
-
-  header nav {
-    display: flex;
-    justify-content: space-between;
-    gap: 0 32px;
-    max-width: 1264px;
-    padding: 0 32px;
-  }
-
-  header nav[aria-expanded='true'] {
-    min-height: 0;
-    overflow: visible;
-  }
+  padding: 0 0 0 0.9375rem; /* 15px */
 }
 
 header nav p {
@@ -56,217 +64,941 @@ header nav p {
 
 header nav a:any-link {
   color: currentcolor;
+  text-decoration: none;
 }
 
-/* hamburger */
+/* icon-mask registry for icons used only by the nav shell (each authorable
+   block owns its own icons, e.g. .icon-search in search.css) */
+header nav .icon-chevron-down::after {
+  mask-image: url('/icons/icn_chevron_down.svg');
+}
+
+header nav .icon-link-out::after {
+  mask-image: url('/icons/icn_link_out.svg');
+}
+
+header nav .icon-close::after {
+  mask-image: url('/icons/icn_close_standard.svg');
+}
+
+/* rows are transparent grouping elements on mobile/tablet so their children
+   participate directly in the nav's single-row grid; desktop turns them into
+   the two real header rows (see .nav-primary-row-inner below) */
+header nav .nav-primary-row,
+header nav .nav-secondary-row,
+header nav .nav-primary-row-inner,
+header nav .nav-secondary-row-inner {
+  display: contents;
+}
+
+header nav[aria-expanded='true'] {
+  grid-template:
+    'hamburger brand tools' var(--nav-height)
+    'primary-drawer primary-drawer primary-drawer' auto
+    'secondary-drawer secondary-drawer secondary-drawer' auto / auto 1fr auto;
+  overflow-y: auto;
+  min-height: 100dvh;
+}
+
 header nav .nav-hamburger {
   grid-area: hamburger;
-  height: 22px;
+  height: 1.375rem; /* 22px */
   display: flex;
   align-items: center;
 }
 
 header nav .nav-hamburger button {
-  height: 22px;
+  height: 1.375rem; /* 22px */
   margin: 0;
   border: 0;
   border-radius: 0;
   padding: 0;
-  background-color: var(--pale-grey-25-color);;
+  background-color: transparent;
   color: inherit;
   overflow: initial;
   text-overflow: initial;
   white-space: initial;
 }
 
+/* three bars drawn from one <span>: its own box is the middle bar,
+   ::before/::after are the top/bottom bars, all sharing a fixed 20x2px box so
+   only `top`/`transform`/`opacity` need to change for the hamburger <-> X morph */
 header nav .nav-hamburger-icon,
 header nav .nav-hamburger-icon::before,
 header nav .nav-hamburger-icon::after {
   box-sizing: border-box;
   display: block;
   position: relative;
-  width: 20px;
+  top: 0;
+  width: 1.25rem; /* 20px */
+  height: 0.125rem; /* 2px */
+  border-radius: 0.125rem; /* 2px */
+  background: currentcolor;
+  transition: transform 0.3s ease, top 0.3s ease, background-color 0.3s ease;
 }
 
 header nav .nav-hamburger-icon::before,
 header nav .nav-hamburger-icon::after {
   content: '';
   position: absolute;
-  background: currentcolor;
-}
-
-header nav[aria-expanded='false'] .nav-hamburger-icon,
-header nav[aria-expanded='false'] .nav-hamburger-icon::before,
-header nav[aria-expanded='false'] .nav-hamburger-icon::after {
-  height: 2px;
-  border-radius: 2px;
-  background: currentcolor;
+  top: 0;
+  left: 0;
 }
 
 header nav[aria-expanded='false'] .nav-hamburger-icon::before {
-  top: -6px;
+  top: -0.375rem; /* -6px */
 }
 
 header nav[aria-expanded='false'] .nav-hamburger-icon::after {
-  top: 6px;
+  top: 0.375rem; /* 6px */
 }
 
+/* fades out via `background-color` (not `opacity`) - opacity would also fade
+   the ::before/::after X bars generated on this same element */
 header nav[aria-expanded='true'] .nav-hamburger-icon {
-  height: 22px;
+  background-color: transparent;
 }
 
-header nav[aria-expanded='true'] .nav-hamburger-icon::before,
-header nav[aria-expanded='true'] .nav-hamburger-icon::after {
-  top: 3px;
-  left: 1px;
+header nav[aria-expanded='true'] .nav-hamburger-icon::before {
   transform: rotate(45deg);
-  transform-origin: 2px 1px;
-  width: 24px;
-  height: 2px;
-  border-radius: 2px;
 }
 
 header nav[aria-expanded='true'] .nav-hamburger-icon::after {
-  top: unset;
-  bottom: 3px;
   transform: rotate(-45deg);
 }
 
-@media (width >= 900px) {
+@media (prefers-reduced-motion: reduce) {
+  header nav .nav-hamburger-icon,
+  header nav .nav-hamburger-icon::before,
+  header nav .nav-hamburger-icon::after {
+    transition: none;
+  }
+
+  header nav .nav-mobile-drilldown,
+  header nav .nav-mobile-drill-overlay.nav-mobile-drill-closing,
+  header nav .nav-mobile-drill-list {
+    transition: none;
+  }
+}
+
+/* desktop-only; .nav-mobile-drilldown is the mobile/tablet equivalent */
+header nav .nav-primary-sections {
+  display: none;
+}
+
+/* desktop-only mega-menu; .nav-mobile-drilldown supersedes this on
+   mobile/tablet (built from clones of both primary and secondary nav) */
+header nav .nav-secondary-sections {
+  grid-area: secondary-drawer;
+  display: none;
+  visibility: hidden;
+  border-top: 0.0625rem solid rgb(from var(--white-color) r g b / 15%); /* 1px */
+}
+
+/* mobile/tablet drawer's primary-nav drill-down: a gradient tab strip of
+   top-level primary nav items, plus a white panel below. Grows from zero to
+   full height on hamburger open/close. The transform transition (drill-mode
+   entry) lives only on .nav-mobile-drill-active below, not here, so back
+   resets this instantly instead of animating */
+header nav .nav-mobile-drilldown {
+  grid-area: primary-drawer;
+  position: absolute;
+  top: var(--nav-height);
+  left: 0;
+  width: 100%;
+  right: 0;
+  height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  visibility: hidden;
+  transform: translateX(0);
+  transition: height 0.3s ease, visibility 0s linear 0.3s;
+}
+
+header nav[aria-expanded='true'] .nav-mobile-drilldown {
+  height: calc(100dvh - var(--nav-height));
+  visibility: visible;
+  transition: height 0.3s ease;
+}
+
+header nav.nav-mobile-drill-active .nav-mobile-drilldown {
+  transform: translateX(-100%);
+  transition: transform 0.3s ease;
+}
+
+header nav .nav-mobile-tabs {
+  flex: none;
+  display: flex;
+  gap: 1.5625rem; /* 25px */
+  overflow-x: auto;
+  padding: 0 0.9375rem; /* 15px */
+  background-image: linear-gradient(-4.1474deg, var(--extended-10-color) 0%, var(--secondary-color) 100%);
+}
+
+header nav .nav-mobile-tab {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.625rem; /* 10px */
+  height: 3.125rem; /* 50px */
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--white-color);
+  font-family: inherit;
+  font-size: 1rem; /* 16px */
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+header nav .nav-mobile-tab::after {
+  content: '';
+  display: block;
+  width: 100%;
+  height: 0.25rem; /* 4px */
+  background-color: var(--white-color);
+  opacity: 0;
+}
+
+header nav .nav-mobile-tab[aria-selected='true']::after {
+  opacity: 1;
+}
+
+/* external L1 items (see buildMobileDrilldown) are plain links, not
+   selectable tabs - laid out as a row (icon beside label) instead of the
+   column stack the other tabs use to reserve space for their underline
+   indicator, which this variant never shows */
+header nav .nav-mobile-tab-external {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.375rem; /* 6px */
+}
+
+header nav .nav-mobile-tab-external::after {
+  content: none;
+}
+
+header nav .nav-mobile-panel {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  background-color: var(--white-color);
+}
+
+/* takeover used by createMobileDrillOverlay in header.js: replaces the
+   drawer's tab strip + secondary list with a back row + current level's
+   children. Revealed underneath as .nav-mobile-drilldown exits (above); only
+   animates itself when fully closing (.nav-mobile-drill-closing below) */
+header nav .nav-mobile-drill-overlay {
+  position: absolute;
+  inset: var(--nav-height) 0 0;
+  height: calc(100dvh - var(--nav-height));
+  background-color: var(--white-color);
+  overflow-y: auto;
+  visibility: hidden;
+}
+
+header nav.nav-mobile-drill-active .nav-mobile-drill-overlay {
+  visibility: visible;
+}
+
+header nav .nav-mobile-drill-overlay.nav-mobile-drill-closing {
+  visibility: visible;
+  transform: translateX(100%);
+  transition: transform 0.3s ease;
+}
+
+/* clips the current level's list (createMobileDrillOverlay) while off-screen mid-slide */
+header nav .nav-mobile-drill-stage {
+  overflow: hidden;
+}
+
+header nav .nav-mobile-drill-list {
+  transform: translateX(0);
+  transition: transform 0.3s ease;
+}
+
+header nav .nav-mobile-drill-list.nav-mobile-drill-enter-left {
+  transform: translateX(-100%);
+}
+
+header nav .nav-mobile-drill-list.nav-mobile-drill-enter-right {
+  transform: translateX(100%);
+}
+
+header nav .nav-mobile-back {
+  width: 100%;
+  border-bottom: 0.0625rem solid var(--pale-grey-50-color); /* 1px */
+  color: var(--secondary-color);
+}
+
+header nav .nav-mobile-back .icon-mask {
+  width: 1.25rem; /* 20px */
+  height: 1.25rem; /* 20px */
+}
+
+header nav a.nav-mobile-home,
+header nav a.nav-mobile-drill-item,
+header nav button.nav-mobile-drill-item,
+header nav button.nav-mobile-back {
+  display: flex;
+  align-items: center;
+  gap: 0.9375rem; /* 15px */
+  margin: 0;
+  border: 0;
+  padding: 0.9063rem 0.9375rem; /* 14.5px, 15px */
+  background: none;
+  font-family: inherit;
+  font-size: 1rem; /* 16px */
+  font-weight: 500;
+  text-decoration: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+header nav a.nav-mobile-home {
+  color: var(--secondary-color);
+}
+
+/* both drill-in categories (buttons) and leaf links (anchors) are grey - only
+   Home (a.nav-mobile-home above) keeps the blue "go somewhere now" treatment */
+header nav a.nav-mobile-drill-item,
+header nav button.nav-mobile-drill-item {
+  justify-content: space-between;
+  width: 100%;
+  color: var(--medium-grey-color);
+}
+
+/* the drilled-in (secondary+) level is visually nested one step further than
+   the top-level drawer list (.nav-mobile-panel), which keeps its 15px inset */
+header nav .nav-mobile-drill-overlay a.nav-mobile-drill-item,
+header nav .nav-mobile-drill-overlay button.nav-mobile-drill-item {
+  padding-left: 3.4375rem; /* 55px */
+}
+
+header nav .nav-mobile-drill-item .icon-mask {
+  width: 1.875rem; /* 30px */
+  height: 1.875rem; /* 30px */
+}
+
+header nav .icon-chevron-right::after {
+  mask-image: url('/icons/icn_chevron_right.svg');
+}
+
+header nav .icon-chevron-left::after {
+  mask-image: url('/icons/icn_chevron_right.svg');
+  transform: scaleX(-1);
+}
+
+/* reuses the solid-down arrow rotated to point right */
+header nav .icon-arrow-solid-right::after {
+  mask-image: url('/icons/icn_arrow_solid_down.svg');
+  transform: rotate(-90deg);
+}
+
+header nav ul {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+  font-size: var(--font-size-body-s);
+}
+
+/* cancels styles.css's global `ul li::before` triangle bullet marker - these
+   are plain content lists, not authored bullet lists */
+header nav ul li::before {
+  content: none;
+}
+
+header nav .default-content-wrapper > ul > li {
+  font-weight: 500;
+  padding: 0.75rem 0; /* 12px */
+}
+
+header nav .default-content-wrapper > ul > li > ul {
+  margin-top: 0.5rem; /* 8px */
+}
+
+header nav .default-content-wrapper > ul > li > ul > li {
+  font-weight: 400;
+  padding: 0.5rem 0 0.5rem 1rem; /* 8px, 16px */
+}
+
+/* secondary nav's nested categories only ever show through the accordion
+   mega menu (desktop) or drill overlay (mobile/tablet), see
+   decorateSecondaryMegaMenu in header.js */
+header nav .nav-secondary-sections .default-content-wrapper > ul > li > ul {
+  display: none;
+}
+
+header nav .nav-secondary-drill-indicator {
+  width: 0.75rem; /* 12px */
+  height: 0.75rem; /* 12px */
+  margin-left: 0.25rem; /* 4px */
+  vertical-align: middle;
+}
+
+/* a real <button> (see decorateSecondaryMegaMenu in header.js), so reset the
+   browser's default button chrome - sizing/positioning are set where it's
+   shown, in the desktop breakpoint below */
+header nav .nav-secondary-close-indicator {
+  margin: 0;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: var(--medium-grey-color);
+  cursor: pointer;
+}
+
+header nav .nav-external-link .icon-mask {
+  width: 1.25rem; /* 20px */
+  height: 1.25rem; /* 20px */
+  margin-left: 0.3125rem; /* 5px */
+  vertical-align: middle;
+}
+
+/* tool container built by decorateSiteSelector; the site/language selectors
+   inside are styled by blocks/site-selector and blocks/language-selector */
+header nav .nav-tools-selectors {
+  display: none;
+}
+
+/* tool container built by decorate(); the search/sign-in/resume triggers
+   inside are styled by their own block CSS */
+header nav .nav-secondary-tools {
+  grid-area: tools;
+  display: flex;
+  align-items: stretch;
+  height: 100%;
+  gap: 0;
+}
+
+/* shared icon sizing for the search + sign-in triggers (their block CSS owns
+   the rest): 30px on the compact mobile/tablet masthead, 24px at desktop (see
+   the 1024px breakpoint's override below) */
+header nav .search-toggle .icon-mask,
+header nav .sign-in .icon-mask {
+  width: 1.875rem; /* 30px */
+  height: 1.875rem; /* 30px */
+}
+
+/* mobile masthead only shows one highlighted CTA at a time - when
+   resume-application is also authored it takes the fill and sign-in reverts
+   to a plain icon (tablet/desktop already give resume-application its own
+   unconditional fill, so this is a no-op there) */
+header nav .nav-secondary-tools:has(.resume-application) .sign-in {
+  background-color: transparent;
+}
+
+@media (width >= 768px) {
+  header nav {
+    height: var(--nav-height);
+    grid-template: 'hamburger brand tools' var(--nav-height) / auto 1fr auto;
+    padding: 0 0 0 0.9375rem; /* 15px */
+  }
+
+  header nav[aria-expanded='true'] {
+    grid-template:
+      'hamburger brand tools' var(--nav-height)
+      'primary-drawer primary-drawer primary-drawer' auto
+      'secondary-drawer secondary-drawer secondary-drawer' auto / auto 1fr auto;
+  }
+
+  /* shared padding for the search + sign-in triggers (their block CSS owns
+     the rest) */
+  header nav .search-toggle,
+  header nav .sign-in {
+    padding: 0 0.9375rem; /* 15px */
+  }
+}
+
+@media (width >= 1024px) {
+  header nav .nav-wrapper {
+    position: relative;
+  }
+
+  /* full-bleed rows: background spans edge-to-edge, sized only by height;
+     content is capped/centered by .nav-*-row-inner below. `display: block`
+     overrides the base rule's `display: contents` above */
+  header nav .nav-primary-row,
+  header nav .nav-secondary-row {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+  }
+
+  header nav {
+    display: block;
+    height: auto;
+    padding: 0;
+  }
+
+  header nav[aria-expanded='true'] {
+    min-height: 0;
+    overflow: visible;
+  }
+
+  header nav .nav-primary-row {
+    height: var(--header-primary-row-height);
+    background-color: var(--accent-1-color);
+  }
+
+  header nav .nav-secondary-row {
+    height: var(--header-secondary-row-height);
+    background-color: var(--primary-color);
+  }
+
+  /* content column: capped at the Figma frame width and centered within the
+     full-bleed row above; row's own flex/gap/gutter rules live here instead */
+  header nav .nav-primary-row-inner,
+  header nav .nav-secondary-row-inner {
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    max-width: 76.875rem; /* 1230px */
+    margin: 0 auto;
+    padding: 0 0.9375rem; /* 15px */
+  }
+
+  header nav .nav-primary-row-inner {
+    justify-content: space-between;
+    gap: 1.875rem; /* 30px */
+  }
+
+  header nav .nav-secondary-row-inner {
+    justify-content: space-between;
+    gap: 1.25rem; /* 20px */
+  }
+
   header nav .nav-hamburger {
     display: none;
     visibility: hidden;
   }
-}
 
-/* brand */
-header .nav-brand {
-  grid-area: brand;
-  flex-basis: 128px;
-  font-size: var(--font-size-heading-s);
-  font-weight: 700;
-  line-height: 1;
-}
+  header nav .nav-mobile-drilldown {
+    display: none;
+  }
 
-header nav .nav-brand img {
-  width: 128px;
-  height: auto;
-}
-
-/* sections */
-header nav .nav-sections {
-  grid-area: sections;
-  flex: 1 1 auto;
-  display: none;
-  visibility: hidden;
-}
-
-header nav[aria-expanded='true'] .nav-sections {
-  display: block;
-  visibility: visible;
-  align-self: start;
-}
-
-header nav .nav-sections ul {
-  list-style: none;
-  padding-left: 0;
-  font-size: var(--font-size-body-s);
-}
-
-header nav .nav-sections ul > li {
-  font-weight: 500;
-}
-
-header nav .nav-sections ul > li > ul {
-  margin-top: 0;
-}
-
-header nav .nav-sections ul > li > ul > li {
-  font-weight: 400;
-}
-
-@media (width >= 900px) {
-  header nav .nav-sections {
+  header nav .nav-primary-sections,
+  header nav .nav-secondary-sections {
+    grid-area: unset;
     display: block;
     visibility: visible;
+    flex: 1 1 auto;
     white-space: nowrap;
+    padding: 0;
+    border-top: 0;
   }
 
-  header nav[aria-expanded='true'] .nav-sections {
-    align-self: unset;
+  header nav .default-content-wrapper > ul {
+    display: flex;
+    padding: 0;
+    align-items: center;
+    font-size: 1rem; /* 16px */
   }
 
-  header nav .nav-sections .nav-drop {
+  header nav .default-content-wrapper > ul > li {
+    padding: 0 0.9375rem; /* 15px */
+    margin: 0;
     position: relative;
-    padding-right: 16px;
+  }
+
+  header nav .nav-secondary-sections .default-content-wrapper > ul {
+    gap: 1.875rem; /* 30px */
+  }
+
+  /* when authors provide one secondary-nav list per primary tab, only the
+     active tab's list shows (see decoratePrimaryTabs in header.js) */
+  header nav .nav-secondary-sections .nav-secondary-list-hidden {
+    display: none;
+  }
+
+  /* primary nav items are flat desktop tabs (see decoratePrimaryTabs in
+     header.js); nested sub-lists are only for the mobile drill-down */
+  header nav .nav-primary-sections .default-content-wrapper > ul > li > ul {
+    display: none;
+  }
+
+  /* current-section pill, per Figma's "active" label state */
+  header nav .nav-primary-sections .nav-current > a {
+    display: flex;
+    align-items: center;
+    height: 2.5rem; /* 40px */
+    padding: 0 0.625rem; /* 10px */
+    background-color: rgb(from var(--white-color) r g b / 20%);
+    border-radius: 0.625rem; /* 10px */
+    color: var(--white-color);
+    font-family: var(--font-family);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--line-height-tight);
+  }
+
+  header nav .nav-secondary-drill-indicator,
+  header nav .nav-secondary-close-indicator {
+    display: none;
+  }
+
+  /* secondary-nav labels reserve the full row height whether open or closed
+     - otherwise opening one would resize just that item, visibly jolting it
+     and its neighbors (the reported "flickering" on clicking a menu item) */
+  header nav .nav-secondary-link {
+    display: flex;
+    align-items: center;
+    height: var(--header-secondary-row-height);
+    transition: background-color 0.2s ease, color 0.2s ease, padding 0.2s ease;
+  }
+
+  /* selected secondary-nav label: pale-grey pill with blue text. Right
+     padding reserves room for .nav-secondary-close-indicator, a sibling
+     button (can't nest a <button> inside this <a>) positioned over the pill */
+  header nav .nav-secondary-link[aria-expanded='true'] {
+    gap: 0.625rem; /* 10px */
+    padding: 0 2.75rem 0 0.9375rem; /* 44px, 15px */
+    background-color: var(--pale-grey-25-color);
+    border-radius: 0.3125rem 0.3125rem 0 0; /* 5px, 5px */
+    color: var(--secondary-color);
+    font-weight: var(--font-weight-medium);
+  }
+
+  header nav .nav-secondary-sections .default-content-wrapper > ul > li:has(> .nav-secondary-link[aria-expanded='true']) > .nav-secondary-close-indicator {
+    display: block;
+    position: absolute;
+    top: 50%;
+    right: 0.9375rem; /* 15px */
+    width: 1.5rem; /* 24px */
+    height: 1.5rem; /* 24px */
+    transform: translateY(-50%);
+  }
+
+  header nav .nav-tools-selectors {
+    display: flex;
+    align-items: center;
+    gap: 1.875rem; /* 30px */
+    flex: none;
+    margin-left: 1.875rem; /* 30px */
+  }
+
+  header nav .nav-secondary-tools {
+    flex: none;
+  }
+
+  /* shared icon sizing for the search + sign-in triggers at desktop */
+  header nav .search-toggle .icon-mask,
+  header nav .sign-in .icon-mask {
+    width: 1.5rem; /* 24px */
+    height: 1.5rem; /* 24px */
+  }
+
+  /* L2 tabs are auto-width - long labels wrap to a second row instead of
+     growing the tab or truncating */
+  header nav .nav-secondary-sections .default-content-wrapper > ul > li {
+    position: relative;
+    white-space: normal;
+    padding: 0;
+  }
+
+  /* secondary nav's accordion flyout: a narrow 330px white card below the
+     clicked L2 label. opacity/visibility/transform (not display) so it can
+     animate; visibility still removes it from layout/tab order while closed */
+  header nav .nav-accordion-flyout {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem; /* 10px */
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 20.625rem; /* 330px */
+    padding: 0.625rem 1.25rem; /* 10px, 20px */
+    background-color: var(--white-color);
+    color: var(--medium-grey-color);
+    box-shadow: 0 0.25rem 0.25rem rgb(0 0 0 / 25%); /* 4px, 4px */
+    z-index: 1;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-0.5rem); /* -8px */
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s linear 0.2s;
+  }
+
+  header nav .nav-secondary-sections .default-content-wrapper > ul > li:has(> .nav-secondary-link[aria-expanded='true']) > .nav-accordion-flyout {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+
+  header nav .nav-accordion-flyout hr {
+    height: 0;
+    margin: 0;
+    border: 0;
+    border-top: 0.0625rem solid var(--pale-grey-50-color); /* 1px */
+  }
+
+  /* L3 category accordion: grey label + chevron, turning blue with the
+     chevron flipped up when open */
+  header nav .nav-accordion-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.625rem; /* 10px */
+    width: 100%;
+    margin: 0;
+    border: 0;
+    padding: 0.9375rem; /* 15px */
+    background: none;
+    color: var(--medium-grey-color);
+    font-family: inherit;
+    font-size: 1rem; /* 16px */
+    font-weight: var(--font-weight-medium);
+    text-align: left;
     cursor: pointer;
   }
 
-  header nav .nav-sections .nav-drop::after {
-    content: '';
-    display: inline-block;
-    position: absolute;
-    top: 0.5em;
-    right: 2px;
-    transform: rotate(135deg);
-    width: 6px;
-    height: 6px;
-    border: 2px solid currentcolor;
-    border-radius: 0 1px 0 0;
-    border-width: 2px 2px 0 0;
+  header nav .nav-accordion-trigger .icon-mask {
+    flex: none;
+    width: 1.5rem; /* 24px */
+    height: 1.5rem; /* 24px */
+    transition: transform 0.2s ease;
   }
 
-  header nav .nav-sections .nav-drop[aria-expanded='true']::after {
-    top: unset;
-    bottom: 0.5em;
-    transform: rotate(315deg);
+  header nav .nav-accordion-trigger[aria-expanded='true'] {
+    color: var(--secondary-color);
   }
 
-  header nav .nav-sections ul {
+  header nav .nav-accordion-trigger[aria-expanded='true'] .icon-mask {
+    transform: rotate(180deg);
+  }
+
+  /* L4 page links revealed under an open L3 category, animated via a CSS
+     grid 0fr->1fr row-track (can transition, unlike display:none/flex) -
+     the panel is the grid track, panel-content is its item, `min-height: 0`
+     lets it actually shrink to the track's height instead of forcing it open */
+  header nav .nav-accordion-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    overflow: hidden;
+    transition: grid-template-rows 0.25s ease;
+  }
+
+  header nav .nav-accordion-trigger[aria-expanded='true'] + .nav-accordion-panel {
+    grid-template-rows: 1fr;
+  }
+
+  header nav .nav-accordion-panel-content {
     display: flex;
-    gap: 24px;
-    margin: 0;
+    flex-direction: column;
+    gap: 1.5625rem; /* 25px */
+    min-height: 0;
+    padding-left: 0.9375rem; /* horizontal padding is safe unconditionally - it doesn't add height; 15px */
+    transition: padding-block 0.25s ease;
   }
 
-  header nav .nav-sections .default-content-wrapper > ul > li {
-    flex: 0 1 auto;
-    position: relative;
+  /* vertical padding only applies once open, so the collapsed panel actually
+     reaches 0 height instead of a fixed sliver */
+  header nav .nav-accordion-trigger[aria-expanded='true'] + .nav-accordion-panel .nav-accordion-panel-content {
+    padding-block: 0.625rem 1.25rem; /* 10px, 20px */
   }
 
-  header nav .nav-sections .default-content-wrapper > ul > li > ul {
-    display: none;
-    position: relative;
+  @media (prefers-reduced-motion: reduce) {
+    header nav .nav-accordion-panel,
+    header nav .nav-accordion-flyout,
+    header nav .nav-secondary-link {
+      transition: none;
+    }
   }
 
-  header nav .nav-sections .default-content-wrapper > ul > li[aria-expanded='true'] > ul {
+  header nav a.nav-accordion-page-link {
+    color: var(--secondary-color);
+    font-size: var(--font-size-body-s);
+    font-weight: 400;
+    text-decoration: none;
+  }
+
+  header nav a.nav-accordion-page-link:hover {
+    text-decoration: underline;
+  }
+
+  /* a leaf item (no L4 children) - grey like a closed .nav-accordion-trigger,
+     so it doesn't stand out as "different" among its category siblings */
+  header nav a.nav-accordion-link {
     display: block;
-    position: absolute;
-    left: -24px;
-    width: 200px;
-    top: 150%;
-    padding: 16px;
-    background-color: var(--white-color);
-    white-space: initial;
+    padding: 0.9375rem; /* 15px */
+    color: var(--medium-grey-color);
+    font-size: 1rem; /* 16px */
+    font-weight: var(--font-weight-medium);
+    text-decoration: none;
   }
 
-  header nav .nav-sections .default-content-wrapper > ul > li > ul::before {
-    content: '';
-    position: absolute;
-    top: -8px;
-    left: 16px;
-    width: 0;
-    height: 0;
-    border-left: 8px solid transparent;
-    border-right: 8px solid transparent;
-    border-bottom: 8px solid var(--white-color);
-  }
-
-  header nav .nav-sections .default-content-wrapper > ul > li > ul > li {
-    padding: 8px 0;
+  header nav a.nav-accordion-link:hover {
+    text-decoration: underline;
   }
 }
 
-/* tools */
-header nav .nav-tools {
-  grid-area: tools;
+/*
+ * Header drawer (Sign in / Resume application): opened via the modal block
+ * (direction: right), which appends the dialog to <main> - so these rules
+ * target `.header-drawer` + its `.nav-drawer-*` content directly, not
+ * `header nav`, and rely on the global `.icon-mask` utility defined above.
+ * The drawer accordion is built by the shared drawer toolkit in
+ * blocks/header/header-commons.js (used by sign-in and resume-application).
+ */
+main .modal dialog.header-drawer {
+  inset: var(--nav-height) 0 0 auto;
+  margin: 0;
+  width: 100%;
+  max-width: 20rem; /* 320px */
+  height: calc(100dvh - var(--nav-height));
+  max-height: none;
+  border: 0;
+  border-top: 0.3125rem solid var(--secondary-color); /* 5px */
+  border-radius: 0;
+}
+
+/* a dialog's ::backdrop covers the full viewport by default (top layer,
+   above the header regardless of z-index) - inset it below the header so
+   the header stays visible/interactive while the drawer is open */
+.modal dialog.header-drawer::backdrop {
+  top: var(--nav-height);
+}
+
+.modal dialog.header-drawer .modal-content {
+  max-width: none;
+  max-height: none;
+  height: 100%;
+  padding: 0.9375rem 0.625rem; /* 15px, 10px */
+}
+
+@media (width >= 768px) {
+  main .modal dialog.header-drawer {
+    max-width: 25rem; /* 400px */
+    box-shadow: -0.5rem 0 0.7813rem rgb(0 0 0 / 10%); /* -8px, 12.5px */
+  }
+
+  .modal dialog.header-drawer .modal-content {
+    padding: 0.9375rem 1.875rem; /* 15px, 30px */
+  }
+}
+
+.header-drawer .nav-drawer-accordion {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Figma omits this divider for whichever channel is currently open - its
+   own expanded panel (margin-bottom: 20px below) already provides the
+   visual separation, so a line right under it would look like a double edge */
+.header-drawer .nav-drawer-channel:not(:has(> .nav-drawer-channel-toggle[aria-expanded='true'])) {
+  border-bottom: 0.0625rem solid var(--pale-grey-50-color); /* 1px */
+}
+
+.header-drawer .nav-drawer-channel-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem; /* 10px */
+  padding: 1.25rem 0; /* 20px */
+  border: 0;
+  background-color: transparent;
+  font-family: var(--font-family);
+  font-size: 1rem; /* 16px */
+  font-weight: var(--font-weight-bold);
+  color: var(--medium-grey-color);
+  text-align: left;
+  cursor: pointer;
+}
+
+.header-drawer .nav-drawer-channel-title {
+  flex: 1 0 0;
+}
+
+.header-drawer .nav-drawer-channel-arrow {
+  width: 1.5rem; /* 24px */
+  height: 1.5rem; /* 24px */
+  transition: transform 0.2s ease;
+}
+
+.header-drawer .nav-drawer-channel-arrow::after {
+  mask-image: url('/icons/icn_arrow_solid_down.svg');
+  background-color: var(--secondary-color);
+}
+
+.header-drawer .nav-drawer-channel-toggle[aria-expanded='true'] .nav-drawer-channel-arrow {
+  transform: rotate(180deg);
+}
+
+/* same CSS grid 0fr->1fr row-track technique as .nav-accordion-panel above -
+   `margin-bottom` only applies once expanded */
+.header-drawer .nav-drawer-channel-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  overflow: hidden;
+  transition: grid-template-rows 0.25s ease, margin-bottom 0.25s ease;
+}
+
+.header-drawer .nav-drawer-channel-toggle[aria-expanded='true'] + .nav-drawer-channel-panel {
+  grid-template-rows: 1fr;
+  margin-bottom: 1.25rem; /* 20px */
+}
+
+.header-drawer .nav-drawer-channel-panel-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9375rem; /* 15px */
+  min-height: 0;
+  padding-inline: 0.9375rem; /* horizontal padding is safe unconditionally - it doesn't add height; 15px */
+  background-color: var(--pale-grey-25-color);
+  border-radius: var(--border-radius-md);
+  transition: padding-block 0.25s ease;
+}
+
+.header-drawer .nav-drawer-channel-toggle[aria-expanded='true'] + .nav-drawer-channel-panel .nav-drawer-channel-panel-content {
+  padding-block: 0.9375rem; /* 15px */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header-drawer .nav-drawer-channel-panel {
+    transition: none;
+  }
+}
+
+.header-drawer .nav-drawer-buttons,
+.header-drawer .nav-drawer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9375rem; /* 15px */
+}
+
+.header-drawer .nav-drawer-buttons:empty,
+.header-drawer .nav-drawer-links:empty {
+  display: none;
+}
+
+.header-drawer .nav-drawer-button {
+  width: 100%;
+  max-width: none;
+}
+
+.header-drawer .nav-drawer-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem; /* 10px */
+  font-size: 0.875rem; /* 14px */
+  font-weight: var(--font-weight-medium);
+  color: var(--secondary-color);
+}
+
+.header-drawer .nav-drawer-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3125rem; /* 5px */
+  border-radius: 0.25rem; /* 4px */
+  background-color: var(--accent-1-color);
+  color: var(--white-color);
+  font-size: 0.75rem; /* 12px */
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-tight);
+  text-transform: capitalize;
 }

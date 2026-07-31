@@ -1,0 +1,265 @@
+/*
+ * Site selector trigger + country-picker modal styles (blocks/site-selector).
+ * The trigger is rendered into the header by blocks/header/header.js
+ * (buildSiteSelectorTrigger); the country picker opens via the modal block and
+ * is reused by the SBG Sign In country-selector variant. Trigger selectors are
+ * scoped to the `.site-selector` block class, not `header nav`, so the block
+ * styles itself wherever it's placed; the modal appends under <main> and
+ * already sits at base scope (.site-selector-modal). The .language-selector
+ * overrides live in blocks/language-selector.
+ */
+
+.site-selector {
+  position: relative;
+}
+
+/* icon-globe is used by this block's own decorateSelector (also reused, with
+   placeholder: true, by blocks/language-selector) */
+.icon-globe::after {
+  mask-image: url('/icons/icn_globe.svg');
+}
+
+.icon-flag::after {
+  mask-image: url('/icons/flag.svg');
+}
+
+.icon-arrow-solid-down::after {
+  mask-image: url('/icons/icn_arrow_solid_down.svg');
+}
+
+/* font-weight/line-height set explicitly (not via `font: inherit`) so they
+   don't fall back to whatever the parent computes to */
+.site-selector-trigger {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem; /* 6px */
+  border: 0;
+  background: none;
+  color: inherit;
+  font-family: var(--font-family);
+  font-size: 1rem; /* 16px */
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-tight);
+  cursor: pointer;
+  padding: 0;
+}
+
+.site-selector-trigger .icon-globe,
+.site-selector-trigger .icon-flag {
+  width: 1.875rem; /* 30px */
+  height: 1.875rem; /* 30px */
+}
+
+.site-selector-trigger .icon-arrow-solid-down {
+  width: 1.5rem; /* 24px */
+  height: 1.5rem; /* 24px */
+}
+
+/* current-country flag on the trigger; the picker itself opens as a modal,
+   see .site-selector-modal further down */
+.site-selector-flag {
+  width: 1.875rem; /* 30px */
+  height: 1.875rem; /* 30px */
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+/* only ever shown on desktop (parent .nav-tools-selectors is display:none
+   until then), so this "popover card" chrome can live here unconditionally */
+.site-selector-options {
+  display: none;
+  position: absolute;
+  top: calc(100% + 0.75rem); /* 12px */
+  right: 0;
+  min-width: 11.25rem; /* 180px */
+  padding: 0.5rem 0; /* 8px */
+  background-color: var(--white-color);
+  color: var(--dark-grey-color);
+  box-shadow: 0 0.25rem 1rem rgb(0 0 0 / 20%); /* 4px, 16px */
+  border-radius: 0.25rem; /* 4px */
+  z-index: 1;
+}
+
+.site-selector-trigger[aria-expanded='true'] + .site-selector-options {
+  display: block;
+}
+
+.site-selector-options a {
+  display: block;
+  padding: 0.5rem 1rem; /* 8px, 16px */
+}
+
+.site-selector-options a:hover {
+  background-color: var(--pale-grey-25-color);
+}
+
+/*
+ * Site selector country picker, opened by .site-selector-trigger as a
+ * full-width modal (see buildSiteSelectorTrigger) - the same content is reused
+ * by the SBG Sign In "country selector" variant, opened as a .header-drawer
+ * instead (see decorateSignIn). The modal block appends the dialog to <main>,
+ * so these rules sit at base scope, not under `header nav`.
+ */
+.site-selector-modal .site-selector-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1.875rem; /* 30px */
+  padding-bottom: 1.875rem; /* 30px */
+}
+
+.site-selector-modal .site-selector-title {
+  margin: 0;
+  text-align: center;
+  font-size: 1.5rem; /* 24px */
+  font-weight: 400;
+  color: var(--medium-grey-color);
+}
+
+.site-selector-modal .site-selector-search {
+  display: flex;
+  align-items: center;
+  gap: 0.9375rem; /* 15px */
+  padding: 0.625rem 0.9375rem; /* 10px, 15px */
+  border: 0.0625rem solid var(--pale-grey-50-color); /* 1px */
+  border-radius: var(--border-radius-sm);
+}
+
+.site-selector-modal .site-selector-search-icon {
+  width: 1.0938rem; /* 17.5px */
+  height: 1.0938rem; /* 17.5px */
+  flex-shrink: 0;
+  background-color: var(--secondary-color);
+  mask: url("/icons/search-filled.svg") center / contain no-repeat;
+}
+
+.site-selector-modal .site-selector-search-input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: var(--medium-grey-color);
+  font: inherit;
+  font-size: 0.875rem; /* 14px */
+}
+
+/* the wrapper's :focus-within outline below is this input's only focus
+   indicator - without suppressing the input's own native ring too, both
+   show at once */
+.site-selector-modal .site-selector-search-input:focus {
+  outline: none;
+}
+
+/* visible focus indicator on the whole search bar (the input itself has no
+   border of its own to outline against) - WCAG 2.4.7 Focus Visible */
+.site-selector-modal .site-selector-search:focus-within {
+  outline: 0.125rem solid var(--secondary-color); /* 2px */
+  outline-offset: 0.125rem; /* 2px */
+}
+
+.site-selector-modal .site-selector-search-input::placeholder {
+  color: var(--light-grey-color);
+}
+
+.site-selector-modal .site-selector-regions {
+  display: flex;
+  flex-direction: column;
+  gap: 2.1875rem; /* 35px */
+}
+
+.site-selector-modal .site-selector-region {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem; /* 20px */
+}
+
+.site-selector-modal .site-selector-region[hidden] {
+  display: none;
+}
+
+.site-selector-modal .site-selector-region-title {
+  margin: 0;
+  font-size: 1.25rem; /* 20px */
+  font-weight: 400;
+  color: var(--light-grey-color);
+}
+
+.site-selector-modal .site-selector-countries {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.875rem 1.25rem; /* 30px, 20px */
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* the SBG Sign In country-selector variant reuses this same country list
+   inside the narrow (400px) .header-drawer panel instead of the full-width
+   modal - stays single-column regardless of viewport width, overriding the
+   multi-column breakpoints below (higher specificity, so no !important needed) */
+.header-drawer.site-selector-modal .site-selector-countries {
+  grid-template-columns: 1fr;
+}
+
+/* cancels styles.css's global `ul li` margin and `::before` triangle marker
+   - this list isn't a descendant of `header nav` (the modal appends it to
+   <main> instead), so it needs its own override rather than relying on the
+   matching `header nav ul li::before` rule above */
+.site-selector-modal .site-selector-country {
+  margin: 0;
+}
+
+.site-selector-modal .site-selector-country::before {
+  content: none;
+}
+
+.site-selector-modal .site-selector-country[hidden] {
+  display: none;
+}
+
+.site-selector-modal .site-selector-country-link {
+  display: flex;
+  align-items: center;
+  gap: 0.3125rem; /* 5px */
+  color: var(--medium-grey-color);
+  font-size: 1rem; /* 16px */
+  text-decoration: none;
+}
+
+.site-selector-modal .site-selector-country-link:hover .site-selector-country-name {
+  text-decoration: underline;
+}
+
+.site-selector-modal .site-selector-flag {
+  width: 1.875rem; /* 30px */
+  height: 1.875rem; /* 30px */
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.site-selector-modal .site-selector-no-results {
+  margin: 0;
+  color: var(--light-grey-color);
+}
+
+.site-selector-modal .site-selector-no-results[hidden] {
+  display: none;
+}
+
+@media (width >= 768px) {
+  .site-selector-modal .site-selector-countries {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (width >= 1024px) {
+  .site-selector-modal .site-selector-title {
+    font-size: 1.75rem; /* 28px */
+  }
+
+  .site-selector-modal .site-selector-countries {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}

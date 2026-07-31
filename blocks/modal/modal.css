@@ -29,10 +29,10 @@ body.modal-open {
     &::before {
       content: "";
       display: block;
-      width: 1rem; /* 16px */
-      height: 1rem; /* 16px */
+      width: 1.5rem; /* 24px */
+      height: 1.5rem; /* 24px */
       background-color: currentcolor;
-      mask: url("/icons/icn-close.svg") center / contain no-repeat;
+      mask: url("/icons/icn_close_standard.svg") center / contain no-repeat; /* Figma icn_close_standard */
     }
   }
 
@@ -56,6 +56,17 @@ body.modal-open {
       max-width: var(--content-max-width);
     }
 
+    .modal-content {
+      box-sizing: border-box;
+      overflow-y: auto;
+      overscroll-behavior: none;
+      width: 100%;
+      max-width: var(--content-max-width);
+      max-height: calc(100dvh - (2 * var(--nav-height)) - 3rem); /* 48px */
+      padding: 2.5rem; /* 40px */
+      margin: 0 auto;
+    }
+
     /* Size - full-width */
     &.modal-full-width {
       inset: 0;
@@ -66,6 +77,10 @@ body.modal-open {
       max-height: none;
       border: 0;
       border-radius: 0;
+
+      .modal-content {
+        max-height: calc(100dvh - 3rem); /* 48px */
+      }
 
       /*
        * modal-full-width's dialog spans the full viewport, but its content is
@@ -78,25 +93,6 @@ body.modal-open {
           var(--spacing-general-page-gap-xs),
           calc((100% - var(--content-max-width)) / 2 + var(--spacing-general-page-gap-xs))
         );
-      }
-    }
-
-    .modal-content {
-      box-sizing: border-box;
-      overflow-y: auto;
-      overscroll-behavior: none;
-      width: 100%;
-      max-width: var(--content-max-width);
-      max-height: calc(100dvh - (2 * var(--nav-height)) - 3rem); /* 48px */
-      padding: 2.5rem; /* 40px */
-      margin: 0 auto;
-    }
-
-    @media (width >= 900px) {
-      width: calc(100vw - 4rem); /* 64px */
-
-      .modal-content {
-        max-height: calc(100dvh - (2 * var(--nav-height)) - 4rem); /* 64px */
       }
     }
 
@@ -117,16 +113,42 @@ body.modal-open {
       transform: translateX(100vw);
     }
 
-    &:is(.modal-top, .modal-bottom, .modal-left, .modal-right).is-open {
+    &.modal-top.is-open,
+    &.modal-bottom.is-open,
+    &.modal-left.is-open,
+    &.modal-right.is-open {
       transform: translate(0, 0);
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      transition: none;
     }
 
     .section {
       padding: 0;
+    }
+
+    @media (width >= 900px) {
+      width: calc(100vw - 4rem); /* 64px */
+
+      .modal-content {
+        max-height: calc(100dvh - (2 * var(--nav-height)) - 4rem); /* 64px */
+      }
+
+      /*
+       * full-width dialogs (e.g. the site-selector country picker) already
+       * cover the entire viewport top-to-bottom (`inset: 0` above) rather
+       * than sitting below the header like the default content-width dialog,
+       * so reserving `2 * --nav-height` of the non-full-width calc above is
+       * wasted space here - it doesn't sit behind/around a header. That
+       * wasted space shrinks the scrollable area unnecessarily (most
+       * noticeably on short viewports, e.g. Chrome DevTools' device
+       * toolbar), making content look cropped well before the viewport is
+       * actually full.
+       */
+      &.modal-full-width .modal-content {
+        max-height: calc(100dvh - 4rem); /* 64px */
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
     }
   }
 }

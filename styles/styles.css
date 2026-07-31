@@ -133,7 +133,7 @@
   --content-max-width-md: 50rem; /* 800px */
 
   /* nav height */
-  --nav-height: 4rem;
+  --nav-height: 3.125rem; /* 50px */
 
   /* button component tokens */
   --button-font-weight: var(--font-weight-bold);
@@ -191,6 +191,9 @@
 
 @media (width >= 768px) {
   :root {
+    /* nav height */
+    --nav-height: 5.3125rem; /* 85px */
+
     /* body sizes: only the footer size (xs) scales down on desktop */
     --font-size-body-xs: 0.75rem;
 
@@ -210,6 +213,14 @@
     /* spacings */
     --spacing-general-section-padding-lr: 1.875rem; /* 30px */
     --spacing-general-page-gap-lg: 4.375rem; /* 70px */
+  }
+}
+
+@media (width >= 1024px) {
+  :root {
+    --header-primary-row-height: 5.9375rem; /* 95px */
+    --header-secondary-row-height: 3.75rem; /* 60px */
+    --nav-height: calc(var(--header-primary-row-height) + var(--header-secondary-row-height)); /* 155px */
   }
 }
 
@@ -556,6 +567,9 @@ button.button.accent {
   border-color: var(--button-primary-color-border);
   background-color: var(--button-primary-color-background);
   color: var(--button-primary-color-text);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
 a.button.primary:hover,
@@ -672,7 +686,7 @@ a.cta-link::after {
   width: var(--link-cta-icon-size);
   height: var(--link-cta-icon-size);
   background-color: currentcolor;
-  mask: url("/icons/chevron-right.svg") center / contain no-repeat;
+  mask: url("/icons/icn_chevron_right.svg") center / contain no-repeat;
 }
 
 @media (width >= 768px) {
@@ -685,6 +699,20 @@ main img {
   max-width: 100%;
   width: auto;
   height: auto;
+}
+
+/* visually hides content while keeping it in the accessibility tree - e.g.
+   "opens in a new window" context on an external link's visible icon */
+.sr-only {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .icon {
@@ -787,10 +815,6 @@ main > .section.rte-colorway-neutral > .default-content-wrapper {
 }
 
 @media (width >= 768px) {
-  main > .section > div {
-    padding: 0 2rem;
-  }
-
   /* .section repeated (not a typo) pads specificity to match/beat the
      block-spacing-* rules above, so this applies regardless of variant */
   main > .section.section > .breadcrumb-wrapper + div {

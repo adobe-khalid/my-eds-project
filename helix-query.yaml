@@ -14,3 +14,18 @@ indices:
       robots:
         select: head > meta[name="robots"]
         value: attribute(el, "content")
+      hideInNav:
+        select: head > meta[name="hideinnav"]
+        value: attribute(el, "content")
+      isPlaceholder:
+        select: head > meta[name="isplaceholder"]
+        value: attribute(el, "content")
+      externalLink:
+        select: head > meta[name="externallink"]
+        value: attribute(el, "content")
+      externalLinkUrl:
+        select: head > meta[name="externallinkurl"]
+        value: attribute(el, "content")
+      showCountrySelectorSignIn:
+        select: head > meta[name="showcountryselectorsignin"]
+        value: attribute(el, "content")

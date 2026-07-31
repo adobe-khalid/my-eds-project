@@ -31,6 +31,12 @@
         {
           "component": "boolean",
           "valueType": "boolean",
+          "name": "isPlaceholder",
+          "label": "Placeholder Page (nav label isn't a direct link)"
+        },
+        {
+          "component": "boolean",
+          "valueType": "boolean",
           "name": "externalLink",
           "label": "Is External URL"
         },
@@ -41,6 +47,12 @@
           "condition": {
             "===": [{ "var": "externalLink" }, true]
           }
+        },
+        {
+          "component": "boolean",
+          "valueType": "boolean",
+          "name": "showCountrySelectorSignIn",
+          "label": "Sign In shows country selector (SBG multi-market site)"
         }
       ]
     }

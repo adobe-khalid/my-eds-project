@@ -1,0 +1,41 @@
+/*
+ * Language selector styles (blocks/language-selector). Rendered into the header
+ * by blocks/header/header.js (buildLanguageSelector); reuses the site-selector
+ * trigger/options base styles (blocks/site-selector) and overrides them here.
+ * Selectors are scoped to the `.language-selector` block class, not
+ * `header nav`, so the block styles itself wherever it's placed.
+ */
+
+.language-selector .site-selector-options {
+  min-width: 18.75rem; /* 300px */
+  padding: 1.875rem; /* 30px */
+  gap: 0.9375rem; /* 15px */
+  border-radius: var(--border-radius-sm);
+  box-shadow: var(--box-shadow);
+}
+
+/* non-functional placeholder - the current 3 sites don't have real language
+   switching yet, so selecting an option only updates the trigger label (see
+   decorateSelector in blocks/site-selector), it doesn't navigate */
+.language-selector .site-selector-trigger[aria-expanded='true'] + .site-selector-options {
+  display: flex;
+  flex-direction: column;
+}
+
+.language-option {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem; /* 10px */
+  padding: 0;
+  color: var(--medium-grey-color);
+  font-size: 1rem; /* 16px */
+  cursor: pointer;
+}
+
+.language-option input[type='radio'] {
+  width: 1.25rem; /* 20px */
+  height: 1.25rem; /* 20px */
+  margin: 0;
+  accent-color: var(--secondary-color);
+  flex-shrink: 0;
+}

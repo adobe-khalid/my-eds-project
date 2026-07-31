@@ -20,7 +20,13 @@
       "page-title",
       "embed",
       "buttons-horizontal",
-      "nav-buttons"
+      "nav-buttons",
+      "resume-application",
+      "site-selector",
+      "language-selector",
+      "sign-in",
+      "brand",
+      "search"
     ]
   },
   {
@@ -57,9 +63,34 @@
     ]
   },
   {
+    "id": "language-selector",
+    "components": [
+      "language-selector-item"
+    ]
+  },
+  {
     "id": "nav-buttons",
     "components": [
       "nav-buttons-item"
+    ]
+  },
+  {
+    "id": "resume-application",
+    "components": [
+      "resume-application-item"
+    ]
+  },
+  {
+    "id": "sign-in",
+    "components": [
+      "sign-in-item"
+    ]
+  },
+  {
+    "id": "site-selector",
+    "components": [
+      "site-selector-region",
+      "site-selector-country"
     ]
   }
 ]
