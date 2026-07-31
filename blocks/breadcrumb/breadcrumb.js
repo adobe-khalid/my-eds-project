@@ -1,4 +1,4 @@
-import { getLocaleRoot, fetchQueryIndex } from '../../scripts/utils/sb-decorators.js';
+import { getLocaleRoot, getPagePath, fetchQueryIndex } from '../../scripts/utils/sb-decorators.js';
 import { fetchPlaceholders } from '../../scripts/placeholders.js';
 
 /**
@@ -51,7 +51,7 @@ async function buildCrumbs(localeRoot, ancestorSegments) {
 export default async function decorate(block) {
   // synchronous (no fetch) so a hidden breadcrumb never paints, avoiding CLS
   const localeRoot = getLocaleRoot();
-  const segments = window.location.pathname
+  const segments = getPagePath()
     .slice(localeRoot.length)
     .split('/')
     .filter(Boolean);

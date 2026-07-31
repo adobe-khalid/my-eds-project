@@ -18,15 +18,37 @@ function toId(name) {
 export const DEFAULT_LOCALE = 'en';
 
 /**
+ * Normalizes `window.location.pathname` to the clean, delivery-shaped path
+ * (e.g. `/en/foo`) regardless of environment. On the raw AEM author
+ * instance's own render, the path is instead the JCR content path
+ * (`/content/{tenant}/{site}/en/foo.html`) - this codebase is shared across
+ * multiple sites/tenants, so rather than hardcode any one site's tenant/site
+ * segment names, it detects that shape structurally (AEM content paths
+ * always start with a literal `content` segment, followed by exactly the
+ * tenant and site segments) and strips those 3 segments, plus a trailing
+ * `.html`/`.htm` suffix when present. No-op on the aem.page/aem.live
+ * delivery domain, localhost, or Universal Editor's canvas (which proxies
+ * the delivery-shaped markup), since none of those start with `/content/`.
+ * @returns {string} the normalized pathname
+ */
+export function getPagePath() {
+  const { pathname } = window.location;
+  const segments = pathname.split('/');
+  const path = segments[1] === 'content'
+    ? `/${segments.slice(4).join('/')}` || '/'
+    : pathname;
+  return path.replace(/\.html?$/, '');
+}
+
+/**
  * Standard Bank content is authored per-language under a locale folder
- * (`/content/ghana/ghana-bank/en/...`, delivered as `/en/...`). This derives
- * the current page's locale segment (the first path segment), falling back
- * to the default locale for locale-less paths (e.g. the site root or the
- * 404 page).
+ * (delivered as `/en/...`). This derives the current page's locale segment
+ * (the first path segment), falling back to the default locale for
+ * locale-less paths (e.g. the site root or the 404 page).
  * @returns {string} the locale segment (e.g. `en`)
  */
 export function getLocale() {
-  const [, locale] = window.location.pathname.split('/');
+  const [, locale] = getPagePath().split('/');
   return locale || DEFAULT_LOCALE;
 }
 

@@ -4,23 +4,23 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
-}
 
-/*
- * .text-left/.text-center (styles/styles.css) only set text-align — override
- * align-items here too, with matching specificity, so the flex layout follows
- * the author's chosen alignment regardless of stylesheet load order.
- */
-.page-title.text-left {
-  align-items: flex-start;
-  text-align: left;
-}
+  /*
+   * .text-left/.text-center (styles/styles.css) only set text-align — override
+   * align-items here too, with matching specificity, so the flex layout follows
+   * the author's chosen alignment regardless of stylesheet load order.
+   */
+  &.text-left {
+    align-items: flex-start;
+    text-align: left;
+  }
 
-.page-title-headline {
-  color: var(--color-headline);
-  margin: 0;
-}
+  .page-title-headline {
+    color: var(--color-headline);
+    margin: 0;
+  }
 
-.page-title-description {
-  color: var(--color-text);
+  .page-title-description {
+    color: var(--color-text);
+  }
 }

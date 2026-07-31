@@ -2,135 +2,131 @@ body.modal-open {
   overflow: hidden;
 }
 
-.modal dialog::backdrop {
-  background-color: rgb(255 255 255 / 50%);
-}
+.modal {
+  .close-button {
+    position: absolute;
+    top: 0.5rem; /* 8px */
+    right: var(--spacing-general-page-gap-xs);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem; /* 44px */
+    height: 2.75rem; /* 44px */
+    margin: 0;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    background-color: transparent;
+    color: var(--color-text);
+    line-height: 0;
+    cursor: pointer;
+    transition: all 0.3s ease;
 
-.modal dialog {
-  border-radius: var(--border-radius-md);
-  border: 1px solid var(--pale-grey-50-color);
-  box-shadow: var(--box-shadow);
-  overscroll-behavior: none;
-  overflow-y: hidden;
-  width: calc(100vw - 3rem); /* 48px */
-  max-height: calc(100dvh - (2 * var(--nav-height)));
-  padding: 0;
-  transition: transform 0.3s ease;
-}
+    &:hover {
+      transform: scale(1.1);
+    }
 
-/* Size - content-width */
-.modal dialog.modal-content-width {
-  max-width: var(--content-max-width);
-}
-
-/* Size - full-width */
-.modal dialog.modal-full-width {
-  inset: 0;
-  margin: 0;
-  width: 100vw;
-  height: 100dvh;
-  max-width: none;
-  max-height: none;
-  border: 0;
-  border-radius: 0;
-}
-
-.modal dialog .modal-content {
-  box-sizing: border-box;
-  overflow-y: auto;
-  overscroll-behavior: none;
-  width: 100%;
-  max-width: var(--content-max-width);
-  max-height: calc(100dvh - (2 * var(--nav-height)) - 3rem); /* 48px */
-  padding: 2.5rem; /* 40px */
-  margin: 0 auto;
-}
-
-@media (width >= 900px) {
-  .modal dialog {
-    width: calc(100vw - 4rem); /* 64px */
+    &::before {
+      content: "";
+      display: block;
+      width: 1rem; /* 16px */
+      height: 1rem; /* 16px */
+      background-color: currentcolor;
+      mask: url("/icons/icn-close.svg") center / contain no-repeat;
+    }
   }
 
-  .modal dialog .modal-content {
-    max-height: calc(100dvh - (2 * var(--nav-height)) - 4rem); /* 64px */
+  dialog {
+    border-radius: var(--border-radius-md);
+    border: 1px solid var(--pale-grey-50-color);
+    box-shadow: var(--box-shadow);
+    overscroll-behavior: none;
+    overflow-y: hidden;
+    width: calc(100vw - 3rem); /* 48px */
+    max-height: calc(100dvh - (2 * var(--nav-height)));
+    padding: 0;
+    transition: transform 0.3s ease;
+
+    &::backdrop {
+      background-color: rgb(255 255 255 / 50%);
+    }
+
+    /* Size - content-width */
+    &.modal-content-width {
+      max-width: var(--content-max-width);
+    }
+
+    /* Size - full-width */
+    &.modal-full-width {
+      inset: 0;
+      margin: 0;
+      width: 100vw;
+      height: 100dvh;
+      max-width: none;
+      max-height: none;
+      border: 0;
+      border-radius: 0;
+
+      /*
+       * modal-full-width's dialog spans the full viewport, but its content is
+       * still capped at --content-max-width (see .modal-content) — keep the
+       * close button aligned with that content column's edge instead of the
+       * viewport's edge.
+       */
+      .close-button {
+        right: max(
+          var(--spacing-general-page-gap-xs),
+          calc((100% - var(--content-max-width)) / 2 + var(--spacing-general-page-gap-xs))
+        );
+      }
+    }
+
+    .modal-content {
+      box-sizing: border-box;
+      overflow-y: auto;
+      overscroll-behavior: none;
+      width: 100%;
+      max-width: var(--content-max-width);
+      max-height: calc(100dvh - (2 * var(--nav-height)) - 3rem); /* 48px */
+      padding: 2.5rem; /* 40px */
+      margin: 0 auto;
+    }
+
+    @media (width >= 900px) {
+      width: calc(100vw - 4rem); /* 64px */
+
+      .modal-content {
+        max-height: calc(100dvh - (2 * var(--nav-height)) - 4rem); /* 64px */
+      }
+    }
+
+    /* directional slide-in animation, driven by openModal's `direction` option */
+    &.modal-top {
+      transform: translateY(-100vh);
+    }
+
+    &.modal-bottom {
+      transform: translateY(100vh);
+    }
+
+    &.modal-left {
+      transform: translateX(-100vw);
+    }
+
+    &.modal-right {
+      transform: translateX(100vw);
+    }
+
+    &:is(.modal-top, .modal-bottom, .modal-left, .modal-right).is-open {
+      transform: translate(0, 0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+
+    .section {
+      padding: 0;
+    }
   }
-}
-
-/* directional slide-in animation, driven by openModal's `direction` option */
-.modal dialog.modal-top {
-  transform: translateY(-100vh);
-}
-
-.modal dialog.modal-bottom {
-  transform: translateY(100vh);
-}
-
-.modal dialog.modal-left {
-  transform: translateX(-100vw);
-}
-
-.modal dialog.modal-right {
-  transform: translateX(100vw);
-}
-
-.modal dialog.modal-top.is-open,
-.modal dialog.modal-bottom.is-open,
-.modal dialog.modal-left.is-open,
-.modal dialog.modal-right.is-open {
-  transform: translate(0, 0);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .modal dialog {
-    transition: none;
-  }
-}
-
-.modal .close-button {
-  position: absolute;
-  top: 0.5rem; /* 8px */
-  right: var(--spacing-general-page-gap-xs);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.75rem; /* 44px */
-  height: 2.75rem; /* 44px */
-  margin: 0;
-  border: none;
-  border-radius: 0;
-  padding: 0;
-  background-color: transparent;
-  color: var(--color-text);
-  line-height: 0;
-  cursor: pointer;
-  transition: all 0.3s ease;
-}
-
-.modal .close-button:hover {
-  transform: scale(1.1);
-}
-
-/*
- * modal-full-width's dialog spans the full viewport, but its content is still
- * capped at --content-max-width (see .modal-content) — keep the close button
- * aligned with that content column's edge instead of the viewport's edge.
- */
-.modal dialog.modal-full-width .close-button {
-  right: max(
-    var(--spacing-general-page-gap-xs),
-    calc((100% - var(--content-max-width)) / 2 + var(--spacing-general-page-gap-xs))
-  );
-}
-
-.modal .close-button::before {
-  content: "";
-  display: block;
-  width: 1rem; /* 16px */
-  height: 1rem; /* 16px */
-  background-color: currentcolor;
-  mask: url("/icons/icn-close.svg") center / contain no-repeat;
-}
-
-.modal dialog .section {
-  padding: 0;
 }

@@ -13,7 +13,9 @@ import {
   decorateBlock,
   loadBlock,
 } from './aem.js';
-import { decorateSectionIds, redirectRootToLocale, getLocaleRoot } from './utils/sb-decorators.js';
+import {
+  decorateSectionIds, redirectRootToLocale, getLocaleRoot, getPagePath,
+} from './utils/sb-decorators.js';
 
 /**
  * Moves all the attributes from a given elmenet to another given element.
@@ -177,7 +179,7 @@ async function loadEager(doc) {
  * @param {Element} main The container element
  */
 function loadBreadcrumb(main) {
-  if (window.location.pathname === getLocaleRoot()) return;
+  if (getPagePath() === getLocaleRoot()) return;
   const firstSection = main.querySelector('.section');
   if (!firstSection) return;
   const breadcrumbBlock = buildBlock('breadcrumb', '');

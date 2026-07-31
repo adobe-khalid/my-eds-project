@@ -703,7 +703,8 @@ main > .section {
   padding: var(--spacing-general-page-gap-md) var(--spacing-general-page-gap-xs);
 }
 
-main > .section:first-of-type {
+/* a breadcrumb needs the section's normal top padding above it, not none */
+main > .section:first-of-type:not(:has(.breadcrumb-wrapper)) {
   padding-top: 0;
 }
 
@@ -786,6 +787,10 @@ main > .section.rte-colorway-neutral > .default-content-wrapper {
 }
 
 @media (width >= 768px) {
+  main > .section > div {
+    padding: 0 2rem;
+  }
+
   /* .section repeated (not a typo) pads specificity to match/beat the
      block-spacing-* rules above, so this applies regardless of variant */
   main > .section.section > .breadcrumb-wrapper + div {
