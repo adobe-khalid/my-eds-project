@@ -687,6 +687,12 @@ a.cta-link::after {
   height: var(--link-cta-icon-size);
   background-color: currentcolor;
   mask: url("/icons/icn_chevron_right.svg") center / contain no-repeat;
+  transition: transform 150ms ease-in;
+}
+
+a.cta-link:hover::after,
+a.cta-link:focus-visible::after {
+  transform: translateX(0.125rem); /* 2px */
 }
 
 @media (width >= 768px) {

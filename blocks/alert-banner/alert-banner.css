@@ -1,0 +1,197 @@
+.alert-banner {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: start;
+  gap: 0.625rem; /* 10px */
+  padding: 0.9375rem; /* 15px */
+  padding-inline-end: 2.8125rem; /* clears the absolute close button */
+  background-color: var(--pale-grey-25-color);
+  border-inline-start: 0.3125rem solid var(--light-grey-color); /* 5px */
+}
+
+.alert-banner.hidden,
+.alert-banner.alert-banner-empty {
+  display: none;
+}
+
+.alert-banner.positive {
+  background-color: var(--positive-4-color);
+  border-inline-start-color: var(--positive-color);
+}
+
+.alert-banner.warning {
+  background-color: var(--warning-4-color);
+  border-inline-start-color: var(--warning-color);
+}
+
+.alert-banner.negative {
+  background-color: var(--negative-4-color);
+  border-inline-start-color: var(--negative-color);
+}
+
+.alert-banner-icon {
+  grid-column: 1;
+  grid-row: 1;
+  flex-shrink: 0;
+  width: 1.5rem; /* 24px */
+  height: 1.5rem;
+  background-color: var(--light-grey-color);
+  mask-image: url("/icons/icn_info_circle_solid.svg");
+  mask-position: center;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+}
+
+.alert-banner.positive .alert-banner-icon {
+  background-color: var(--positive-color);
+  mask-image: url("/icons/icn_thumb_up_selected.svg");
+}
+
+.alert-banner.warning .alert-banner-icon,
+.alert-banner.negative .alert-banner-icon {
+  mask-image: url("/icons/icn_warning_solid.svg");
+}
+
+.alert-banner.warning .alert-banner-icon {
+  background-color: var(--warning-color);
+}
+
+.alert-banner.negative .alert-banner-icon {
+  background-color: var(--negative-color);
+}
+
+.alert-banner-title {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: center;
+  margin: 0;
+  font-family: var(--font-family);
+  font-size: var(--font-size-body-text);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+  color: var(--dark-grey-color);
+}
+
+.alert-banner-message {
+  grid-column: 1 / -1;
+  grid-row: 2;
+}
+
+.alert-banner-message p {
+  margin: 0;
+  font-family: var(--font-family);
+  font-size: var(--font-size-body-text);
+  line-height: var(--line-height-tight);
+  color: var(--medium-grey-color);
+}
+
+.alert-banner-cta.cta-link {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  justify-self: start;
+}
+
+/* the shared .cta-link chevron is mobile-hidden by default; this design always shows it */
+.alert-banner-cta.cta-link::after {
+  display: inline-block;
+}
+
+.alert-banner-close {
+  position: absolute;
+  top: 0.75rem; /* 12px */
+  right: 0.75rem; /* 12px */
+  width: 1.25rem; /* 20px */
+  height: 1.25rem; /* 20px */
+  padding: 0;
+  background-color: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.alert-banner-close::before {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-color: var(--dark-grey-color);
+  mask-image: url("/icons/icn_close_standard.svg");
+  mask-position: center;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+  transition: transform 150ms ease-in;
+}
+
+.alert-banner-close:hover::before {
+  transform: scale(1.2); /* 120% */
+}
+
+@media (width >= 768px) {
+  .alert-banner {
+    grid-template-columns: auto 1fr auto auto;
+    align-items: center;
+    gap: 0 1.5rem; /* 24px column gap */
+    padding-block: 0;
+    padding-inline: 1.875rem 2rem; /* 30px 32px */
+    min-height: 3.75rem; /* 60px */
+  }
+
+  .alert-banner-icon {
+    grid-row: 1 / span 2;
+  }
+
+  .alert-banner-title {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .alert-banner-message {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .alert-banner-cta.cta-link {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+    justify-self: auto;
+    margin-right: 0.375rem; /* 6px */
+  }
+
+  .alert-banner-close {
+    position: static;
+    grid-column: 4;
+    grid-row: 1 / span 2;
+  }
+}
+
+@media (width >= 1024px) {
+  /* desktop: title and message sit inline on a single line */
+  .alert-banner {
+    grid-template-columns: auto auto 1fr auto auto;
+  }
+
+  .alert-banner-icon {
+    grid-row: 1;
+  }
+
+  .alert-banner-title {
+    grid-column: 2;
+    grid-row: 1;
+    white-space: nowrap;
+  }
+
+  .alert-banner-message {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  .alert-banner-cta.cta-link {
+    grid-column: 4;
+    grid-row: 1;
+  }
+
+  .alert-banner-close {
+    grid-column: 5;
+    grid-row: 1;
+  }
+}

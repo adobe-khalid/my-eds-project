@@ -250,6 +250,80 @@
     ]
   },
   {
+    "id": "alert-banner",
+    "fields": [
+      {
+        "component": "select",
+        "name": "classes",
+        "label": "Alert Type",
+        "value": "",
+        "options": [
+          {
+            "name": "Neutral",
+            "value": ""
+          },
+          {
+            "name": "Positive",
+            "value": "positive"
+          },
+          {
+            "name": "Warning",
+            "value": "warning"
+          },
+          {
+            "name": "Negative",
+            "value": "negative"
+          }
+        ]
+      },
+      {
+        "component": "boolean",
+        "valueType": "boolean",
+        "name": "classes_hidden",
+        "label": "Hide Alert Banner",
+        "description": "Temporarily hide the banner without deleting its content"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "title",
+        "label": "Title"
+      },
+      {
+        "component": "richtext",
+        "valueType": "string",
+        "name": "message",
+        "label": "Message"
+      },
+      {
+        "component": "container",
+        "valueType": "string",
+        "name": "cta",
+        "label": "Link",
+        "fields": [
+          {
+            "component": "text",
+            "valueType": "string",
+            "name": "linkText",
+            "label": "Link Text"
+          },
+          {
+            "component": "aem-content",
+            "valueType": "string",
+            "name": "link",
+            "label": "Link URL"
+          },
+          {
+            "component": "boolean",
+            "valueType": "boolean",
+            "name": "classes_newtab",
+            "label": "Open Link in New Tab"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "brand",
     "fields": [
       {
