@@ -27,7 +27,8 @@
       "sign-in",
       "brand",
       "search",
-      "alert-banner"
+      "alert-banner",
+      "value-proposition-list"
     ]
   },
   {
@@ -92,6 +93,12 @@
     "components": [
       "site-selector-region",
       "site-selector-country"
+    ]
+  },
+  {
+    "id": "value-proposition-list",
+    "components": [
+      "value-proposition-list-item"
     ]
   }
 ]
