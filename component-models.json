@@ -593,7 +593,8 @@
         "label": "Button Title"
       },
       {
-        "component": "text",
+        "component": "richtext",
+        "valueType": "string",
         "name": "description",
         "label": "Description"
       }
@@ -730,12 +731,12 @@
         "component": "text",
         "valueType": "string",
         "name": "text",
-        "label": "Menu Text"
+        "label": "Title Text"
       },
       {
         "component": "select",
         "name": "textType",
-        "label": "Menu Text Tag Type",
+        "label": "Title Text Tag Type",
         "value": "p",
         "options": [
           {
