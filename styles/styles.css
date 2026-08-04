@@ -773,7 +773,8 @@ main > .section.width-narrow {
 }
 
 main > .section.width-narrow > div {
-  max-width: var(--content-max-width-md); /* 800px */
+  width: 100%;
+  max-width: 100%;
 }
 
 /* Section - Block Spacing - None */
@@ -821,9 +822,20 @@ main > .section.rte-colorway-neutral > .default-content-wrapper {
 }
 
 @media (width >= 768px) {
+  main > .section.width-narrow > div:not(.breadcrumb-wrapper) {
+    width: 100%;
+    max-width: 66.6667%;
+  }
+
   /* .section repeated (not a typo) pads specificity to match/beat the
      block-spacing-* rules above, so this applies regardless of variant */
   main > .section.section > .breadcrumb-wrapper + div {
     margin-top: 0;
+  }
+}
+
+@media (width >= 1024px) {
+  main > .section.width-narrow > div {
+    max-width: var(--content-max-width-md); /* 800px */
   }
 }
