@@ -28,7 +28,6 @@ function createItem(row) {
     item.append(picture);
   }
 
-  const descriptionP = descriptionField?.querySelector('p');
   const content = document.createElement('div');
   content.className = 'buttons-horizontal-item-content';
   if (titleP) {
@@ -36,9 +35,9 @@ function createItem(row) {
     content.append(titleP);
   }
 
-  if (descriptionP) {
-    descriptionP.classList.add('buttons-horizontal-item-description', 'type-body');
-    content.append(descriptionP);
+  if (descriptionField?.textContent.trim()) {
+    descriptionField.className = 'buttons-horizontal-item-description type-body';
+    content.append(descriptionField);
   }
 
   if (content.children.length) item.append(content);
