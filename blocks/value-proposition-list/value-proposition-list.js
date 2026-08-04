@@ -10,6 +10,7 @@ function createItem(row) {
 
   const heading = titleDiv?.querySelector('h1, h2, h3, h4, h5, h6');
   if (heading) {
+    moveInstrumentation(titleDiv, heading);
     heading.classList.add('value-proposition-list-item-title', 'type-module-subtitle');
     li.append(heading);
   }
@@ -35,7 +36,10 @@ export default function decorate(block) {
   const [titleRow, ...itemRows] = block.children;
 
   const heading = titleRow?.querySelector('h1, h2, h3, h4, h5, h6');
-  if (heading) heading.classList.add('value-proposition-list-title', 'type-module-title');
+  if (heading) {
+    moveInstrumentation(titleRow, heading);
+    heading.classList.add('value-proposition-list-title', 'type-module-title');
+  }
 
   const ul = document.createElement('ul');
   ul.className = 'value-proposition-list-items';
