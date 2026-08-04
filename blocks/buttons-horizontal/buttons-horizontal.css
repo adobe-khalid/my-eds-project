@@ -80,6 +80,10 @@
     }
   }
 
+  .buttons-horizontal-item-description p {
+    margin: 0;
+  }
+
   .buttons-horizontal-item-content {
     display: grid;
     gap: 0;
