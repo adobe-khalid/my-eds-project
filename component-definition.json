@@ -98,6 +98,37 @@
           }
         },
         {
+          "title": "App Promo Banner",
+          "id": "app-promo-banner",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block",
+                "template": {
+                  "name": "App Promo Banner",
+                  "model": "app-promo-banner",
+                  "filter": "app-promo-banner"
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "App Promo Banner Item",
+          "id": "app-promo-banner-item",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block/item",
+                "template": {
+                  "name": "App Promo Banner Item",
+                  "model": "app-promo-banner-item"
+                }
+              }
+            }
+          }
+        },
+        {
           "title": "Brand",
           "id": "brand",
           "plugins": {
@@ -229,6 +260,37 @@
           }
         },
         {
+          "title": "Contact Details",
+          "id": "contact-details",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block",
+                "template": {
+                  "name": "Contact Details",
+                  "model": "contact-details",
+                  "filter": "contact-details"
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Contact Details Item",
+          "id": "contact-details-item",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block/item",
+                "template": {
+                  "name": "Contact Details Item",
+                  "model": "contact-details-item"
+                }
+              }
+            }
+          }
+        },
+        {
           "title": "Embed",
           "id": "embed",
           "plugins": {
@@ -238,6 +300,37 @@
                 "template": {
                   "name": "Embed",
                   "model": "embed"
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Footer Links",
+          "id": "footer-links",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block",
+                "template": {
+                  "name": "Footer Links",
+                  "model": "footer-links",
+                  "filter": "footer-links"
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Footer Link",
+          "id": "footer-links-item",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block/item",
+                "template": {
+                  "name": "Footer Link",
+                  "model": "footer-links-item"
                 }
               }
             }
@@ -470,6 +563,37 @@
                 "template": {
                   "name": "Country",
                   "model": "site-selector-country"
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Social Media Links",
+          "id": "social-media-links",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block",
+                "template": {
+                  "name": "Social Media Links",
+                  "model": "social-media-links",
+                  "filter": "social-media-links"
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Social Media Link",
+          "id": "social-media-links-item",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block/item",
+                "template": {
+                  "name": "Social Media Link",
+                  "model": "social-media-links-item"
                 }
               }
             }

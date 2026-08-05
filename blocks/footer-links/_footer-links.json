@@ -1,0 +1,91 @@
+{
+  "definitions": [
+    {
+      "title": "Footer Links",
+      "id": "footer-links",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block",
+            "template": {
+              "name": "Footer Links",
+              "model": "footer-links",
+              "filter": "footer-links"
+            }
+          }
+        }
+      }
+    },
+    {
+      "title": "Footer Link",
+      "id": "footer-links-item",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block/item",
+            "template": {
+              "name": "Footer Link",
+              "model": "footer-links-item"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "models": [
+    {
+      "id": "footer-links",
+      "fields": [
+        {
+          "component": "text-input",
+          "name": "title",
+          "value": "",
+          "valueType": "string",
+          "label": "Title"
+        }
+      ]
+    },
+    {
+      "id": "footer-links-item",
+      "fields": [
+      {
+        "component": "aem-content",
+        "valueType": "string",
+        "name": "cta_link",
+        "label": "CTA Link"
+      },
+      {
+        "component": "text-input",
+        "name": "cta_linkText",
+        "label": "CTA Text",
+        "valueType": "string"
+      },
+      {
+        "component": "select",
+        "name": "cta_linkTarget",
+        "value": "",
+        "label": "Open Link in New Page ?",
+        "valueType": "string",
+        "options": [
+          {
+            "name": "Yes",
+            "value": "_blank"
+          },
+          {
+            "name": "No",
+            "value": "_self"
+          }
+        ]
+      }
+      ]
+    }
+  ],
+  "filters": [
+    {
+      "id": "footer-links",
+      "components": [
+        "footer-links-item"
+      ]
+    }
+  ]
+}

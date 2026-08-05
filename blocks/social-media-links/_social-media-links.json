@@ -1,0 +1,117 @@
+{
+  "definitions": [
+    {
+      "title": "Social Media Links",
+      "id": "social-media-links",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block",
+            "template": {
+              "name": "Social Media Links",
+              "model": "social-media-links",
+              "filter": "social-media-links"
+            }
+          }
+        }
+      }
+    },
+    {
+      "title": "Social Media Link",
+      "id": "social-media-links-item",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block/item",
+            "template": {
+              "name": "Social Media Link",
+              "model": "social-media-links-item"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "models": [
+    {
+      "id": "social-media-links-item",
+      "fields": [
+        {
+          "component": "select",
+          "name": "platform",
+          "value": "",
+          "label": "Platform",
+          "valueType": "string",
+          "options": [
+            {
+              "name": "Facebook",
+              "value": "facebook"
+            },
+            {
+              "name": "Instagram",
+              "value": "instagram"
+            },
+            {
+              "name": "Twitter (X)",
+              "value": "twitter"
+            },
+            {
+              "name": "LinkedIn",
+              "value": "linkedin"
+            },
+            {
+              "name": "YouTube",
+              "value": "youtube"
+            },
+            {
+              "name": "Telegram",
+              "value": "telegram"
+            },
+            {
+              "name": "TikTok",
+              "value": "tiktok"
+            }
+          ]
+        },
+        {
+          "component": "aem-content",
+          "valueType": "string",
+          "name": "link",
+          "label": "Social Media Link"
+        },
+        {
+          "component": "text-input",
+          "name": "linkTitle",
+          "value": "",
+          "valueType": "string",
+          "label": "Link Title"
+        },
+        {
+          "component": "select",
+          "name": "socialMediaLinkTarget",
+          "value": "_blank",
+          "label": "Open Link in New Page ?",
+          "valueType": "string",
+          "options": [
+            {
+              "name": "Yes",
+              "value": "_blank"
+            },
+            {
+              "name": "No",
+              "value": "_self"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "filters": [
+    {
+      "id": "social-media-links",
+      "components": [
+        "social-media-links-item"
+      ]
+    }
+  ]
+}

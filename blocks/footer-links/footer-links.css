@@ -1,0 +1,58 @@
+.footer-links-container {
+  background-color: var(--accent-2-color);
+  padding-top: var(--spacing-general-page-gap-lg);
+
+  @media (width >= 768px) {
+    padding-bottom: 3.125rem; /* 50px */
+  }
+
+  @media (width >= 1024px) {
+    padding-bottom: var(--spacing-general-page-gap-lg);
+  }
+
+  .footer-links-wrapper {
+    padding: 0;
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .footer-links {
+    .footer-links-title {
+      margin-bottom: var(--spacing-general-page-gap-base);
+      color: var(--white-color);
+      font-size: 1.25rem; /* 20px */
+      font-weight: var(--font-weight-bold);
+    }
+
+    .footer-links-items {
+      ul {
+        margin: 0;
+        display: flex;
+        gap: 10px;
+        flex-direction: column;
+      }
+
+      li {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        margin: 0;
+
+        &::before {
+          display: none;
+        }
+      }
+
+      /* cta-link's own chevron replaces this block's former custom
+          one - shown at all sizes here (cta-link hides it below 768px
+          by default) */
+      a.cta-link::after {
+        display: inline-block;
+      }
+
+      a {
+        color: var(--white-color);
+      }
+    }
+  }
+}

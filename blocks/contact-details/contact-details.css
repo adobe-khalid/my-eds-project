@@ -1,0 +1,122 @@
+.contact-details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-general-section-padding-tb);
+  color: var(--white-color);
+  padding: var(--spacing-general-section-padding-tb) 0;
+
+  @media (width >= 768px) {
+    gap: 2.5rem;
+    padding: var(--spacing-general-section-padding-tb) 0;
+  }
+
+  @media (width >= 1200px) {
+    gap: 3.125rem;
+    padding: 4.375rem 0;
+  }
+
+  .contact-details-title {
+    margin: 0;
+    color: var(--white-color);
+    font-family: var(--font-family);
+    font-size: 2rem;
+    font-weight: var(--font-weight-regular);
+    line-height: var(--line-height-tight);
+  }
+
+  .contact-details-items {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--spacing-general-section-padding-tb);
+    margin: 0;
+
+    @media (width >= 768px) {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2.5rem;
+    }
+
+    @media (width >= 1200px) {
+      grid-template-columns: repeat(auto-fit, minmax(12.5rem, 1fr));
+      gap: var(--spacing-general-page-gap-base) 2.5rem;
+    }
+
+    li {
+      margin: 0;
+
+      p,
+      a {
+        color: var(--white-color);
+        font-size: var(--font-size-body-s);
+        text-transform: uppercase;
+        font-weight: var(--font-weight-bold);
+        margin-bottom: 0.3125rem; /* 5px */
+      }
+
+      &::before {
+        display: none;
+      }
+    }
+  }
+
+  /* nothing authored yet: stays in the DOM (still selectable/editable in
+     Universal Editor) but renders nothing on the published site */
+  .contact-details-item-empty {
+    display: none;
+  }
+
+  .contact-details-item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-general-page-gap-base);
+
+    .contact-details-item-title {
+      margin: 0; /* spacing to the description below comes from the item's own flex gap */
+      color: var(--white-color);
+      font-family: var(--font-family);
+      font-size: 1.25rem;
+      font-weight: var(--font-weight-bold);
+      line-height: var(--line-height-tight);
+    }
+
+    .contact-details-item-description {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3125rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      font-family: var(--font-family);
+      font-weight: var(--font-weight-medium);
+      line-height: var(--line-height-tight);
+
+      li {
+        margin: 0;
+        padding: 0;
+        font-size: var(--font-size-body-s);
+
+        &::before {
+          display: none;
+        }
+      }
+
+      .contact-details-item-email {
+        font-size: var(--font-size-notes); /* 10px */
+      }
+
+      a:any-link {
+        color: var(--white-color);
+      }
+
+      a:hover,
+      a:focus-visible {
+        color: var(--white-color);
+        text-decoration: underline;
+      }
+    }
+
+    a.contact-details-item-link {
+      margin-bottom: 0;
+      color: inherit;
+    }
+  }
+}
