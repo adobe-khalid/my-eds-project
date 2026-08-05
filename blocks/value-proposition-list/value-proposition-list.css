@@ -7,30 +7,48 @@
   }
 
   .value-proposition-list-items {
-    display: grid;
-    grid-template-columns: 1fr;
+    display: flex;
     gap: var(--spacing-general-page-gap-base);
     margin: 0;
     padding: 0;
     list-style: none;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
 
-    @media (width >= 768px) {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+    &::-webkit-scrollbar {
+      display: none;
     }
 
-    @media (width >= 1024px) {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+    @media (width >= 768px) {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      overflow-x: visible;
+    }
+
+    @media (width >= 1200px) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
     }
   }
 
   .value-proposition-list-item {
     display: flex;
+    flex: 0 0 82%;
     flex-direction: column;
+    align-items: center;
     gap: var(--spacing-general-page-gap-xs);
     padding: var(--spacing-general-page-gap-base);
-    background-color: var(--white-color);
-    border: 0.0625rem solid var(--pale-grey-50-color); /* 1px */
+    text-align: center;
+    scroll-snap-align: center;
     border-radius: var(--border-radius-md);
+
+    &.colorway-neutral {
+      border: 0.0625rem solid var(--pale-grey-50-color); /* 1px */
+    }
+
+    @media (width >= 768px) {
+      flex: initial;
+    }
   }
 
   .value-proposition-list-item-image {
@@ -42,10 +60,44 @@
     width: 3rem; /* 48px */
     height: 3rem; /* 48px */
     object-fit: contain;
+
+    @media (width >= 768px) {
+      width: 3.5rem; /* 56px */
+      height: 3.5rem; /* 56px */
+    }
   }
 
   .value-proposition-list-item-title,
   .value-proposition-list-item-summary {
     margin: 0;
+  }
+
+  .value-proposition-list-dots {
+    margin: 0 20px;
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem; /* 8px */
+
+    @media (width >= 768px) {
+      display: none;
+    }
+  }
+
+  .value-proposition-list-dot {
+    flex: 1;
+    height: 0.375rem; /* 6px */
+    padding: 0;
+    background-color: var(--pale-grey-color);
+    border: 0;
+    border-radius: 999px;
+    cursor: pointer;
+
+    &[aria-current='true'] {
+      background-color: var(--secondary-color);
+    }
+  }
+
+  li::before {
+    display: none;
   }
 }
