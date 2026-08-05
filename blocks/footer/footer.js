@@ -21,9 +21,18 @@ export default async function decorate(block) {
   }
 
   // decorate footer DOM
-  block.textContent = '';
-  const footer = document.createElement('div');
-  while (fragment.firstElementChild) footer.append(fragment.firstElementChild);
+  const sections = [...fragment.children];
+  sections.forEach((section) => section.classList.add('footer-container'));
 
-  block.append(footer);
+  const secondSection = sections[1];
+  if (secondSection) {
+    const wrapper = document.createElement('div');
+    wrapper.className = 'footer-links-content';
+    wrapper.append(...secondSection.childNodes);
+    secondSection.append(wrapper);
+  }
+
+  sections.at(-1)?.classList.add('legal-line');
+
+  block.replaceChildren(...sections);
 }

@@ -324,6 +324,60 @@
     ]
   },
   {
+    "id": "app-promo-banner",
+    "fields": [
+      {
+        "component": "text-input",
+        "name": "title",
+        "value": "",
+        "valueType": "string",
+        "label": "Title"
+      }
+    ]
+  },
+  {
+    "id": "app-promo-banner-item",
+    "fields": [
+      {
+        "component": "reference",
+        "valueType": "string",
+        "name": "appStoreImage",
+        "label": "App Store Image",
+        "multi": false
+      },
+      {
+        "component": "text-input",
+        "name": "appStoreImageAlt",
+        "value": "",
+        "valueType": "string",
+        "label": "App Store Image Alt Text"
+      },
+      {
+        "component": "aem-content",
+        "valueType": "string",
+        "name": "appStoreLink",
+        "label": "App Store Link"
+      },
+      {
+        "component": "select",
+        "name": "appStoreLinkTarget",
+        "value": "",
+        "label": "Open Link in New Page ?",
+        "valueType": "string",
+        "options": [
+          {
+            "name": "Yes",
+            "value": "_blank"
+          },
+          {
+            "name": "No",
+            "value": "_self"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "brand",
     "fields": [
       {
@@ -593,7 +647,8 @@
         "label": "Button Title"
       },
       {
-        "component": "text",
+        "component": "richtext",
+        "valueType": "string",
         "name": "description",
         "label": "Description"
       }
@@ -638,6 +693,126 @@
     ]
   },
   {
+    "id": "contact-details",
+    "fields": [
+      {
+        "component": "text",
+        "name": "title",
+        "label": "Title"
+      },
+      {
+        "component": "select",
+        "name": "titleType",
+        "label": "Title Tag Type",
+        "value": "h2",
+        "options": [
+          {
+            "name": "h2",
+            "value": "h2"
+          },
+          {
+            "name": "h3",
+            "value": "h3"
+          },
+          {
+            "name": "h4",
+            "value": "h4"
+          },
+          {
+            "name": "p",
+            "value": "p"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "contact-details-item",
+    "fields": [
+      {
+        "component": "boolean",
+        "valueType": "boolean",
+        "name": "fetchFromContentFragment",
+        "label": "Fetch contact details from Content Fragment",
+        "value": true
+      },
+      {
+        "component": "aem-content",
+        "name": "reference",
+        "label": "Content Fragment",
+        "condition": {
+          "===": [
+            {
+              "var": "fetchFromContentFragment"
+            },
+            true
+          ]
+        }
+      },
+      {
+        "component": "container",
+        "name": "manualContactDetails",
+        "label": "Manual Contact Details",
+        "condition": {
+          "===": [
+            {
+              "var": "fetchFromContentFragment"
+            },
+            false
+          ]
+        },
+        "fields": [
+          {
+            "component": "text",
+            "name": "manual_title",
+            "label": "BU Contact Name"
+          },
+          {
+            "component": "text",
+            "name": "manual_localPhone",
+            "label": "Local Telephone Number"
+          },
+          {
+            "component": "text",
+            "name": "manual_internationalPhone",
+            "label": "International Telephone Number"
+          },
+          {
+            "component": "text",
+            "name": "manual_email",
+            "label": "Email Address"
+          },
+          {
+            "component": "aem-content",
+            "name": "manual_link",
+            "label": "Link Path"
+          },
+          {
+            "component": "text",
+            "name": "manual_linkText",
+            "label": "Link Text"
+          },
+          {
+            "component": "select",
+            "name": "manual_linkTarget",
+            "label": "Link Target",
+            "value": "_self",
+            "options": [
+              {
+                "name": "Same Window",
+                "value": "_self"
+              },
+              {
+                "name": "New Tab",
+                "value": "_blank"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "embed",
     "fields": [
       {
@@ -659,6 +834,52 @@
         "valueType": "string",
         "name": "imageAlt",
         "label": "Placeholder Image Alt"
+      }
+    ]
+  },
+  {
+    "id": "footer-links",
+    "fields": [
+      {
+        "component": "text-input",
+        "name": "title",
+        "value": "",
+        "valueType": "string",
+        "label": "Title"
+      }
+    ]
+  },
+  {
+    "id": "footer-links-item",
+    "fields": [
+      {
+        "component": "aem-content",
+        "valueType": "string",
+        "name": "cta_link",
+        "label": "CTA Link"
+      },
+      {
+        "component": "text-input",
+        "name": "cta_linkText",
+        "label": "CTA Text",
+        "valueType": "string"
+      },
+      {
+        "component": "select",
+        "name": "cta_linkTarget",
+        "value": "",
+        "label": "Open Link in New Page ?",
+        "valueType": "string",
+        "options": [
+          {
+            "name": "Yes",
+            "value": "_blank"
+          },
+          {
+            "name": "No",
+            "value": "_self"
+          }
+        ]
       }
     ]
   },
@@ -730,12 +951,12 @@
         "component": "text",
         "valueType": "string",
         "name": "text",
-        "label": "Menu Text"
+        "label": "Title Text"
       },
       {
         "component": "select",
         "name": "textType",
-        "label": "Menu Text Tag Type",
+        "label": "Title Text Tag Type",
         "value": "p",
         "options": [
           {
@@ -1020,6 +1241,78 @@
         "name": "link",
         "label": "Link",
         "value": "#"
+      }
+    ]
+  },
+  {
+    "id": "social-media-links-item",
+    "fields": [
+      {
+        "component": "select",
+        "name": "platform",
+        "value": "",
+        "label": "Platform",
+        "valueType": "string",
+        "options": [
+          {
+            "name": "Facebook",
+            "value": "facebook"
+          },
+          {
+            "name": "Instagram",
+            "value": "instagram"
+          },
+          {
+            "name": "Twitter (X)",
+            "value": "twitter"
+          },
+          {
+            "name": "LinkedIn",
+            "value": "linkedin"
+          },
+          {
+            "name": "YouTube",
+            "value": "youtube"
+          },
+          {
+            "name": "Telegram",
+            "value": "telegram"
+          },
+          {
+            "name": "TikTok",
+            "value": "tiktok"
+          }
+        ]
+      },
+      {
+        "component": "aem-content",
+        "valueType": "string",
+        "name": "link",
+        "label": "Social Media Link"
+      },
+      {
+        "component": "text-input",
+        "name": "linkTitle",
+        "value": "",
+        "valueType": "string",
+        "label": "Link Title"
+      },
+      {
+        "component": "select",
+        "name": "socialMediaLinkTarget",
+        "value": "_blank",
+        "label": "Open Link in New Page ?",
+        "valueType": "string",
+        "options": [
+          {
+            "name": "Yes",
+            "value": "_blank"
+          },
+          {
+            "name": "No",
+            "value": "_self"
+          }
+        ]
       }
     ]
   },

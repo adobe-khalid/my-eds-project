@@ -47,12 +47,12 @@
           "component": "text",
           "valueType": "string",
           "name": "text",
-          "label": "Menu Text"
+          "label": "Title Text"
         },
         {
           "component": "select",
           "name": "textType",
-          "label": "Menu Text Tag Type",
+          "label": "Title Text Tag Type",
           "value": "p",
           "options": [
             {

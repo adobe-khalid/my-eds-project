@@ -1,0 +1,84 @@
+.app-promo-banner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.9375rem; /* 15px */
+
+  @media (width >= 768px) {
+    flex-direction: row;
+    align-items: center;
+    gap: 1.875rem; /* 30px */
+  }
+
+  @media (width >= 1024px) {
+    gap: 70px;
+  }
+
+  .app-promo-banner-title {
+    margin: 0;
+    font-size: 1.25rem; /* 20px */
+    font-weight: var(--font-weight-regular);
+    color: var(--medium-grey-color);
+
+    @media (width >= 768px) {
+      font-size: 1.75rem; /* 28px */
+    }
+  }
+
+  .app-promo-banner-badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    row-gap: 1.25rem;
+  }
+
+  .app-promo-banner-badge {
+    display: block;
+
+    img {
+      display: block;
+      height: 1.6875rem; /* 27px, mobile */
+      max-width: 92px;
+
+      @media (width >= 768px) {
+        height: 1.125rem; /* 18px, tablet */
+        max-width: 65px;
+      }
+
+      @media (width >= 1024px) {
+        max-width: 139px;
+        height: 2.5rem; /* 40px, desktop */
+      }
+    }
+  }
+
+  .app-promo-banner-separator {
+    width: 1px;
+    background-color: var(--pale-grey-50-color);
+    align-self: center;
+    margin: 0 1rem; /* mobile spacing (16px) */
+    display: inline-block;
+    height: 1.6875rem;
+
+    @media (width >= 768px) {
+      height: 1.125rem;
+      margin: 0 0.9375rem; /* tablet spacing (20px) */
+      display: inline-block;
+    }
+
+    @media (width >= 1024px) {
+      height: 2.5rem;
+    }
+
+    /* the separator right before the 3rd badge is always this block's 4th
+       child (badge, sep, badge, sep, badge, ...) - hidden on mobile only,
+       to avoid awkward wrapping */
+    &:nth-child(4) {
+      display: none;
+
+      @media (width >= 768px) {
+        display: inline-block;
+      }
+    }
+  }
+}

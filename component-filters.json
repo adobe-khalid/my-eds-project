@@ -21,6 +21,10 @@
       "embed",
       "buttons-horizontal",
       "nav-buttons",
+      "footer-links",
+      "social-media-links",
+      "app-promo-banner",
+      "contact-details",
       "resume-application",
       "site-selector",
       "language-selector",
@@ -29,6 +33,12 @@
       "search",
       "alert-banner",
       "value-proposition-list"
+    ]
+  },
+  {
+    "id": "app-promo-banner",
+    "components": [
+      "app-promo-banner-item"
     ]
   },
   {
@@ -65,6 +75,18 @@
     ]
   },
   {
+    "id": "contact-details",
+    "components": [
+      "contact-details-item"
+    ]
+  },
+  {
+    "id": "footer-links",
+    "components": [
+      "footer-links-item"
+    ]
+  },
+  {
     "id": "language-selector",
     "components": [
       "language-selector-item"
@@ -93,6 +115,12 @@
     "components": [
       "site-selector-region",
       "site-selector-country"
+    ]
+  },
+  {
+    "id": "social-media-links",
+    "components": [
+      "social-media-links-item"
     ]
   },
   {
