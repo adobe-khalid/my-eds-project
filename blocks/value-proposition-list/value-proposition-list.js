@@ -27,10 +27,13 @@ function createItem(row, index) {
   if (image) {
     const imageAlt = imageAltDiv?.querySelector('p')?.textContent.trim();
     if (imageAlt) image.alt = imageAlt;
+    const div = document.createElement('div');
+    div.className = 'value-proposition-list-item-image-container';
     const picture = createOptimizedPicture(image.src, image.alt, false, [{ width: '750' }]);
     moveInstrumentation(image, picture.querySelector('img'));
+    div.append(picture);
     picture.className = 'value-proposition-list-item-image';
-    li.append(picture);
+    li.append(div);
   }
 
   return li;
