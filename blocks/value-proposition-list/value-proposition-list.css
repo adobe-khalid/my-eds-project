@@ -97,7 +97,11 @@
     }
   }
 
-  li::before {
-    display: none;
-  }
+  li {
+    margin: 0;
+
+        &::before {
+        display: none;
+        }
+    }
 }

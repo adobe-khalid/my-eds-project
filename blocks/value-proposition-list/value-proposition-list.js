@@ -1,6 +1,5 @@
 import { createOptimizedPicture } from '../../scripts/aem.js';
 import { moveInstrumentation } from '../../scripts/scripts.js';
-import { fetchPlaceholders } from '../../scripts/placeholders.js';
 
 function createItem(row, index) {
   const li = document.createElement('li');
@@ -8,7 +7,7 @@ function createItem(row, index) {
   li.classList.add(index % 2 === 0 ? 'colorway-neutral' : 'colorway-primary');
   moveInstrumentation(row, li);
 
-  const [titleDiv, summaryDiv, imageDiv] = row.children;
+  const [titleDiv, summaryDiv, imageDiv, imageAltDiv] = row.children;
 
   const heading = titleDiv?.querySelector('h1, h2, h3, h4, h5, h6');
   if (heading) {
@@ -26,6 +25,8 @@ function createItem(row, index) {
 
   const image = imageDiv?.querySelector('img');
   if (image) {
+    const imageAlt = imageAltDiv?.querySelector('p')?.textContent.trim();
+    if (imageAlt) image.alt = imageAlt;
     const picture = createOptimizedPicture(image.src, image.alt, false, [{ width: '750' }]);
     moveInstrumentation(image, picture.querySelector('img'));
     picture.className = 'value-proposition-list-item-image';
@@ -35,18 +36,12 @@ function createItem(row, index) {
   return li;
 }
 
-/**
- * Builds the mobile carousel's pagination dots and keeps them in sync with
- * the current scroll-snapped item via IntersectionObserver. Harmless at
- * tablet/desktop, where the dots are hidden and the items list isn't
- * scrollable, so every item stays "active" at once.
- */
-function decorateCarouselDots(scroller, items, dotsList, placeholders) {
+function decorateCarouselDots(scroller, items, dotsList) {
   const dots = items.map((item, i) => {
     const dot = document.createElement('button');
     dot.type = 'button';
     dot.className = 'value-proposition-list-dot';
-    dot.setAttribute('aria-label', `${placeholders.goToSlide || 'Go to slide'} ${i + 1}`);
+    dot.setAttribute('aria-label', `${'Go to slide'} ${i + 1}`);
     dot.addEventListener('click', () => {
       item.scrollIntoView({ behavior: 'smooth', inline: 'start', block: 'nearest' });
     });
@@ -87,8 +82,5 @@ export default function decorate(block) {
   dotsList.className = 'value-proposition-list-dots';
 
   block.replaceChildren(...(heading ? [heading] : []), ul, dotsList);
-
-  return fetchPlaceholders().then((placeholders) => {
-    decorateCarouselDots(ul, items, dotsList, placeholders);
-  });
+  decorateCarouselDots(ul, items, dotsList);
 }
