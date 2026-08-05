@@ -97,7 +97,7 @@
     justify-content: flex-start;
     gap: var(--spacing-general-page-gap-base);
     min-height: 3.5625rem; /* 57px */
-    padding: 0.9375rem 1.375rem; /* 15px 22px */
+    padding: 0.875rem 1.375rem; /* 14px 22px */
   }
 
   &.button-icons {
@@ -117,7 +117,7 @@
     @media (width >= 768px) {
       .buttons-horizontal-item {
         flex-direction: column;
-        justify-content: center;
+        justify-content: flex-start;
         min-height: 8.5rem; /* 136px */
         padding: var(--spacing-general-page-gap-md);
       }
