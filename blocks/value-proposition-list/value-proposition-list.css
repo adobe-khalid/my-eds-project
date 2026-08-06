@@ -17,6 +17,8 @@
 
     .value-proposition-list-title {
         margin: 0;
+        font-style: normal;
+        
     }
 
     .value-proposition-list-items {
@@ -91,7 +93,7 @@
         justify-content: center;
         align-items: center;
         position: absolute;
-        top: -3rem; 
+        top: -3.2rem; 
         left: 50%;
         transform: translateX(-50%);
     }
@@ -103,7 +105,14 @@
         object-fit: contain;
     }
 
-    .value-proposition-list-item-title,
+    .value-proposition-list-item-title {
+        margin: 0;
+        font-style: normal;
+        font-weight: var(--font-weight-medium);
+
+
+    }
+    
     .value-proposition-list-item-summary {
         margin: 0;
     }
