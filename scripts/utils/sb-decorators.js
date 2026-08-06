@@ -1,3 +1,20 @@
+// the project's two responsive breakpoints (see AGENTS.md/README's CSS
+// Guidelines) - shared here so a block's viewport-reactive JS can't drift
+// from what its own CSS media queries use (as happened before this existed)
+export const TABLET_BREAKPOINT = 768;
+export const DESKTOP_BREAKPOINT = 1024;
+
+// query strings, exported so callers needing to react to a boundary being
+// crossed (not just a one-off check) can attach their own
+// matchMedia(...).addEventListener('change', ...)
+export const MOBILE_MEDIA_QUERY = `(max-width: ${TABLET_BREAKPOINT - 1}px)`;
+export const TABLET_MEDIA_QUERY = `(min-width: ${TABLET_BREAKPOINT}px) and (max-width: ${DESKTOP_BREAKPOINT - 1}px)`;
+export const DESKTOP_MEDIA_QUERY = `(min-width: ${DESKTOP_BREAKPOINT}px)`;
+
+export const isMobile = () => window.matchMedia(MOBILE_MEDIA_QUERY).matches;
+export const isTablet = () => window.matchMedia(TABLET_MEDIA_QUERY).matches;
+export const isDesktop = () => window.matchMedia(DESKTOP_MEDIA_QUERY).matches;
+
 /**
  * Sanitizes a string for use as an element id.
  * @param {string} name The unsanitized string

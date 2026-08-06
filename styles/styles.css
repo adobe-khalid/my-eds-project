@@ -248,6 +248,16 @@
   color: var(--color-text)
 }
 
+.colorway-accent-1,
+.rte-colorway-accent-1 > .default-content-wrapper {
+  --color-background: var(--accent-1-color);
+  --color-headline: var(--white-color);
+  --color-text: var(--white-color);
+
+  background-color: var(--color-background);
+  color: var(--color-text)
+}
+
 /*
  * Fallback font, metrics tuned to match Benton Sans Pro's rendered size/line-box
  * (measured from the actual webfont's OS/2 table vs. Helvetica Neue's) so the

@@ -7,10 +7,10 @@ import { moveInstrumentation } from '../../scripts/scripts.js';
 export default function decorate(block) {
   const [titleRow, ...itemRows] = block.children;
 
-  const heading = document.createElement('div');
-  heading.className = 'app-promo-banner-title';
-  const titleText = titleRow?.querySelector('p')?.textContent.trim() || titleRow?.textContent.trim();
-  if (titleText) heading.textContent = titleText;
+  const innerTitle = titleRow?.querySelector('p');
+  const heading = innerTitle || titleRow;
+  if (innerTitle) moveInstrumentation(titleRow, innerTitle);
+  if (heading) heading.classList.add('app-promo-banner-title');
 
   const badges = document.createElement('div');
   badges.className = 'app-promo-banner-badges';
@@ -41,5 +41,5 @@ export default function decorate(block) {
     badges.append(link);
   });
 
-  block.replaceChildren(heading, badges);
+  block.replaceChildren(...(heading ? [heading] : []), badges);
 }

@@ -1,156 +1,126 @@
-.section.value-proposition-list-container {
-    padding-right: 0;
+.value-proposition-list {
+  display: grid;
+
+  .value-proposition-list-title {
+    margin: 0;
+    font-style: normal;
+  }
+
+  .value-proposition-list-items {
+    display: flex;
+    gap: var(--spacing-general-section-padding-lr);
+    margin: 0;
+    padding-top: 5.375rem; /* 86px */
+    list-style: none;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
 
     @media (width >= 768px) {
-        padding-right: var(--spacing-general-section-padding-lr);
-        padding-left: var(--spacing-general-section-padding-lr);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 4.5rem 3.75rem;
+      padding-top: 4.5rem; /* 72px */
+      overflow-x: visible;
+      padding-right:var(--spacing-general-section-padding-lr);
+      padding-left:var(--spacing-general-section-padding-lr);
     }
 
-    @media (width >=1200px) {
-        padding-right: var(--spacing-general-page-gap-base);
-        padding-left: var(--spacing-general-page-gap-base);
+    @media (width >= 1024px) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 5.438rem 1.875rem;
+      padding:5.438rem 0 0;
     }
+  }
 
-    .value-proposition-list {
-        display: grid;
+  .value-proposition-list-item {
+    display: flex;
+    flex: 0 0 86%;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 3.75rem var(--spacing-general-page-gap-base) 2.813rem;
+    text-align: center;
+    scroll-snap-align: center;
+    border-radius: var(--border-radius-md);
+    position: relative;
+
+    /* background/text color come entirely from the shared .colorway-neutral/
+       .colorway-accent-1 classes (styles.css) - value-proposition-list.js
+       assigns whichever one applies (simple alternation on mobile/desktop,
+       a paired pattern on tablet) and re-applies it if the viewport crosses
+       in or out of the tablet range. Only the border is this block's own -
+       the shared classes don't have an opinion on it */
+    &.colorway-neutral {
+      border: 0.0625rem solid var(--pale-grey-50-color);
     }
+  }
 
-    .value-proposition-list-title {
-        margin: 0;
-        font-style: normal;
-        
+  .value-proposition-list-item-image-container {
+    background: url("/icons/icn_core_shield.svg") no-repeat center;
+    background-size: contain;
+    width: 4.5rem; 
+    height: 5.375rem; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    top: -3.5625rem; /* 57px */
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .value-proposition-list-item-image img {
+    display: block;
+    width: 2.125rem;
+    height: 2.125rem;
+    object-fit: contain;
+  }
+
+  .value-proposition-list-item-title {
+    margin: 0;
+    font-style: normal;
+    font-weight: var(--font-weight-medium);
+  }
+
+  .value-proposition-list-item-summary {
+    margin: 0;
+
+    > :last-child {
+      margin-bottom: 0;
     }
+  }
 
-    .value-proposition-list-items {
-        display: flex;
-        gap: var(--spacing-general-section-padding-lr);
-        margin: 0;
-        padding-top: 4.5rem;
-        list-style: none;
-        overflow-x: auto;
-        scroll-snap-type: x mandatory;
-        scrollbar-width: none;
+  .value-proposition-list-dots {
+    padding-top: var(--spacing-general-gap);
+    display: flex;
+    justify-content: center;
+    gap: 5px;
 
-        @media (width >= 768px) {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 4.5rem 3.75rem;
-            overflow-x: visible;
-            padding-right:var(--spacing-general-section-padding-lr);
-            padding-left:var(--spacing-general-section-padding-lr);
-        }
-
-        @media (width >= 1200px) {
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 5.438rem 1.875rem;
-            padding:5.438rem 0 0;
-        }
+    @media (width >= 768px) {
+      display: none;
     }
+  }
 
-    .value-proposition-list-item {
-        display: flex;
-        flex: 0 0 86%;
-        flex-direction: column;
-        align-items: center;
-        gap: 0.625rem;
-        padding: 3.75rem var(--spacing-general-page-gap-base) 2.813rem;
-        text-align: center;
-        scroll-snap-align: center;
-        border-radius: var(--border-radius-md);
-        position: relative;
+  .value-proposition-list-dot {
+    height: 3px;
+    width: 1.875rem;
+    padding: 0;
+    background-color: var(--pale-grey-color);
+    border: 0;
+    border-radius: 999px;
+    cursor: pointer;
 
-        &.colorway-neutral {
-            border: 0.0625rem solid var(--pale-grey-50-color);
-        }
-
-        @media (width >= 768px) and (width < 1200px) {
-            &:nth-child(4n+1),
-            &:nth-child(4n) {
-                --color-background: var(--white-color);
-                --color-headline: var(--medium-grey-color);
-
-                background-color: var(--color-background);
-                border: 0.0625rem solid var(--pale-grey-50-color); 
-            }
-
-            &:nth-child(4n+2),
-            &:nth-child(4n+3) {
-                --color-background: var(--accent-1-color);
-                --color-headline: var(--white-color);
-
-                background-color: var(--color-background);
-                border: 0;
-            }
-        }
+    &[aria-current="true"] {
+      background-color: var(--secondary-color);
     }
+  }
 
-    .value-proposition-list-item-image-container {
-        background: url("/icons/icn_core_shield.svg") no-repeat center;
-        background-size: contain;
-        width: 4.5rem; 
-        height: 5.375rem; 
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        position: absolute;
-        top: -3.2rem; 
-        left: 50%;
-        transform: translateX(-50%);
+  li {
+    margin: 0;
+
+    &::before {
+      display: none;
     }
-
-    .value-proposition-list-item-image img {
-        display: block;
-        width: 1.5rem;
-        height: 1.25rem;
-        object-fit: contain;
-    }
-
-    .value-proposition-list-item-title {
-        margin: 0;
-        font-style: normal;
-        font-weight: var(--font-weight-medium);
-
-
-    }
-
-    .value-proposition-list-item-summary {
-        margin: 0;
-    }
-
-    .value-proposition-list-dots {
-        padding-top: var(--spacing-general-gap);
-        display: flex;
-        justify-content: center;
-        gap: 5px;
-
-        @media (width >= 768px) {
-            display: none;
-        }
-    }
-
-    .colorway-primary {
-        background-color: var(--accent-1-color);
-    }
-
-    .value-proposition-list-dot {
-        height: 3px;
-        width: 1.875rem;
-        padding: 0;
-        background-color: var(--pale-grey-color);
-        border: 0;
-        border-radius: 999px;
-        cursor: pointer;
-
-        &[aria-current="true"] {
-            background-color: var(--secondary-color);
-        }
-    }
-
-    li {
-        margin: 0;
-
-        &::before {
-            display: none;
-        }
-    }
+  }
 }
