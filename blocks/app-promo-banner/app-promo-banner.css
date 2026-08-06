@@ -20,6 +20,13 @@
     font-weight: var(--font-weight-regular);
     color: var(--medium-grey-color);
 
+    /* covers the case where this class lands on the row wrapping an inner
+       <p> rather than directly on it - the <p>'s own default margin
+       (styles.css) would otherwise still apply */
+    p {
+      margin: 0;
+    }
+
     @media (width >= 768px) {
       font-size: 1.75rem; /* 28px */
     }

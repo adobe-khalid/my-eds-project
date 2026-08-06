@@ -6,7 +6,7 @@ const PLATFORM_ICONS = {
   instagram: 'icn_instagram',
   twitter: 'icn_logo_twitter',
   linkedin: 'icn_logo_linkedin',
-  youtube: 'icn_logo_YouTube',
+  youtube: 'icn_logo_youTube',
   telegram: 'icn_telegram',
   tiktok: 'icn_tiktok',
 };

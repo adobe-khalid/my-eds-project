@@ -28,6 +28,15 @@
       ]
     },
     {
+      "title": "Product",
+      "id": "product",
+      "components": [
+        {
+          "...": "../blocks/value-proposition-list/_value-proposition-list.json#/definitions"
+        }
+      ]
+    },
+    {
       "title": "Blocks",
       "id": "blocks",
       "components": [

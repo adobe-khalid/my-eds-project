@@ -327,7 +327,7 @@
     "id": "app-promo-banner",
     "fields": [
       {
-        "component": "text-input",
+        "component": "text",
         "name": "title",
         "value": "",
         "valueType": "string",
@@ -346,7 +346,7 @@
         "multi": false
       },
       {
-        "component": "text-input",
+        "component": "text",
         "name": "appStoreImageAlt",
         "value": "",
         "valueType": "string",
@@ -841,7 +841,7 @@
     "id": "footer-links",
     "fields": [
       {
-        "component": "text-input",
+        "component": "text",
         "name": "title",
         "value": "",
         "valueType": "string",
@@ -859,7 +859,7 @@
         "label": "CTA Link"
       },
       {
-        "component": "text-input",
+        "component": "text",
         "name": "cta_linkText",
         "label": "CTA Text",
         "valueType": "string"
@@ -1291,7 +1291,7 @@
         "label": "Social Media Link"
       },
       {
-        "component": "text-input",
+        "component": "text",
         "name": "linkTitle",
         "value": "",
         "valueType": "string",

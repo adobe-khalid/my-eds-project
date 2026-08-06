@@ -37,7 +37,7 @@
       "id": "footer-links",
       "fields": [
         {
-          "component": "text-input",
+          "component": "text",
           "name": "title",
           "value": "",
           "valueType": "string",
@@ -55,7 +55,7 @@
         "label": "CTA Link"
       },
       {
-        "component": "text-input",
+        "component": "text",
         "name": "cta_linkText",
         "label": "CTA Text",
         "valueType": "string"

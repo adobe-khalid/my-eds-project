@@ -7,7 +7,7 @@ import { moveInstrumentation } from '../../scripts/scripts.js';
 export default function decorate(block) {
   const [titleRow, ...itemRows] = block.children;
 
-  const innerTitle = titleRow?.querySelector('p');
+  const innerTitle = titleRow?.querySelector('[data-aue-prop]');
   const heading = innerTitle || titleRow;
   if (innerTitle) moveInstrumentation(titleRow, innerTitle);
   if (heading) heading.classList.add('app-promo-banner-title');

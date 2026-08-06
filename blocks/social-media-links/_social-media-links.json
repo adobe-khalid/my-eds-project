@@ -80,7 +80,7 @@
           "label": "Social Media Link"
         },
         {
-          "component": "text-input",
+          "component": "text",
           "name": "linkTitle",
           "value": "",
           "valueType": "string",

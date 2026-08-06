@@ -38,7 +38,7 @@ export default function decorate(block) {
       const itemTitle = document.createElement('p');
       itemTitle.className = 'contact-details-item-title';
       itemTitle.textContent = titleText;
-      moveInstrumentation(titleField, itemTitle);
+      moveInstrumentation(titleField?.querySelector('[data-aue-prop]') || titleField, itemTitle);
       li.append(itemTitle);
     }
 
@@ -59,7 +59,7 @@ export default function decorate(block) {
         const anchor = document.createElement('a');
         anchor.href = toHref(text);
         anchor.textContent = text;
-        moveInstrumentation(field, anchor);
+        moveInstrumentation(field?.querySelector('[data-aue-prop]') || field, anchor);
         item.append(anchor);
         description.append(item);
       });
@@ -79,7 +79,7 @@ export default function decorate(block) {
         link.textContent = '';
         const label = document.createElement('span');
         label.textContent = linkText;
-        moveInstrumentation(linkTextField, label);
+        moveInstrumentation(linkTextField?.querySelector('[data-aue-prop]') || linkTextField, label);
         link.append(label);
       }
       li.append(link);
