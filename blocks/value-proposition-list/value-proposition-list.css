@@ -58,7 +58,27 @@
         position: relative;
 
         &.colorway-neutral {
-            border: 0.0625rem solid var(--pale-grey-50-color); /* 1px */
+            border: 0.0625rem solid var(--pale-grey-50-color);
+        }
+
+        @media (width >= 768px) and (width < 1200px) {
+            &:nth-child(4n+1),
+            &:nth-child(4n) {
+                --color-background: var(--white-color);
+                --color-headline: var(--medium-grey-color);
+
+                background-color: var(--color-background);
+                border: 0.0625rem solid var(--pale-grey-50-color); 
+            }
+
+            &:nth-child(4n+2),
+            &:nth-child(4n+3) {
+                --color-background: var(--accent-1-color);
+                --color-headline: var(--white-color);
+
+                background-color: var(--color-background);
+                border: 0;
+            }
         }
     }
 
