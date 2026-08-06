@@ -24,7 +24,7 @@
       align-items: center;
       min-height: 3.4375rem; /* 55px */
       background-color: var(--white-color);
-      padding: var(--spacing-general-page-gap-xs) var(--spacing-general-page-gap-base);
+      padding: 0.875rem var(--spacing-general-page-gap-base); /* 14px */
       gap: var(--spacing-general-page-gap-base);
       border: 1px solid var(--pale-grey-50-color);
       border-radius: 12px;
@@ -41,8 +41,8 @@
       .nav-buttons-icon {
         display: block;
         flex-shrink: 0;
-        width: 2.125rem; /* 34px */
-        height: 2.125rem;
+        width: 1.5625rem; /* 25px */
+        height: 1.5625rem; /* 25px */
         background-color: var(--secondary-color);
         mask-image: var(--nav-buttons-icon-src);
         mask-position: center;
