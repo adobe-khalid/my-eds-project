@@ -31,7 +31,8 @@
       "sign-in",
       "brand",
       "search",
-      "alert-banner"
+      "alert-banner",
+      "value-proposition-list"
     ]
   },
   {
@@ -120,6 +121,12 @@
     "id": "social-media-links",
     "components": [
       "social-media-links-item"
+    ]
+  },
+  {
+    "id": "value-proposition-list",
+    "components": [
+      "value-proposition-list-item"
     ]
   }
 ]
