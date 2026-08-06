@@ -99,6 +99,10 @@
         }
     }
 
+    .colorway-primary {
+        background-color: var(--accent-1-color);
+    }
+
     .value-proposition-list-dot {
         height: 3px;
         width: 30px;
