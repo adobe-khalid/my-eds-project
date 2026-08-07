@@ -40,11 +40,77 @@
       ]
     },
     {
+      "title": "Navigation",
+      "id": "navigation",
+      "components": [
+        {
+          "...": "../blocks/tabs/_tabs.json#/definitions"
+        }
+      ]
+    },
+    {
       "title": "Blocks",
       "id": "blocks",
       "components": [
         {
-          "...": "../blocks/*/_*.json#/definitions"
+          "...": "../blocks/alert-banner/_alert-banner.json#/definitions"
+        },
+        {
+          "...": "../blocks/app-promo-banner/_app-promo-banner.json#/definitions"
+        },
+        {
+          "...": "../blocks/brand/_brand.json#/definitions"
+        },
+        {
+          "...": "../blocks/button-group/_button-group.json#/definitions"
+        },
+        {
+          "...": "../blocks/buttons-horizontal/_buttons-horizontal.json#/definitions"
+        },
+        {
+          "...": "../blocks/cards/_cards.json#/definitions"
+        },
+        {
+          "...": "../blocks/columns/_columns.json#/definitions"
+        },
+        {
+          "...": "../blocks/contact-details/_contact-details.json#/definitions"
+        },
+        {
+          "...": "../blocks/embed/_embed.json#/definitions"
+        },
+        {
+          "...": "../blocks/footer-links/_footer-links.json#/definitions"
+        },
+        {
+          "...": "../blocks/fragment/_fragment.json#/definitions"
+        },
+        {
+          "...": "../blocks/hero/_hero.json#/definitions"
+        },
+        {
+          "...": "../blocks/language-selector/_language-selector.json#/definitions"
+        },
+        {
+          "...": "../blocks/nav-buttons/_nav-buttons.json#/definitions"
+        },
+        {
+          "...": "../blocks/page-title/_page-title.json#/definitions"
+        },
+        {
+          "...": "../blocks/resume-application/_resume-application.json#/definitions"
+        },
+        {
+          "...": "../blocks/search/_search.json#/definitions"
+        },
+        {
+          "...": "../blocks/sign-in/_sign-in.json#/definitions"
+        },
+        {
+          "...": "../blocks/site-selector/_site-selector.json#/definitions"
+        },
+        {
+          "...": "../blocks/social-media-links/_social-media-links.json#/definitions"
         }
       ]
     }

@@ -1,0 +1,268 @@
+.tabs {
+  display: flex;
+  flex-direction: column;
+
+  .tabs-title {
+    margin: 0 0 var(--spacing-general-page-gap-xs);
+  }
+
+  .tabs-frame {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--white-color);
+    border: 0.0625rem solid var(--pale-grey-50-color);
+    border-radius: var(--border-radius-md);
+    overflow: hidden;
+  }
+
+  .tabs-list,
+  .tabs-panels {
+    display: contents;
+  }
+
+  .tabs-list.tabs-list-hidden {
+    display: none;
+  }
+
+  .tabs-dropdown {
+    margin: 0 0 var(--spacing-general-page-gap-xs);
+  }
+
+  .tabs-dropdown.tabs-dropdown-hidden {
+    display: none;
+  }
+
+  .tabs-indicator {
+    display: none;
+  }
+
+  .tabs-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 1.0625rem 1.25rem; /* 17px 20px */
+    font-family: var(--font-family);
+    font-size: 1rem; /* 16px */
+    font-weight: var(--font-weight-regular);
+    color: var(--light-grey-color);
+    background: none;
+    border: 0;
+    cursor: pointer;
+
+    &::after {
+      content: "";
+      flex-shrink: 0;
+      width: 1.5rem; /* 24px */
+      height: 1.5rem;
+      background-color: var(--secondary-color);
+      mask: url("/icons/icn_chevron_down.svg") center / contain no-repeat;
+      transition: transform 0.2s ease;
+    }
+
+    &[aria-expanded="true"]::after {
+      transform: rotate(180deg);
+    }
+  }
+
+  .tabs-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    border-bottom: 0.0625rem solid var(--pale-grey-50-color);
+    overflow: hidden;
+    transition: grid-template-rows 0.25s ease;
+
+    > * {
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    &:last-of-type {
+      border-bottom: 0;
+    }
+
+    &.tabs-panel-expanded {
+      grid-template-rows: 1fr;
+    }
+  }
+
+  .tabs-panel-body {
+    padding: 0;
+    opacity: 0;
+    transition: padding 0s 0.2s, opacity 0.2s ease;
+  }
+
+  .tabs-panel.tabs-panel-expanded .tabs-panel-body {
+    padding: 1.0625rem 1.25rem; /* 17px 20px */
+    opacity: 1;
+    transition: opacity 0.2s ease;
+  }
+
+  /* shared by both variants - only the shape that never differs */
+  @media (width >= 768px) {
+    .tabs-frame {
+      background: none;
+      border: 0;
+      border-radius: 0;
+    }
+  }
+
+  /* Pill (default) - desktop tablist layout, overridden below when Underline (.tabs-v2) is selected */
+  @media (width >= 768px) {
+    .tabs-list {
+      display: flex;
+      flex-flow: row wrap;
+      column-gap: 0.625rem; /* 10px */
+      border-radius: 0;
+    }
+
+    .tabs-trigger {
+      width: auto;
+      padding: 1.375rem 2.8125rem; /* 22px 45px */
+      font-size: 1rem; /* 16px */
+      font-weight: var(--font-weight-medium);
+      background-color: var(--pale-grey-50-color);
+      border: 0;
+      border-radius: var(--border-radius-md) var(--border-radius-md) 0 0;
+      white-space: nowrap;
+      transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+
+      &::after {
+        display: none;
+      }
+
+      &[aria-selected="true"] {
+        color: var(--medium-grey-color);
+        background-color: var(--white-color);
+        border: 0.0625rem solid var(--pale-grey-50-color);
+        border-bottom: 0;
+      }
+    }
+
+    .tabs-panels {
+      display: block;
+      background-color: var(--white-color);
+      border: 0.0625rem solid var(--pale-grey-50-color);
+      border-top: 0;
+      border-radius: 0 0 var(--border-radius-md) var(--border-radius-md);
+      padding: 0.9375rem; /* 15px */
+    }
+
+    .tabs-panel {
+      display: block;
+      background-color: var(--pale-grey-25-color);
+      border-bottom: 0;
+      border-radius: var(--border-radius-sm);
+      padding: 1.25rem 1.875rem 3.125rem; /* 20px 30px 50px */
+
+      &[inert] {
+        display: none;
+      }
+    }
+
+    .tabs-panel-body {
+      padding: 0;
+      opacity: 1;
+    }
+  }
+
+  /* Underline - opt-in Variant, resets every Pill property it doesn't share */
+  &.tabs-v2 {
+    @media (width >= 768px) {
+      .tabs-list {
+        position: relative;
+        display: flex;
+        flex-flow: row nowrap;
+        gap: 1.5625rem; /* 25px */
+        padding-inline: 2.1875rem; /* 35px */
+        border-bottom: 0.0625rem solid var(--pale-grey-50-color);
+        border-radius: 0;
+        overflow-x: auto;
+      }
+
+      .tabs-indicator {
+        display: block;
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        height: 0.25rem; /* 4px */
+        background-color: var(--secondary-color);
+        transition: transform 0.25s ease, width 0.25s ease;
+      }
+
+      .tabs-trigger {
+        width: auto;
+        padding: 2.1875rem 0 1.5625rem; /* 35px 0 25px */
+        font-size: 0.75rem; /* 12px */
+        font-weight: var(--font-weight-medium);
+        background: none;
+        border: 0;
+        border-radius: 0;
+        border-bottom: 0.25rem solid transparent; /* 4px */
+        white-space: nowrap;
+        transition: color 0.2s ease;
+
+        &::after {
+          display: none;
+        }
+
+        &[aria-selected="true"] {
+          color: var(--secondary-color);
+        }
+      }
+
+      .tabs-panels {
+        background: none;
+        border: 0;
+        border-radius: 0;
+        padding: 0;
+      }
+
+      .tabs-panel {
+        background: none;
+        border-radius: 0;
+        border-bottom: 0;
+        padding: 1.25rem 0 3.125rem; /* 20px 0 50px */
+
+        &[inert] {
+          display: none;
+        }
+      }
+
+      .tabs-panel-body {
+        padding: 0;
+        opacity: 1;
+      }
+    }
+
+    &.tabs-bg-neutral {
+      @media (width >= 768px) {
+        .tabs-frame {
+          background-color: var(--white-color);
+          border: 0.0625rem solid var(--pale-grey-50-color);
+          border-radius: var(--border-radius-md);
+        }
+      }
+
+      .tabs-list {
+        padding-left: 1.875rem; /* 30px */
+        padding-right: 1.875rem; /* 30px */
+      }
+
+      .tabs-panel {
+        padding-left: 1.875rem; /* 30px */
+        padding-right: 1.875rem; /* 30px */
+      }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tabs-panel,
+  .tabs-panel-body,
+  .tabs-trigger,
+  .tabs-trigger::after,
+  .tabs-indicator {
+    transition: none;
+  }
+}

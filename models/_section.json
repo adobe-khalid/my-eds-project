@@ -150,7 +150,8 @@
         "search",
         "alert-banner",
         "value-proposition-list",
-        "product-details-card"
+        "product-details-card",
+        "tabs"
       ]
     }
   ]

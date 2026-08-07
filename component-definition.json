@@ -147,6 +147,44 @@
       ]
     },
     {
+      "title": "Navigation",
+      "id": "navigation",
+      "components": [
+        {
+          "title": "Tabs",
+          "id": "tabs",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block",
+                "template": {
+                  "name": "Tabs",
+                  "model": "tabs",
+                  "filter": "tabs",
+                  "titleType": "h2"
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Tab",
+          "id": "tabs-item",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block/item",
+                "template": {
+                  "name": "Tab",
+                  "model": "tabs-item"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
       "title": "Blocks",
       "id": "blocks",
       "components": [
@@ -514,37 +552,6 @@
           }
         },
         {
-          "title": "Product Details Card",
-          "id": "product-details-card",
-          "plugins": {
-            "xwalk": {
-              "page": {
-                "resourceType": "core/franklin/components/block/v1/block",
-                "template": {
-                  "name": "Product Details Card",
-                  "model": "product-details-card",
-                  "filter": "product-details-card"
-                }
-              }
-            }
-          }
-        },
-        {
-          "title": "Currency Item",
-          "id": "product-details-card-currency",
-          "plugins": {
-            "xwalk": {
-              "page": {
-                "resourceType": "core/franklin/components/block/v1/block/item",
-                "template": {
-                  "name": "Currency Item",
-                  "model": "product-details-card-currency"
-                }
-              }
-            }
-          }
-        },
-        {
           "title": "Resume Application",
           "id": "resume-application",
           "plugins": {
@@ -622,52 +629,6 @@
           }
         },
         {
-          "title": "Site Selector Button",
-          "id": "site-selector-button",
-          "plugins": {
-            "xwalk": {
-              "page": {
-                "resourceType": "core/franklin/components/block/v1/block",
-                "template": {
-                  "name": "Site Selector Button",
-                  "model": "site-selector-button"
-                }
-              }
-            }
-          }
-        },
-        {
-          "title": "Site Selector Region",
-          "id": "site-selector-region",
-          "plugins": {
-            "xwalk": {
-              "page": {
-                "resourceType": "core/franklin/components/block/v1/block",
-                "template": {
-                  "name": "Site Selector Region",
-                  "model": "site-selector-region",
-                  "filter": "site-selector-region"
-                }
-              }
-            }
-          }
-        },
-        {
-          "title": "Site Selector Country",
-          "id": "site-selector-country",
-          "plugins": {
-            "xwalk": {
-              "page": {
-                "resourceType": "core/franklin/components/block/v1/block/item",
-                "template": {
-                  "name": "Site Selector Country",
-                  "model": "site-selector-country"
-                }
-              }
-            }
-          }
-        },
-        {
           "title": "Site Selector",
           "id": "site-selector",
           "plugins": {
@@ -708,37 +669,6 @@
                 "template": {
                   "name": "Social Media Link",
                   "model": "social-media-links-item"
-                }
-              }
-            }
-          }
-        },
-        {
-          "title": "Value Proposition List",
-          "id": "value-proposition-list",
-          "plugins": {
-            "xwalk": {
-              "page": {
-                "resourceType": "core/franklin/components/block/v1/block",
-                "template": {
-                  "name": "Value Proposition List",
-                  "model": "value-proposition-list",
-                  "filter": "value-proposition-list"
-                }
-              }
-            }
-          }
-        },
-        {
-          "title": "Value Proposition Item",
-          "id": "value-proposition-list-item",
-          "plugins": {
-            "xwalk": {
-              "page": {
-                "resourceType": "core/franklin/components/block/v1/block/item",
-                "template": {
-                  "name": "Value Proposition Item",
-                  "model": "value-proposition-list-item"
                 }
               }
             }

@@ -229,6 +229,7 @@
   --color-background: var(--primary-color);
   --color-headline: var(--white-color);
   --color-text: var(--white-color);
+  --border-color: var(--primary-color);
 
   /* link colors */
   --link-color-text: var(--white-color);
@@ -243,6 +244,7 @@
   --color-background: var(--white-color);
   --color-headline: var(--medium-grey-color);
   --color-text: var(--medium-grey-color);
+  --border-color: var(--pale-grey-50-color);
 
   background-color: var(--color-background);
   color: var(--color-text)
@@ -253,6 +255,7 @@
   --color-background: var(--accent-1-color);
   --color-headline: var(--white-color);
   --color-text: var(--white-color);
+  --border-color: var(--accent-1-color);
 
   background-color: var(--color-background);
   color: var(--color-text)

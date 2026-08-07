@@ -1576,6 +1576,106 @@
     ]
   },
   {
+    "id": "tabs",
+    "fields": [
+      {
+        "component": "multiselect",
+        "name": "classes",
+        "label": "Style",
+        "options": [
+          {
+            "name": "Variant",
+            "children": [
+              {
+                "name": "V2 - Underline",
+                "value": "tabs-v2"
+              }
+            ]
+          },
+          {
+            "name": "Background (V2 only)",
+            "children": [
+              {
+                "name": "Neutral",
+                "value": "tabs-bg-neutral"
+              }
+            ]
+          },
+          {
+            "name": "Mobile View",
+            "children": [
+              {
+                "name": "Dropdown",
+                "value": "tabs-mobile-dropdown"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "component": "text",
+        "name": "title",
+        "label": "Title"
+      },
+      {
+        "component": "select",
+        "name": "titleType",
+        "label": "Title Tag",
+        "options": [
+          {
+            "name": "h1",
+            "value": "h1"
+          },
+          {
+            "name": "h2",
+            "value": "h2"
+          },
+          {
+            "name": "h3",
+            "value": "h3"
+          },
+          {
+            "name": "h4",
+            "value": "h4"
+          },
+          {
+            "name": "h5",
+            "value": "h5"
+          },
+          {
+            "name": "h6",
+            "value": "h6"
+          },
+          {
+            "name": "p",
+            "value": "p"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tabs-item",
+    "fields": [
+      {
+        "component": "text",
+        "name": "title",
+        "label": "Tab Title",
+        "valueType": "string"
+      },
+      {
+        "component": "richtext",
+        "name": "body",
+        "label": "Tab Body"
+      },
+      {
+        "component": "aem-content",
+        "name": "bodyFragment",
+        "label": "Tab Body Fragment (optional, overrides Tab Body when set)"
+      }
+    ]
+  },
+  {
     "id": "value-proposition-list",
     "fields": [
       {

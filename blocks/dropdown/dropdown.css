@@ -1,0 +1,148 @@
+.dropdown {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+
+  .dropdown-label {
+    margin: 0 0 var(--spacing-general-page-gap-xs);
+    font-family: var(--font-family);
+    font-size: 0.625rem; /* 10px */
+    font-weight: var(--font-weight-medium);
+    color: var(--light-grey-color);
+
+    @media (width >= 1024px) {
+      font-size: 0.75rem; /* 12px */
+    }
+  }
+
+  .dropdown-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.625rem; /* 10px */
+    width: 100%;
+    height: 3.125rem; /* 50px */
+    padding-inline: 0.625rem; /* 10px */
+    font-family: var(--font-family);
+    font-size: 0.875rem; /* 14px */
+    font-weight: var(--font-weight-regular);
+    color: var(--medium-grey-color);
+    text-align: left;
+    background-color: var(--white-color);
+    border: 0.0625rem solid var(--pale-grey-50-color);
+    border-radius: var(--border-radius-md);
+    cursor: pointer;
+
+    @media (width >= 1024px) {
+      font-size: 1rem; /* 16px */
+    }
+  }
+
+  .dropdown-trigger-label {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .dropdown-trigger-icon {
+    flex-shrink: 0;
+    width: 1.375rem; /* 22px */
+    height: 1.375rem;
+    background-color: currentcolor;
+    mask: url("/icons/icn_arrow_solid_down.svg") center / contain no-repeat;
+  }
+
+  .dropdown-listbox {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 1;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    overflow: hidden;
+    background-color: var(--white-color);
+    border: 0.0625rem solid var(--pale-grey-50-color);
+    border-top: 0;
+    border-radius: 0 0 var(--border-radius-md) var(--border-radius-md);
+    box-shadow: var(--box-shadow);
+
+    &[hidden] {
+      display: none;
+    }
+
+    &:focus {
+      outline: none;
+    }
+  }
+
+  .dropdown-option-icon {
+    flex-shrink: 0;
+    width: 1.375rem; /* 22px */
+    height: 1.375rem; /* 22px */
+    background-color: var(--medium-grey-color);
+    mask: url("/icons/icn_check_normal.svg") center / contain no-repeat;
+    visibility: hidden;
+  }
+
+  .dropdown-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem; /* 8px */
+    padding: 0.625rem; /* 10px */
+    font-family: var(--font-family);
+    font-size: 0.875rem; /* 14px */
+    font-weight: var(--font-weight-regular);
+    color: var(--medium-grey-color);
+    background-color: var(--white-color);
+    border-bottom: 0.0625rem solid var(--pale-grey-50-color);
+    cursor: pointer;
+    margin: 0;
+
+    @media (width >= 1024px) {
+      font-size: 1rem; /* 16px */
+    }
+
+    /* cancels the site-wide ul li::before triangle bullet marker (see
+       styles.css) - this is a plain option row, not a richtext list item */
+    &::before {
+      content: none;
+    }
+
+    &:last-child {
+      border-bottom: 0; /* .dropdown-listbox's own border already closes the card */
+    }
+
+    &[aria-selected="true"] {
+      font-weight: var(--font-weight-medium);
+
+      .dropdown-option-icon {
+        visibility: visible;
+      }
+    }
+
+    &:hover,
+    &.dropdown-option-active {
+      color: var(--white-color);
+      background-color: var(--secondary-color);
+
+      .dropdown-option-icon {
+        background-color: var(--white-color);
+      }
+    }
+  }
+
+  &[data-open="true"] {
+    .dropdown-trigger {
+      border-radius: var(--border-radius-md) var(--border-radius-md) 0 0;
+      box-shadow: var(--box-shadow);
+    }
+
+    .dropdown-trigger-icon {
+      mask-image: url("/icons/icn_arrow_solid_up.svg");
+    }
+  }
+}

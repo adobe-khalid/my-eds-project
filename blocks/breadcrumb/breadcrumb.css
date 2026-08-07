@@ -41,7 +41,6 @@
     .breadcrumb-placeholder {
       font-size: 0.875rem; /* 14px */
       line-height: var(--line-height-tight);
-      white-space: nowrap;
     }
 
     a {

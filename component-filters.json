@@ -35,7 +35,8 @@
       "search",
       "alert-banner",
       "value-proposition-list",
-      "product-details-card"
+      "product-details-card",
+      "tabs"
     ]
   },
   {
@@ -129,6 +130,12 @@
     "id": "social-media-links",
     "components": [
       "social-media-links-item"
+    ]
+  },
+  {
+    "id": "tabs",
+    "components": [
+      "tabs-item"
     ]
   },
   {
