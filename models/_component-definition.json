@@ -33,6 +33,9 @@
       "components": [
         {
           "...": "../blocks/value-proposition-list/_value-proposition-list.json#/definitions"
+        },
+        {
+          "...": "../blocks/product-details-card/_product-details-card.json#/definitions"
         }
       ]
     },

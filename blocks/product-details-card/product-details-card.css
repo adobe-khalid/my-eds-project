@@ -1,0 +1,172 @@
+.product-details-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.product-details-card .product-details-card-image picture {
+  display: block;
+}
+
+.product-details-card .product-details-card-image img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--border-radius-md) var(--border-radius-md) 0 0;
+}
+
+.product-details-card .product-details-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5625rem; /* 25px */
+  background-color: var(--white-color);
+  border: 1px solid var(--pale-grey-50-color);
+  border-top: 0;
+  border-radius: 0 0 var(--border-radius-md) var(--border-radius-md);
+  padding: 0.625rem 0.9375rem 1.25rem; /* 10px 15px 20px */
+}
+
+.product-details-card .product-details-card-intro {
+  margin: 0;
+  color: var(--dark-grey-color);
+  font-family: var(--font-family);
+  font-size: var(--font-size-body-text);
+  line-height: var(--line-height-tight);
+}
+
+.product-details-card .product-details-card-notice {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3125rem; /* 5px, matches the gap between disclaimer lines in Figma */
+  margin: 0;
+  color: var(--dark-grey-color);
+  font-family: var(--font-family);
+  font-size: var(--font-size-notes);
+  line-height: var(--line-height-tight);
+}
+
+.product-details-card .product-details-card-notice p {
+  margin: 0;
+}
+
+.product-details-card .product-details-card-currency-selector {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3125rem; /* 5px */
+}
+
+.product-details-card .product-details-card-currency-chip {
+  border: 0.5px solid var(--light-grey-80-color);
+  border-radius: var(--border-radius-sm);
+  background-color: var(--white-color);
+  color: var(--medium-grey-color);
+  font-family: var(--font-family);
+  font-size: var(--font-size-body-s);
+  font-weight: var(--font-weight-medium);
+  padding: 0.3125rem 0.625rem; /* 5px 10px */
+  cursor: pointer;
+}
+
+.product-details-card .product-details-card-currency-chip[aria-checked='true'] {
+  border: 1px solid var(--secondary-color);
+  background-color: var(--primary-20-color);
+}
+
+.product-details-card .product-details-card-attribute-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5625rem 0.625rem; /* 25px 10px */
+  margin: 0;
+}
+
+.product-details-card .product-details-card-attribute {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3125rem; /* 5px */
+}
+
+.product-details-card .product-details-card-attribute-title {
+  margin: 0;
+  color: var(--dark-grey-color);
+  font-family: var(--font-family);
+  font-size: var(--font-size-body-text);
+  line-height: var(--line-height-tight);
+}
+
+.product-details-card .product-details-card-attribute-value {
+  margin: 0;
+  color: var(--dark-grey-color);
+  font-family: var(--font-family);
+  font-size: var(--font-size-number);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-tight);
+}
+
+.product-details-card .product-details-card-ctas {
+  display: flex;
+  gap: 0.625rem; /* 10px */
+}
+
+.product-details-card .product-details-card-ctas .button {
+  flex: 1;
+  width: auto;
+  max-width: none;
+}
+
+@media (width >= 768px) {
+  .product-details-card {
+    flex-direction: row;
+    align-items: stretch;
+    gap: 1.25rem; /* 20px */
+    background-color: var(--white-color);
+    border-radius: var(--border-radius-md);
+    padding: 1.25rem; /* 20px */
+  }
+
+  .product-details-card .product-details-card-image {
+    flex: 1 0 0;
+  }
+
+  .product-details-card .product-details-card-image img {
+    height: 100%;
+    aspect-ratio: 6 / 5;
+    border-radius: var(--border-radius-md);
+  }
+
+  .product-details-card .product-details-card-body {
+    flex: 1 0 0;
+    justify-content: space-between;
+    gap: 1.875rem; /* 30px */
+    background-color: transparent;
+    border: 0;
+    padding: 0;
+  }
+
+  .product-details-card .product-details-card-intro {
+    font-size: var(--font-size-entrance);
+  }
+
+  .product-details-card .product-details-card-intro p {
+    margin: 0;
+  }
+
+  .product-details-card .product-details-card-attribute-list {
+    gap: 1.5625rem 1.875rem; /* 25px 30px */
+  }
+
+  .product-details-card .product-details-card-ctas {
+    gap: 1.875rem; /* 30px */
+  }
+
+  /* single-currency keeps a fixed 25px gap between intro/attributes/notice/
+     cta, instead of the 30px the other variations get at this breakpoint */
+  .product-details-card.single-currency .product-details-card-body {
+    gap: 1.5625rem; /* 25px */
+  }
+}
+
+@media (width >= 1024px) {
+  .product-details-card {
+    gap: 1.875rem; /* 30px */
+    padding: 2.5rem; /* 40px */
+  }
+}

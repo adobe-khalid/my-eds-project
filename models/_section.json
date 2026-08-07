@@ -149,7 +149,8 @@
         "brand",
         "search",
         "alert-banner",
-        "value-proposition-list"
+        "value-proposition-list",
+        "product-details-card"
       ]
     }
   ]

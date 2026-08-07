@@ -1079,6 +1079,231 @@
     ]
   },
   {
+    "id": "product-details-card",
+    "fields": [
+      {
+        "component": "select",
+        "name": "classes",
+        "label": "Variation",
+        "value": "generic",
+        "options": [
+          {
+            "name": "Generic",
+            "value": "generic"
+          },
+          {
+            "name": "Single Currency",
+            "value": "single-currency"
+          },
+          {
+            "name": "Multi Currency",
+            "value": "multi-currency"
+          }
+        ]
+      },
+      {
+        "component": "reference",
+        "valueType": "string",
+        "name": "content_image",
+        "label": "Image",
+        "multi": false
+      },
+      {
+        "component": "richtext",
+        "valueType": "string",
+        "name": "content_productIntro",
+        "label": "Product Intro"
+      },
+      {
+        "component": "container",
+        "name": "attribute1",
+        "label": "Attribute 1",
+        "fields": [
+          {
+            "component": "text",
+            "valueType": "string",
+            "name": "attr_1Key",
+            "label": "Name"
+          },
+          {
+            "component": "text",
+            "valueType": "string",
+            "name": "attr_1Value",
+            "label": "Value"
+          }
+        ]
+      },
+      {
+        "component": "container",
+        "name": "attribute2",
+        "label": "Attribute 2",
+        "fields": [
+          {
+            "component": "text",
+            "valueType": "string",
+            "name": "attr_2Key",
+            "label": "Name"
+          },
+          {
+            "component": "text",
+            "valueType": "string",
+            "name": "attr_2Value",
+            "label": "Value"
+          }
+        ]
+      },
+      {
+        "component": "container",
+        "name": "attribute3",
+        "label": "Attribute 3",
+        "fields": [
+          {
+            "component": "text",
+            "valueType": "string",
+            "name": "attr_3Key",
+            "label": "Name"
+          },
+          {
+            "component": "text",
+            "valueType": "string",
+            "name": "attr_3Value",
+            "label": "Value"
+          }
+        ]
+      },
+      {
+        "component": "container",
+        "name": "attribute4",
+        "label": "Attribute 4",
+        "fields": [
+          {
+            "component": "text",
+            "valueType": "string",
+            "name": "attr_4Key",
+            "label": "Name"
+          },
+          {
+            "component": "text",
+            "valueType": "string",
+            "name": "attr_4Value",
+            "label": "Value"
+          }
+        ]
+      },
+      {
+        "component": "richtext",
+        "valueType": "string",
+        "name": "content_notice",
+        "label": "Notice Text",
+        "description": "Single-currency and Multi-currency only"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "content_currencyChipsLabel",
+        "label": "Currency Chips Title",
+        "description": "Multi-currency only, e.g. \"Supported currencies (view in preferred)\""
+      },
+      {
+        "component": "container",
+        "name": "primaryCta",
+        "label": "Primary Button",
+        "fields": [
+          {
+            "component": "text",
+            "valueType": "string",
+            "name": "cta_primaryLinkText",
+            "label": "Link Text"
+          },
+          {
+            "component": "aem-content",
+            "valueType": "string",
+            "name": "cta_primaryLink",
+            "label": "Link URL"
+          },
+          {
+            "component": "boolean",
+            "valueType": "boolean",
+            "name": "classes_primaryNewtab",
+            "label": "Open Link in New Tab"
+          }
+        ]
+      },
+      {
+        "component": "container",
+        "name": "secondaryCta",
+        "label": "Secondary Button",
+        "fields": [
+          {
+            "component": "text",
+            "valueType": "string",
+            "name": "cta_secondaryLinkText",
+            "label": "Link Text"
+          },
+          {
+            "component": "aem-content",
+            "valueType": "string",
+            "name": "cta_secondaryLink",
+            "label": "Link URL"
+          },
+          {
+            "component": "boolean",
+            "valueType": "boolean",
+            "name": "classes_secondaryNewtab",
+            "label": "Open Link in New Tab"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "product-details-card-currency",
+    "fields": [
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "field_label",
+        "label": "Currency Label (e.g. ZAR)"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "field_attr1Label",
+        "label": "Attribute 1 Name"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "field_attr1Value",
+        "label": "Attribute 1 Value"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "field_attr2Label",
+        "label": "Attribute 2 Name"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "field_attr2Value",
+        "label": "Attribute 2 Value"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "field_attr3Label",
+        "label": "Attribute 3 Name"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "field_attr3Value",
+        "label": "Attribute 3 Value"
+      }
+    ]
+  },
+  {
     "id": "resume-application",
     "fields": [
       {
