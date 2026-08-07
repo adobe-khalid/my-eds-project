@@ -1198,14 +1198,27 @@
     ]
   },
   {
-    "id": "site-selector",
+    "id": "site-selector-button",
     "fields": [
       {
         "component": "text",
-        "name": "title",
-        "label": "Title",
+        "name": "label",
+        "label": "Label",
         "value": "Choose your country or region",
         "valueType": "string"
+      },
+      {
+        "component": "reference",
+        "valueType": "string",
+        "name": "icon",
+        "label": "Icon (optional)",
+        "multi": false
+      },
+      {
+        "component": "aem-content",
+        "name": "link",
+        "label": "Site Selector Page",
+        "description": "Path to the page authoring the full region/country list (e.g. /modals/site-selector) - opened as a modal when this button is clicked."
       }
     ]
   },
@@ -1241,6 +1254,18 @@
         "name": "link",
         "label": "Link",
         "value": "#"
+      }
+    ]
+  },
+  {
+    "id": "site-selector",
+    "fields": [
+      {
+        "component": "text",
+        "name": "title",
+        "label": "Title",
+        "value": "Choose your country or region",
+        "valueType": "string"
       }
     ]
   },

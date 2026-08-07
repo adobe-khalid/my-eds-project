@@ -7,8 +7,8 @@ import {
 } from './header-commons.js';
 import { decorateBrand } from '../brand/brand.js';
 import {
-  parseSiteSelector, parseSiteSelectorTitle, buildSiteSelectorTrigger,
-} from '../site-selector/site-selector.js';
+  parseSiteSelectorButton, buildSiteSelectorButton,
+} from '../site-selector-button/site-selector-button.js';
 import { buildLanguageSelector } from '../language-selector/language-selector.js';
 import { decorateSignIn } from '../sign-in/sign-in.js';
 import { decorateResumeApplication } from '../resume-application/resume-application.js';
@@ -703,13 +703,13 @@ function buildMobileDrilldown(primaryNavClone, secondaryNavSection, drillOverlay
 
 // builds the site + language selector container; the language selector only
 // renders for the "language-selector" header variant (see decorate())
-function decorateSiteSelector(siteSelectorRegions, siteSelectorTitle, languageBlock, {
+function decorateSiteSelector(siteSelectorButtonParsed, languageBlock, {
   includeLanguage = false,
 } = {}) {
   const container = document.createElement('div');
   container.className = 'nav-tools-selectors';
 
-  const site = buildSiteSelectorTrigger(siteSelectorRegions, siteSelectorTitle);
+  const site = buildSiteSelectorButton(siteSelectorButtonParsed);
   if (site) container.append(site);
 
   if (includeLanguage) {
@@ -764,12 +764,11 @@ export default async function decorate(block) {
     || nav.querySelector(':scope > #brand')
     || nav.children[0];
   const primaryNavExternalSection = nav.querySelector(':scope > #primary-nav-external');
-  const siteSelectorBlock = nav.querySelector('.site-selector');
-  // parsed once and shared by decorateSiteSelector (header dropdown) and
+  const siteSelectorButtonBlock = nav.querySelector('.site-selector-button');
+  // parsed once and shared by decorateSiteSelector (header trigger) and
   // decorateSignIn (SBG's country-selector variant), so the block is only
-  // ever read once regardless of how many places reuse its country data
-  const siteSelectorRegions = parseSiteSelector(siteSelectorBlock);
-  const siteSelectorTitle = parseSiteSelectorTitle(siteSelectorBlock);
+  // ever read once regardless of how many places reuse its data
+  const siteSelectorButtonParsed = parseSiteSelectorButton(siteSelectorButtonBlock);
   const languageSelectorBlock = nav.querySelector('.language-selector');
   const signInBlock = nav.querySelector('.sign-in');
   const searchBlock = nav.querySelector('.search');
@@ -815,8 +814,7 @@ export default async function decorate(block) {
 
   primaryRowInner.append(mobileDrilldown);
   primaryRowInner.append(decorateSiteSelector(
-    siteSelectorRegions,
-    siteSelectorTitle,
+    siteSelectorButtonParsed,
     languageSelectorBlock,
     { includeLanguage: showLanguageSelector },
   ));
@@ -837,10 +835,10 @@ export default async function decorate(block) {
   const tools = document.createElement('div');
   tools.className = 'nav-secondary-tools';
   const searchCta = decorateSearch(searchBlock);
-  const signInCta = decorateSignIn(signInBlock, siteSelectorRegions, {
+  const signInCta = decorateSignIn(signInBlock, {
     useCountrySelector: showCountrySelectorSignIn,
     activeChannelLabel: getActivePrimaryLabel(primaryNavSection),
-    siteSelectorTitle,
+    siteSelectorHref: siteSelectorButtonParsed?.href,
   });
   const resumeApplicationCta = decorateResumeApplication(resumeApplicationBlock);
   if (searchCta) tools.append(searchCta);

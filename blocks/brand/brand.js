@@ -4,6 +4,8 @@
  * directly for placement, but the block also renders correctly on its own.
  */
 
+import { labels } from '../header/header-commons.js';
+
 // wraps shield + wordmark in a home link; source is either the .brand block
 // (reference fields) or, pre-migration, two Image components - a reference
 // renders as <img> for local media or <a> for an external DAM asset
@@ -25,7 +27,6 @@ export function decorateBrand(section) {
       const img = document.createElement('img');
       img.src = el.getAttribute('href');
       img.loading = 'lazy';
-      img.alt = '';
       images.push(img);
     }
   });
@@ -35,13 +36,19 @@ export function decorateBrand(section) {
   const brandLink = document.createElement('a');
   brandLink.className = 'brand-link';
   brandLink.href = '/';
-  if (nameRow) brandLink.setAttribute('aria-label', nameRow.textContent.trim());
+  // always set - falls back to the "Home" placeholder if no accessible name
+  // was authored, so the link is never left without one
+  brandLink.setAttribute('aria-label', nameRow ? nameRow.textContent.trim() : labels.home);
   if (images[0]) {
     images[0].className = 'brand-shield';
+    // decorative - the aria-label above already carries the link's accessible
+    // name, so a redundant/authored asset alt here would be announced twice
+    images[0].alt = '';
     brandLink.append(images[0]);
   }
   if (images[1]) {
     images[1].className = 'brand-wordmark';
+    images[1].alt = '';
     brandLink.append(images[1]);
   }
   section.className = 'brand';

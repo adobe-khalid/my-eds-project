@@ -1,103 +1,7 @@
 /*
- * Site selector trigger + country-picker panel. Trigger selectors are scoped
- * to `.site-selector`, not `header nav`, so the block styles itself wherever
- * placed. The panel is used both inside the .site-selector-modal dialog and
- * (in Universal Editor edit mode) inline as a read-only authoring preview -
- * see decorate() in site-selector.js - so its classes are bare, not scoped
- * to `.site-selector-modal`. The .language-selector overrides live in
- * blocks/language-selector.
- */
-
-.site-selector {
-  position: relative;
-}
-
-/* icon-globe is used by this block's own decorateSelector (also reused, with
-   placeholder: true, by blocks/language-selector) */
-.icon-globe::after {
-  mask-image: url('/icons/icn_globe.svg');
-}
-
-.icon-flag::after {
-  mask-image: url('/icons/flag.svg');
-}
-
-.icon-arrow-solid-down::after {
-  mask-image: url('/icons/icn_arrow_solid_down.svg');
-}
-
-/* font-weight/line-height set explicitly (not via `font: inherit`) so they
-   don't fall back to whatever the parent computes to */
-.site-selector-trigger {
-  display: flex;
-  align-items: center;
-  gap: 0.375rem; /* 6px */
-  border: 0;
-  background: none;
-  color: inherit;
-  font-family: var(--font-family);
-  font-size: 1rem; /* 16px */
-  font-weight: var(--font-weight-medium);
-  line-height: var(--line-height-tight);
-  cursor: pointer;
-  padding: 0;
-}
-
-.site-selector-trigger .icon-globe,
-.site-selector-trigger .icon-flag {
-  width: 1.875rem; /* 30px */
-  height: 1.875rem; /* 30px */
-}
-
-.site-selector-trigger .icon-arrow-solid-down {
-  width: 1.5rem; /* 24px */
-  height: 1.5rem; /* 24px */
-}
-
-/* bare, reused as-is by the trigger's flag and the panel's country flags
-   (both in the modal and the inline authoring preview) */
-.site-selector-flag {
-  width: 1.875rem; /* 30px */
-  height: 1.875rem; /* 30px */
-  border-radius: 50%;
-  object-fit: cover;
-  flex-shrink: 0;
-}
-
-/* only ever shown on desktop (parent .nav-tools-selectors is display:none
-   until then), so this "popover card" chrome can live here unconditionally */
-.site-selector-options {
-  display: none;
-  position: absolute;
-  top: calc(100% + 0.75rem); /* 12px */
-  right: 0;
-  min-width: 11.25rem; /* 180px */
-  padding: 0.5rem 0; /* 8px */
-  background-color: var(--white-color);
-  color: var(--dark-grey-color);
-  box-shadow: 0 0.25rem 1rem rgb(0 0 0 / 20%); /* 4px, 16px */
-  border-radius: 0.25rem; /* 4px */
-  z-index: 1;
-}
-
-.site-selector-trigger[aria-expanded='true'] + .site-selector-options {
-  display: block;
-}
-
-.site-selector-options a {
-  display: block;
-  padding: 0.5rem 1rem; /* 8px, 16px */
-}
-
-.site-selector-options a:hover {
-  background-color: var(--pale-grey-25-color);
-}
-
-/*
- * Country picker panel: opened as a full-width modal by .site-selector-trigger,
- * reused as a .header-drawer by the SBG Sign In variant (decorateSignIn), or
- * shown inline as a read-only authoring preview (see decorate() in
- * site-selector.js) - bare classes so all three contexts share one look.
+ * Country-picker panel chrome: Title, search box, and results-wrapper.
+ * blocks/site-selector-region owns the region/country styling itself; the
+ * trigger button's own styles live in blocks/site-selector-button.
  */
 .site-selector-panel {
   display: flex;
@@ -166,66 +70,6 @@
   gap: 2.1875rem; /* 35px */
 }
 
-.site-selector-region {
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem; /* 20px */
-}
-
-.site-selector-region[hidden] {
-  display: none;
-}
-
-.site-selector-region-title {
-  margin: 0;
-  font-size: 1.25rem; /* 20px */
-  font-weight: 400;
-  color: var(--light-grey-color);
-}
-
-.site-selector-countries {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.875rem 1.25rem; /* 30px, 20px */
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-/* SBG Sign In's .header-drawer reuses this list in a narrow panel - stays
-   single-column, overriding the multi-column breakpoints below (higher
-   specificity, no !important needed) */
-.header-drawer.site-selector-modal .site-selector-countries {
-  grid-template-columns: 1fr;
-}
-
-/* cancels styles.css's global `ul li` margin/`::before` marker - this list
-   isn't necessarily a descendant of `header nav`, so it needs its own */
-.site-selector-country {
-  margin: 0;
-}
-
-.site-selector-country::before {
-  content: none;
-}
-
-.site-selector-country[hidden] {
-  display: none;
-}
-
-.site-selector-country-link {
-  display: flex;
-  align-items: center;
-  gap: 0.3125rem; /* 5px */
-  color: var(--medium-grey-color);
-  font-size: 1rem; /* 16px */
-  text-decoration: none;
-}
-
-.site-selector-country-link:hover .site-selector-country-name {
-  text-decoration: underline;
-}
-
 .site-selector-no-results {
   margin: 0;
   color: var(--light-grey-color);
@@ -235,19 +79,9 @@
   display: none;
 }
 
-@media (width >= 768px) {
-  .site-selector-countries {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
 @media (width >= 1024px) {
   .site-selector-title {
     font-size: 1.75rem; /* 28px */
-  }
-
-  .site-selector-countries {
-    grid-template-columns: repeat(6, 1fr);
   }
 }
 

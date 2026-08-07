@@ -1,7 +1,7 @@
 /*
- * Language selector: reuses site-selector's trigger/options base styles,
- * overridden here. Scoped to `.language-selector`, not `header nav`, so the
- * block styles itself wherever it's placed.
+ * Language selector: reuses site-selector-button's trigger/options base
+ * styles, overridden here. Scoped to `.language-selector`, not `header nav`,
+ * so the block styles itself wherever it's placed.
  */
 
 .language-selector .site-selector-options {

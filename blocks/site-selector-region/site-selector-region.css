@@ -1,0 +1,88 @@
+/*
+ * One authored region's section within the country picker: a region title
+ * and its grid of countries. Rendered either inline on the Site Selector
+ * page (this block's own standalone decorate()) or assembled with its
+ * siblings into the picker panel (see blocks/site-selector's
+ * buildSiteSelectorPanel) - bare classes so both contexts share one look.
+ */
+.site-selector-region-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem; /* 20px */
+}
+
+.site-selector-region-content[hidden] {
+  display: none;
+}
+
+.site-selector-region-title {
+  margin: 0;
+  font-size: 1.25rem; /* 20px */
+  font-weight: 400;
+  color: var(--light-grey-color);
+}
+
+.site-selector-countries {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.875rem 1.25rem; /* 30px, 20px */
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* SBG Sign In's .header-drawer reuses this list in a narrow panel - stays
+   single-column, overriding the multi-column breakpoints below (higher
+   specificity, no !important needed) */
+.header-drawer.site-selector-modal .site-selector-countries {
+  grid-template-columns: 1fr;
+}
+
+/* cancels styles.css's global `ul li` margin/`::before` marker - this list
+   isn't necessarily a descendant of `header nav`, so it needs its own */
+.site-selector-country {
+  margin: 0;
+}
+
+.site-selector-country::before {
+  content: none;
+}
+
+.site-selector-country[hidden] {
+  display: none;
+}
+
+a.site-selector-country-link {
+  display: flex;
+  align-items: center;
+  gap: 0.3125rem; /* 5px */
+  color: var(--medium-grey-color);
+  font-size: 1rem; /* 16px */
+  text-decoration: none;
+}
+
+/* duplicates blocks/site-selector-button's `.site-selector-flag` sizing (that
+   file isn't guaranteed loaded here - this block can render standalone) */
+.site-selector-country-link .site-selector-flag {
+  width: 1.875rem; /* 30px */
+  height: 1.875rem; /* 30px */
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.site-selector-country-link:hover .site-selector-country-name {
+  text-decoration: underline;
+}
+
+@media (width >= 768px) {
+  .site-selector-countries {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (width >= 1024px) {
+  .site-selector-countries {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}

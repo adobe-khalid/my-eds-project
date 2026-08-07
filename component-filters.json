@@ -27,6 +27,8 @@
       "contact-details",
       "resume-application",
       "site-selector",
+      "site-selector-region",
+      "site-selector-button",
       "language-selector",
       "sign-in",
       "brand",
@@ -111,9 +113,8 @@
     ]
   },
   {
-    "id": "site-selector",
+    "id": "site-selector-region",
     "components": [
-      "site-selector-region",
       "site-selector-country"
     ]
   },

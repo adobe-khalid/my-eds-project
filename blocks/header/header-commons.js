@@ -1,8 +1,8 @@
 /*
  * Shared primitives for header.js and the authorable header blocks it places
- * (brand, search, site-selector, language-selector, sign-in,
- * resume-application). Keeping these here lets those blocks import them
- * without importing each other (circular imports).
+ * (brand, search, site-selector, site-selector-button, language-selector,
+ * sign-in, resume-application). Keeping these here lets those blocks import
+ * them without importing each other (circular imports).
  */
 
 import { moveInstrumentation } from '../../scripts/scripts.js';
@@ -22,6 +22,34 @@ let popoverSeq = 0;
 export function nextPopoverId(prefix) {
   popoverSeq += 1;
   return `${prefix}-${popoverSeq}`;
+}
+
+// normalizes a reference (asset) field cell into an <img> - local media
+// renders as an <img>, an external DAM asset as an <a> to the asset URL.
+// Shared by site-selector (country flags) and site-selector-button (its own
+// trigger icon)
+export function flagImage(cell) {
+  if (!cell) return null;
+  const img = cell.querySelector('img');
+  if (img) return img;
+  const asset = cell.querySelector('a[href]');
+  if (!asset) return null;
+  const built = document.createElement('img');
+  built.src = asset.getAttribute('href');
+  built.loading = 'lazy';
+  built.alt = '';
+  return built;
+}
+
+// trigger/picker only clone a flag <img> for a decorative render - strips
+// any data-aue-*/data-richtext-* so Universal Editor doesn't see the same
+// resource twice (the real one stays in its original, hidden row)
+export function cloneFlag(img) {
+  const clone = img.cloneNode(true);
+  [...clone.attributes].forEach(({ nodeName }) => {
+    if (nodeName.startsWith('data-aue-') || nodeName.startsWith('data-richtext-')) clone.removeAttribute(nodeName);
+  });
+  return clone;
 }
 
 // appends a <span> text label plus an optional trailing icon <span> using
@@ -123,6 +151,7 @@ export function parseDrawerItems(block, skip = 0) {
       badge: fields.badge,
       itemEl: item,
       labelEl: cells.label?.querySelector('[data-aue-prop]') || cells.label,
+      badgeEl: cells.badge?.querySelector('[data-aue-prop]') || cells.badge,
     };
   });
 }
@@ -210,12 +239,108 @@ export function buildDrawerAccordion(items, activeChannelLabel, { expandAll = fa
       const badge = document.createElement('span');
       badge.className = 'nav-drawer-badge';
       badge.textContent = item.badge;
+      if (item.badgeEl) moveInstrumentation(item.badgeEl, badge);
       link.append(badge);
     }
     (item.kind === 'button' ? buttons : links).append(link);
   });
 
   return accordion;
+}
+
+// a Site Selector Region's own Label row (see its _site-selector-region.json),
+// ahead of its repeatable Country rows - keeps the row's data-aue-prop
+// element so real instrumentation can move onto the rendered heading
+function parseRegionLabel(block) {
+  const row = block?.children[0];
+  return {
+    text: row?.textContent.trim() || '',
+    labelEl: row && (row.querySelector('[data-aue-prop]') || row),
+  };
+}
+
+// parses a Region block's Label row plus its repeatable Country rows.
+// Regions aren't deduped or merged by name - two Region blocks both labeled
+// "Africa" render as two separate groups; authors wanting one group author
+// one Region block
+export function parseSiteSelectorRegion(block) {
+  const { text: name, labelEl } = parseRegionLabel(block);
+  const countries = readBlockItems(block, ['label', 'flag', 'link'], 1).map(({ fields, cells, item }) => ({
+    label: fields.label,
+    href: cells.link?.querySelector('a')?.getAttribute('href') || '#',
+    flag: flagImage(cells.flag),
+    itemEl: item,
+    labelEl: cells.label?.querySelector('[data-aue-prop]') || cells.label,
+    linkEl: cells.link?.querySelector('[data-aue-prop]') || cells.link,
+  }));
+  return {
+    name, countries, labelEl,
+  };
+}
+
+// builds one region's rendered section: a heading + its country list.
+// `instrument` moves each row's real data-aue-* instrumentation onto the
+// built elements for a live editable preview - on in author edit mode
+// (site-selector-region's own decorate()), off for cross-page fetched data
+// with no canvas to instrument (site-selector's buildSiteSelectorPanel).
+// Deliberately never touches the block's own resource-level data-aue-* -
+// unlike a country/channel row (a child the block owns and fully replaces),
+// the block element itself is never swapped, only redecorated in place, and
+// Universal Editor's own re-decoration (see scripts/editor-support.js)
+// finds "which block to re-render" via `.closest('.block[data-aue-resource]')` -
+// moving that resource marker off the real block element onto this <section>
+// breaks every future in-canvas edit to anything inside it until a reload
+export function buildSiteSelectorRegionSection(region, { instrument = false } = {}) {
+  const section = document.createElement('section');
+  section.className = 'site-selector-region-content';
+  if (region.name) {
+    const heading = document.createElement('h3');
+    heading.className = 'site-selector-region-title';
+    heading.textContent = region.name;
+    if (instrument && region.labelEl) moveInstrumentation(region.labelEl, heading);
+    section.append(heading);
+  }
+  const list = document.createElement('ul');
+  list.className = 'site-selector-countries';
+  region.countries.forEach((country) => {
+    const li = document.createElement('li');
+    li.className = 'site-selector-country';
+    li.dataset.name = country.label.toLowerCase();
+    if (instrument && country.itemEl) moveInstrumentation(country.itemEl, li);
+    const link = document.createElement('a');
+    link.className = 'site-selector-country-link';
+    link.href = country.href;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    // without this, Universal Editor has no in-canvas element tied to the
+    // Link field's own data-aue-prop, so editing it (while instrumented)
+    // desyncs the editor's selection/overlay from the DOM until a full reload
+    if (instrument && country.linkEl) moveInstrumentation(country.linkEl, link);
+    if (country.flag) {
+      // instrumenting reuses the real, still-editable <img> directly
+      // (moving it here, not cloning) instead of a decorative copy
+      const flag = instrument ? country.flag : cloneFlag(country.flag);
+      flag.className = 'site-selector-flag';
+      flag.alt = ''; // decorative - the country name text is the link's label
+      link.append(flag);
+    }
+    const name = document.createElement('span');
+    name.className = 'site-selector-country-name';
+    name.textContent = country.label;
+    if (instrument && country.labelEl) moveInstrumentation(country.labelEl, name);
+    link.append(name);
+    // visible flag/name alone doesn't tell screen-reader users this leaves
+    // the site in a new tab - textContent (not innerHTML) so it's never
+    // parsed as markup
+    const newWindowNote = document.createElement('span');
+    newWindowNote.className = 'sr-only';
+    newWindowNote.textContent = ` (${labels.opensInNewWindow})`;
+    link.append(newWindowNote);
+    li.append(link);
+    list.append(li);
+  });
+  section.append(list);
+  return section;
 }
 
 // builds a live, directly-editable preview of a drawer block's accordion,

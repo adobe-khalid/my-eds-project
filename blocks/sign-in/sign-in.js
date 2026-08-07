@@ -3,14 +3,14 @@
  * into a drawer trigger, per the standard EDS block contract. Items flagged
  * as a channel heading start a new category; the items after render as its
  * links. header.js calls `decorateSignIn` directly with header-only context
- * (site-selector's country data, active nav channel), but the block also
- * renders correctly as the standard drawer on its own.
+ * (site-selector-button's linked page, active nav channel), but the block
+ * also renders correctly as the standard drawer on its own.
  */
 
 import {
   decorateDrawerTrigger, buildDrawerAuthoringPreview,
 } from '../header/header-commons.js';
-import { openCountryPicker } from '../site-selector/site-selector.js';
+import { openCountryPicker, loadSiteSelectorContent } from '../site-selector/site-selector.js';
 import { isAuthorEditMode } from '../../scripts/utils/sb-decorators.js';
 import { moveInstrumentation } from '../../scripts/scripts.js';
 
@@ -28,18 +28,18 @@ function parseSignInTitle(block) {
 
 // standard sites get the drawer accordion of channel/login links (see
 // decorateDrawerTrigger); the SBG multi-market site (opted in via
-// showCountrySelectorSignIn) instead opens the country picker as a drawer
-export function decorateSignIn(signInBlock, siteSelectorRegions, {
-  useCountrySelector, activeChannelLabel, siteSelectorTitle,
+// showCountrySelectorSignIn) instead opens the country picker as a drawer,
+// fetched from the header's site-selector-button's linked page on click
+export function decorateSignIn(signInBlock, {
+  useCountrySelector, activeChannelLabel, siteSelectorHref,
 } = {}) {
-  const hasCountries = useCountrySelector
-    && siteSelectorRegions.some((region) => region.countries.length);
+  const hasCountrySelector = useCountrySelector && !!siteSelectorHref;
   const { text: label, titleEl } = parseSignInTitle(signInBlock);
 
   // fall back to the standard drawer whenever the country-selector variant
-  // can't be built (not opted in, or no site-selector content authored), so
+  // can't be built (not opted in, or no Site Selector Page authored), so
   // Sign In never silently disappears
-  if (!hasCountries) {
+  if (!hasCountrySelector) {
     return decorateDrawerTrigger(signInBlock, {
       className: 'sign-in', icon: 'icon-lock-closed', label, activeChannelLabel, skip: 1, titleEl,
     });
@@ -53,15 +53,19 @@ export function decorateSignIn(signInBlock, siteSelectorRegions, {
   const labelEl = trigger.querySelector('.sign-in-label');
   labelEl.textContent = label;
   if (titleEl) moveInstrumentation(titleEl, labelEl);
-  trigger.addEventListener('click', () => openCountryPicker(siteSelectorRegions, siteSelectorTitle, {
-    direction: 'right',
-    classes: ['header-drawer', 'site-selector-modal'],
-  }));
+  trigger.addEventListener('click', async () => {
+    const picker = await loadSiteSelectorContent(siteSelectorHref);
+    if (!picker) return;
+    openCountryPicker(picker.regions, picker.title, {
+      direction: 'right',
+      classes: ['header-drawer', 'site-selector-modal'],
+    });
+  });
   return trigger;
 }
 
 export default function decorate(block) {
-  const built = decorateSignIn(block, []);
+  const built = decorateSignIn(block);
   if (!built) return;
   const rows = [...block.children];
   // while authoring, this moves each row's real instrumentation onto itself
