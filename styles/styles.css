@@ -753,6 +753,7 @@ main > .section:first-of-type:not(:has(.breadcrumb-wrapper)) {
 }
 
 main > .section > div {
+  width: 100%;
   max-width: var(--content-max-width);
   margin: var(--spacing-general-page-gap-lg) auto auto auto;
 }
@@ -785,6 +786,19 @@ main > .section.width-narrow {
 main > .section.width-narrow > div {
   width: 100%;
   max-width: 100%;
+}
+
+/* Section - Layout - Two Columns (60% / 40%) */
+main > .section.columns-60-40 {
+  display: grid;
+  grid-template-columns: 1fr;
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+main > .section.columns-60-40 > div {
+  margin-top: 0;
 }
 
 /* Section - Block Spacing - None */
@@ -842,10 +856,28 @@ main > .section.rte-colorway-neutral > .default-content-wrapper {
   main > .section.section > .breadcrumb-wrapper + div {
     margin-top: 0;
   }
+
+  main > .section.columns-60-40 {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: var(--spacing-general-gap);
+  }
+
+  /* only one block authored: let it take the full row instead of just the 3fr column */
+  main > .section.columns-60-40:has(> div:only-child) {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (width >= 1024px) {
   main > .section.width-narrow > div {
     max-width: var(--content-max-width-md); /* 800px */
+  }
+
+  /* the section's own padding sits outside the 1200px content area (not
+     inside it): with border-box, capping max-width at content + padding
+     means the padding is absorbed by the extra width, leaving the grid's
+     actual content area at exactly content-max-width */
+  main > .section.columns-60-40 {
+    max-width: calc(var(--content-max-width) + (2 * var(--spacing-general-page-gap-xs)));
   }
 }

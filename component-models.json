@@ -203,6 +203,15 @@
             ]
           },
           {
+            "name": "Columns",
+            "children": [
+              {
+                "name": "Two Columns (60% / 40%)",
+                "value": "columns-60-40"
+              }
+            ]
+          },
+          {
             "name": "Block Spacing",
             "children": [
               {
