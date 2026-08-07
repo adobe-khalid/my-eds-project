@@ -40,6 +40,15 @@
       ]
     },
     {
+      "title": "Banner",
+      "id": "banner",
+      "components": [
+        {
+          "...": "../blocks/get-app/_get-app.json#/definitions"
+        }
+      ]
+    },
+    {
       "title": "Navigation",
       "id": "navigation",
       "components": [

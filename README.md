@@ -1,125 +1,255 @@
-# Your Project's Title...
-Your project's description...
+# Standard Bank â€“ AEM Edge Delivery Services
+
+This repository contains the **Standard Bank** website built using **Adobe Experience Manager (AEM) Edge Delivery Services** with the **Universal Editor** authoring experience.
+
+The project follows Adobe Edge Delivery Services best practices with a focus on:
+- High performance and Lighthouse optimization
+- Block-based development
+- Universal Editor authoring
+- Reusable component architecture
+- Content-first development
 
 ## Environments
+
 - Preview: https://main--{repo}--{owner}.aem.page/
 - Live: https://main--{repo}--{owner}.aem.live/
 
-## Documentation
+---
 
-Before using the aem-boilerplate, we recommend you to go through the documentation on [www.aem.live](https://www.aem.live/docs/), more specifically:
-1. [AEM Authoring](https://www.aem.live/docs/aem-authoring)
-2. [Universal Editor Tutorial](https://www.aem.live/developer/ue-tutorial)
-3. [Component Model Definitions](https://www.aem.live/developer/component-model-definitions)
-4. [Authoring Path Mapping](https://www.aem.live/developer/authoring-path-mapping)
+# Documentation
 
-## Project Structure
+Before contributing to this project, please review the documentation below. These resources cover project architecture, authoring, development workflow, content modeling, performance, and best practices.
+
+## Project Documentation
+
+| Document | Description |
+|----------|-------------|
+| **README.md** | Project setup, installation, and developer guide |
+| **AGENTS.md** | **Source of truth** for coding standards, architecture, loading strategy, performance guidelines, and development practices |
+| **CLAUDE.md** | Claude Code-specific repo notes not covered elsewhere; defers to AGENTS.md on any conflict |
+
+## Adobe Edge Delivery Services
+
+- https://www.aem.live/docs/
+- https://www.aem.live/docs/aem-authoring
+- https://www.aem.live/developer/ue-tutorial
+- https://www.aem.live/developer/component-model-definitions
+- https://www.aem.live/developer/authoring-path-mapping
+- https://www.aem.live/developer/block-collection
+
+## Development Best Practices
+
+- https://www.aem.live/docs/dev-collab-and-good-practices
+- https://www.aem.live/docs/davidsmodel
+- https://www.aem.live/docs/go-live-checklist
+- https://www.aem.live/developer/keeping-it-100
+
+## Universal Editor
+
+- https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/implementing/developing/universal-editor/introduction
+
+## Development Tools
+
+- AEM Boilerplate: https://github.com/adobe-rnd/aem-boilerplate
+- ESLint Plugin for Edge Delivery Services: https://github.com/adobe-rnd/eslint-plugin-xwalk
+
+> **Note:** Before implementing new blocks, content models, architecture changes, or performance optimizations, consult the relevant documentation above. If there is ever a conflict between this README and **AGENTS.md**, **AGENTS.md** takes precedence.
+
+---
+
+# Project Structure
 
 ```
 +-- blocks/                     # Reusable content blocks
-    +-- {blockname}/              - Individual block directory
-        +-- {blockname}.js          # Block's JavaScript
-        +-- {blockname}.css         # Block's styles
-        +-- _{blockname}.json       # Block's component definitions, models and filters for Universal Editor
+    +-- {blockname}/            # Individual block directory
+        +-- {blockname}.js      # Block's JavaScript
+        +-- {blockname}.css     # Block's styles
+        +-- _{blockname}.json   # Block definitions, models and filters for Universal Editor
 +-- styles/                     # Global styles and CSS
-    +-- styles.css                  # Minimal global styling and layout for your website required for LCP
-    +-- lazy-styles.css             # Additional global styling and layout for below the fold/post LCP content
-    +-- fonts.css                   # Font definitions
+    +-- styles.css              # Critical global styling for LCP
+    +-- lazy-styles.css         # Below-the-fold styling
+    +-- fonts.css               # Font definitions
 +-- scripts/                    # JavaScript libraries and utilities
-    +-- aem.js                      # Core AEM Library for Edge Delivery page decoration logic (NEVER MODIFY THIS FILE)
-    +-- scripts.js                  # Global JavaScript utilities, main entry point for page decoration
-    +-- delayed.js                  # Delayed functionality such as martech loading
-    +-- editor-support.js           # JavaScript functions used to enhance the WYSIWYG authoring experience in Universal Editor
-+-- models/                     # Folder containing component definitions, models and filters for default content, pages, sections etc.
+    +-- aem.js                  # Core AEM library for Edge Delivery page decoration logic (NEVER MODIFY THIS FILE)
+    +-- scripts.js              # Global JavaScript utilities, main entry point for page decoration
+    +-- delayed.js              # Delayed functionality (analytics, martech, etc.)
+    +-- editor-support.js       # Universal Editor enhancements
++-- models/                     # Component definitions, models and filters for default content, pages, sections, etc.
 +-- fonts/                      # Web fonts
 +-- icons/                      # SVG icons
 +-- head.html                   # Global HTML head content
 +-- 404.html                    # Custom 404 page
-+-- component-definitions.json  # Aggregate of component definitions from each block and the models/ folder
-+-- component-models.json       # Aggregate of component models from each block and the models/ folder
-+-- component-filters.json      # Aggregate of component filters from each block and the models/ folder
++-- component-definitions.json  # Aggregated component definitions
++-- component-models.json       # Aggregated component models
++-- component-filters.json      # Aggregated component filters
 ```
 
 ## Prerequisites
 
-- nodejs 20 or newer
+- Node.js 20 or newer
 - AEM Cloud Service release 2026.4 or newer
 
 ## Installation
 
 ```sh
-npm i
+npm install
 ```
 
-## Linting
+## Available Scripts
+
+### Install dependencies
+
+```sh
+npm install
+```
+
+### Start local development
+
+```sh
+npm run start
+```
+
+### Lint the project
 
 ```sh
 npm run lint
 ```
 
-## Developer Guidelines
+### Regenerate component definitions
 
-The authoritative coding conventions and architecture notes for this repo live in [AGENTS.md](AGENTS.md) — if anything below ever conflicts with it, AGENTS.md wins. The guidelines below add a practical walkthrough (block creation) and collaboration practices that complement it, sourced from [aem.live's Development Collaboration and Good Practices](https://www.aem.live/docs/dev-collab-and-good-practices), [David's Model](https://www.aem.live/docs/davidsmodel), and the [Go-Live Checklist](https://www.aem.live/docs/go-live-checklist).
+Run this whenever you add or modify a `_{blockname}.json` file.
 
-### Git & Pull Requests
-- Never push directly to `main`; `main` is branch-protected.
-- Keep PRs scoped to a single change, and include a feature-preview URL (`https://{branch}--{repo}--{owner}.aem.page/{path}`) reviewers can test against.
-- Talk to codebase maintainers before starting on a new block or content model, especially for AI-assisted changes with broad impact.
-- Don't submit PRs with linting errors, and don't change lint config without team buy-in.
-- Require at least one review approval; the PR author merges after approval, and only after confirming with a maintainer.
-- Treat branches as owned by their creator — don't push to someone else's branch uninvited.
-- Prefer small, frequent PRs (trunk-based) over long-lived branches with large diffs.
-- Keep dependencies current (Renovate is already configured via `.renovaterc.json`).
+```sh
+npm run build:json
+```
 
-### Creating a Block
+---
 
-Every block lives in its own folder under `blocks/` with three files:
+# Developer Guidelines
+
+The authoritative coding conventions and architecture notes for this repository live in **AGENTS.md**. If anything in this README conflicts with AGENTS.md, **AGENTS.md always wins**.
+
+The guidelines below complement AGENTS.md with practical implementation details and links to Adobe documentation.
+
+## Git & Pull Requests
+
+- Never push directly to `main`; it is branch protected.
+- Keep pull requests focused on a single change.
+- Every PR description must include:
+  - A feature preview URL (`https://{branch}--{repo}--{owner}.aem.page/{path}`).
+  - The Figma design URL for the change.
+  - A link to the story's acceptance criteria (ticket or sheet).
+- Discuss significant architecture or content model changes with maintainers before implementation.
+- Ensure `npm run lint` passes before opening a PR.
+- Require at least one approval before merging.
+- PR authors are responsible for merging after approval.
+- Do not push commits to another developer's branch unless invited.
+- Prefer small, incremental PRs over long-lived feature branches.
+- Keep dependencies up to date (Renovate is configured).
+
+## Creating a Block
+
+Every block lives in its own directory:
 
 ```
 blocks/{blockname}/
-+-- {blockname}.js     # default-exported decorate(block) function
-+-- {blockname}.css    # styles scoped to .{blockname}
-+-- _{blockname}.json  # Universal Editor component definition/model/filter
+â”œâ”€â”€ {blockname}.js
+â”œâ”€â”€ {blockname}.css
+â””â”€â”€ _{blockname}.json
 ```
 
-After adding or editing a `_{blockname}.json`, run `npm run build:json` to regenerate the aggregated `component-definition.json`, `component-models.json`, and `component-filters.json`, then `npm run lint` to validate it against the [eslint-plugin-xwalk](https://github.com/adobe-rnd/eslint-plugin-xwalk) rules.
+After adding or updating a block model:
 
-**Universal Editor model (`_{blockname}.json`)** — see `blocks/cards/_cards.json` for a full example:
-- `definitions`: one entry for the block itself (`resourceType: core/franklin/components/block/v1/block`), plus one per repeatable child item (`.../block/item`), each pointing at a `model` id via `template.model` and, for the block itself, a `filter` id via `template.filter`.
-- `models`: the authorable fields for each item (e.g. `reference` for an asset, `richtext`/`text` for copy, `select`/`boolean` for options), keyed by the `id` referenced from `definitions`.
-- `filters`: restricts which item components are allowed inside the block, keyed by the `id` referenced from the block's `template.filter`.
-- Follow [Content Modeling](https://www.aem.live/developer/component-model-definitions) and [David's Model](https://www.aem.live/docs/davidsmodel): decide the authored content structure first, keep it simple to fill in from Word/Google Docs, and don't add fields authors won't realistically use.
+```sh
+npm run build:json
+npm run lint
+```
 
-### CSS
-- Scope every selector to its block/component; don't rely on ancestor combinators reaching outside it. Root selector is the block name (`.cards { }`), never bare tag/utility selectors like `.item-list`.
-- Prefix block-private classes/variables with the block name; don't prefix classes meant to be authored/reused globally.
-- Avoid the `-container`/`-wrapper` suffixes on block classes — those are reserved for the section/block wrapper elements AEM generates automatically.
-- Keep selectors simple — add a class in the DOM rather than writing a deep or complex selector.
-- Avoid `!important` outside rare, isolated cases.
-- Mobile-first: write base styles without a media query, then layer in `min-width` breakpoints only (never mix with `max-width`). This project uses `768px` (tablet) and `1024px` (desktop) as its breakpoints — see `styles/styles.css`.
-- Use the design tokens from `styles/styles.css` (`var(--text-color)`, `var(--body-font-family)`, `var(--heading-font-size-l)`, etc.) instead of hardcoded colors/fonts/sizes so blocks stay on the shared design system.
-- No CSS preprocessors or frameworks (Sass, PostCSS, Tailwind, etc.) without team agreement — native CSS only.
-- Keep formatting/reordering changes in dedicated PRs, separate from functional changes.
+**Worked example:** `blocks/nav-buttons/` is a project-specific block that follows the full pattern below â€” a block (`nav-buttons`) with one repeatable child item (`nav-buttons-item`). Read `_nav-buttons.json`, `nav-buttons.js`, and `nav-buttons.css` together as the reference for a new block.
 
-### JavaScript
-- Every block's `{blockname}.js` has a single default export, `decorate(block)`, called once per block instance during page decoration — see `blocks/cards/cards.js` for a compact example.
-- `block` is the raw authored markup (one child `div` per authored row, containing one `div` per field/column); transform it in place with DOM APIs into the final semantic structure. Don't assume every optional field is present.
-- Call `moveInstrumentation(from, to)` (from `scripts/scripts.js`) whenever you replace or rewrap an authored element, so the Universal Editor's `data-aue-*`/`data-richtext-*` attributes move with it — skip this and authors lose in-context editing/reordering for that field.
-- Use `createOptimizedPicture()` (from `scripts/aem.js`) for images the block renders itself, so they get the same responsive/optimized `<picture>` markup as the rest of the page.
-- No JS frameworks without team approval — they tend to work against Edge Delivery Services' performance model.
-- Never modify `scripts/aem.js`; project-specific logic belongs in `scripts/scripts.js`, `scripts/delayed.js`, or block files.
-- Load third-party libraries lazily (`loadScript()`, `IntersectionObserver`) instead of via `<head>` — keep `head.html` minimal, with no marketing/third-party scripts or inline styles.
-- Follow the three-phase (eager/lazy/delayed) loading model described in AGENTS.md — most third-party/martech code belongs in `scripts/delayed.js`.
-- Don't add a build/minification step for its own sake; it adds complexity without a measurable performance win for block-based code.
+### Universal Editor Models
 
-### Content Modeling
-- Prefer default (non-block) content where authors can use it; only reach for a block when its structure genuinely needs one — blocks are less pleasant to author than plain rich text.
-- Avoid nested blocks and excessive rows/columns; keep block tables simple to author in Word/Google Docs.
-- Don't put HTML, CSS, or JSON into authored content — that always signals a content-modeling mistake and belongs in code instead.
-- Reserve alt-text for accessibility, not as a hidden configuration mechanism; use metadata/section-metadata name-value pairs for configuration instead.
-- Model new blocks after the [Block Collection](https://www.aem.live/developer/block-collection) reference designs where a similar pattern already exists.
+Each `_blockname.json` contains:
 
-### Performance & Go-Live
-- Target a Lighthouse score of 100 (mobile & desktop) on every PR's preview URL before merging — see `keeping-it-100` in AGENTS.md.
-- Before go-live: confirm analytics/martech fire correctly, sitemap and redirects are in place, canonical URLs return 2xx, and a favicon is set.
-- After go-live: re-check the Lighthouse score on production, and monitor Search Console coverage and 404s.
+- **definitions** â€“ one entry for the block itself (`resourceType: .../block`, pointing at a `filter`), plus one per repeatable child item (`resourceType: .../block/item`, pointing at a `model`). In `_nav-buttons.json`, that's the `nav-buttons` block definition and the `nav-buttons-item` item definition.
+- **models** â€“ the authorable fields for each item, keyed by the `id` referenced from `definitions`. `_nav-buttons.json`'s `nav-buttons-item` model mixes field types: `icon` (`reference`), `text` (`text`), `textType` (`select`, for the heading tag), `link` (`aem-content`), and `classes_newtab` (`boolean`, grouped under `classes` via the `_`-prefix convention so it counts as one authoring cell, per `eslint-plugin-xwalk`'s `max-cells` rule).
+- **filters** â€“ restricts which item components are allowed inside the block, keyed by the `id` referenced from the block's `template.filter`. `_nav-buttons.json`'s `nav-buttons` filter only allows `nav-buttons-item`.
+
+When designing models:
+
+- Model content before writing code.
+- Keep authoring simple.
+- Only expose fields authors actually need.
+- Follow Adobe's Content Modeling and David's Model guidance.
+
+## CSS Guidelines
+
+- Scope all selectors to the block.
+- Use the block name as the root selector.
+- Avoid deep selectors.
+- Avoid `!important`.
+- Prefer mobile-first styling.
+- Use only `min-width` breakpoints.
+- Standard breakpoints:
+  - `768px`
+  - `1024px`
+- Use design tokens from `styles/styles.css`.
+- Do not introduce CSS frameworks without team approval.
+- Keep formatting-only changes in separate PRs.
+
+See `blocks/nav-buttons/nav-buttons.css`: every selector nests under `.nav-buttons`, breakpoints are `min-width` media queries nested inside the selector they affect (not written as separate top-level blocks), and `&:hover`/`&:focus-visible` states nest under the element they style.
+
+## JavaScript Guidelines
+
+- Every block exports a default `decorate(block)` function.
+- Transform authored markup into semantic HTML.
+- Handle optional content safely.
+- Use `moveInstrumentation()` when replacing DOM nodes.
+- Use `createOptimizedPicture()` for images.
+- Never modify `scripts/aem.js`.
+- Load third-party libraries lazily.
+- Keep `head.html` minimal.
+- Follow the eager/lazy/delayed loading strategy described in AGENTS.md.
+
+See `blocks/nav-buttons/nav-buttons.js`: it builds either an `<a>` or a `<div>` per item depending on whether a link was authored, calls `createOptimizedPicture()` for the icon, and calls `moveInstrumentation()` separately for the row, the link, the icon, and the text field, so each authored piece stays independently editable in Universal Editor.
+
+## Content Modeling
+
+- Prefer default content before creating a custom block.
+- Keep authoring simple.
+- Avoid nested blocks.
+- Avoid storing HTML, CSS, or JSON in authored content.
+- Use metadata for configuration.
+- Reserve alt text for accessibility.
+- Reference the Adobe Block Collection before building new blocks.
+
+## Accessibility
+
+WCAG 2.1 AA compliance is a must for every block and page, not just a good-to-have.
+
+- Follow a correct, sequential heading hierarchy.
+- Provide meaningful `alt` text for every image.
+- Ensure sufficient color contrast against the design tokens in use.
+- Maintain a minimum tap-target size for links/buttons/icons (at least 24Ã—24px; prefer 44Ã—44px for primary actions).
+- Verify keyboard navigation and screen reader behavior before merging.
+
+## Performance & Go Live
+
+Aim for a Lighthouse score of **100** whenever possible.
+
+Before go-live verify:
+
+- Analytics implementation
+- Sitemap generation
+- Redirect rules
+- Canonical URLs
+- Favicon
+- Feature preview validation
+- Lighthouse performance
+
+After go-live:
+
+- Re-run Lighthouse on production.
+- Monitor Search Console.
+- Monitor 404s and indexing.
+- Verify analytics data collection.

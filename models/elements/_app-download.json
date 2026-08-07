@@ -1,0 +1,15 @@
+{
+  "fields": [
+    {
+      "component": "multiselect",
+      "name": "appDownload",
+      "label": "App download",
+      "valueType": "string",
+      "options": [
+        { "name": "App Store", "value": "appstore" },
+        { "name": "Google Play", "value": "playstore" },
+        { "name": "App gallery", "value": "appgallery" }
+      ]
+    }
+  ]
+}

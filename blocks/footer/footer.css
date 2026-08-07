@@ -25,7 +25,7 @@ footer {
       gap: 50px 20px;
     }
 
-    @media (width>=1200px) {
+    @media (width >= 1024px) {
       grid-template-columns: repeat(4, 1fr);
       gap: 0;
     }
@@ -47,7 +47,7 @@ footer {
       padding-top: 0;
     }
 
-    @media (width>=1200px) {
+    @media (width >= 1024px) {
       padding-top: 0;
       padding-bottom: 70px;
     }
@@ -63,7 +63,7 @@ footer {
       padding-bottom: 2.5rem;
     }
 
-    @media (width>= 1200px) {
+    @media (width >= 1024px) {
       padding-top: 50px;
       padding-bottom: 50px;
     }
@@ -91,7 +91,7 @@ footer {
     padding-top: var(--spacing-general-page-gap-base);
     padding-bottom: var(--spacing-general-page-gap-base);
 
-    @media (width >= 1200px) {
+    @media (width >= 1024px) {
       display: none;
     }
 
