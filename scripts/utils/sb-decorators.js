@@ -102,10 +102,11 @@ const queryIndexesByPath = {};
  * that each need the page index (breadcrumbs, header nav, etc.) share a
  * single network request instead of every block fetching it independently.
  * A missing sheet or a failed fetch resolves to `[]`.
- * @param {string} [path] path to the query-index.json endpoint
+ * @param {string} [path] path to the query-index.json endpoint, defaulting
+ *   to the current locale's index rather than the site root
  * @returns {Promise<Array<Object>>} the index rows (the sheet's `data` array)
  */
-export function fetchQueryIndex(path = '/query-index.json') {
+export function fetchQueryIndex(path = `${getLocaleRoot()}/query-index.json`) {
   if (!queryIndexesByPath[path]) {
     queryIndexesByPath[path] = fetch(path)
       .then((resp) => (resp.ok ? resp.json() : { data: [] }))
@@ -135,6 +136,11 @@ export function decorateSectionIds(main) {
 export function getLang() {
   return document.documentElement.lang || 'en';
 }
+
+// true when running the local dev server (npx aem up), as opposed to a real
+// aem.page/aem.live/author deployment - some environment-only integrations
+// (e.g. edge functions) aren't reachable from a local checkout
+export const isLocalhost = () => window.location.hostname.includes('localhost');
 
 // true on the AEM author instance, in both edit and preview - false on
 // aem.page/aem.live delivery or localhost

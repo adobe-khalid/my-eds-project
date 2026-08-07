@@ -1,6 +1,6 @@
 import { getMetadata } from '../../scripts/aem.js';
 import { loadFragment } from '../fragment/fragment.js';
-import { getLocaleRoot } from '../../scripts/utils/sb-decorators.js';
+import { getLocaleRoot, fetchQueryIndex } from '../../scripts/utils/sb-decorators.js';
 import { fetchPlaceholders } from '../../scripts/placeholders.js';
 import {
   isExpanded, setExpanded, nextPopoverId, appendLabelWithIcon, labels, resolveLabels,
@@ -23,25 +23,15 @@ const isDesktop = window.matchMedia('(min-width: 1024px)');
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // prefers a locale-specific query-index.json, falling back to the site-root
-// one; memoized so overlapping callers share one request
-let cachedNavIndex;
-function fetchNavIndex() {
-  if (!cachedNavIndex) {
-    cachedNavIndex = (async () => {
-      const fetchIndex = (url) => fetch(url)
-        .then((resp) => (resp.ok ? resp.json() : null))
-        .then((json) => (json ? json.data || [] : null))
-        .catch(() => null);
-      const localeRoot = getLocaleRoot();
-      const localeIndex = localeRoot
-        ? await fetchIndex(`${localeRoot}/query-index.json`)
-        : null;
-      if (localeIndex && localeIndex.length) return localeIndex;
-      const rootIndex = await fetchIndex('/query-index.json');
-      return rootIndex || [];
-    })();
-  }
-  return cachedNavIndex;
+// one; fetchQueryIndex itself caches per path, so overlapping/repeat callers
+// still only trigger one request per path
+async function fetchNavIndex() {
+  const localeRoot = getLocaleRoot();
+  const localeIndex = localeRoot ? await fetchQueryIndex(`${localeRoot}/query-index.json`) : [];
+  if (localeIndex.length) return localeIndex;
+  // explicit path - fetchQueryIndex's own default is locale-rooted too, not
+  // the site root this fallback specifically wants
+  return fetchQueryIndex('/query-index.json');
 }
 
 // site-wide flags (e.g. SBG's country-selector Sign In) are authored once on

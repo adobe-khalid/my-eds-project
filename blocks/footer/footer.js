@@ -1,16 +1,19 @@
 import { getMetadata } from '../../scripts/aem.js';
 import { loadFragment } from '../fragment/fragment.js';
-import { getLocaleRoot } from '../../scripts/utils/sb-decorators.js';
+import { getLocaleRoot, isLocalhost } from '../../scripts/utils/sb-decorators.js';
+import loadEdgeFragment from '../../scripts/utils/load-edge-fragment.js';
 
 /**
  * loads and decorates the footer
  * @param {Element} block The footer block element
  */
 export default async function decorate(block) {
-  // load footer as fragment
+  // load footer as fragment, served via an edge function/CDN route - except
+  // on localhost, where that edge function isn't reachable, so fall back to
+  // the regular content-tree fragment loader there
   const footerMeta = getMetadata('footer');
-  const footerPath = footerMeta ? new URL(footerMeta, window.location).pathname : `${getLocaleRoot()}/footer`;
-  const fragment = await loadFragment(footerPath);
+  const footerPath = isLocalhost() ? `${getLocaleRoot()}/footer` : footerMeta;
+  const fragment = await (isLocalhost() ? loadFragment(footerPath) : loadEdgeFragment(footerPath));
 
   // gracefully degrade if the footer fragment is missing (e.g. not yet
   // published) rather than throwing on a null fragment
