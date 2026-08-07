@@ -4,6 +4,7 @@
   .value-proposition-list-title {
     margin: 0;
     font-style: normal;
+    font-weight: var(--font-weight-medium);
   }
 
   .value-proposition-list-items {

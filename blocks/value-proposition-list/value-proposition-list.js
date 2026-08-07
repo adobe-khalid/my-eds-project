@@ -87,7 +87,7 @@ export default function decorate(block) {
   const heading = titleRow?.querySelector('h1, h2, h3, h4, h5, h6, p');
   if (heading) {
     moveInstrumentation(titleRow, heading);
-    heading.classList.add('value-proposition-list-title', 'type-module-title');
+    heading.classList.add('value-proposition-list-title', 'type-number');
   }
 
   const ul = document.createElement('ul');
