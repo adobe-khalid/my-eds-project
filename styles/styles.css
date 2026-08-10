@@ -807,6 +807,7 @@ main > .section.columns-60-40 {
   width: 100%;
   max-width: 100%;
   margin: 0 auto;
+  gap: var(--spacing-general-gap);
 }
 
 main > .section.columns-60-40 > div {
@@ -871,7 +872,6 @@ main > .section.rte-colorway-neutral > .default-content-wrapper {
 
   main > .section.columns-60-40 {
     grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-    gap: var(--spacing-general-gap);
   }
 
   /* only one block authored: let it take the full row instead of just the 3fr column */

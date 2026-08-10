@@ -5,6 +5,7 @@
       "name": "appDownload",
       "label": "App download",
       "valueType": "string",
+      "description": "Select the app stores for which you want to display download links.",
       "options": [
         { "name": "App Store", "value": "appstore" },
         { "name": "Google Play", "value": "playstore" },

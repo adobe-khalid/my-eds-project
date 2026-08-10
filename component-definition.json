@@ -79,6 +79,86 @@
       ]
     },
     {
+      "title": "Foundation",
+      "id": "foundation",
+      "components": [
+        {
+          "title": "Page Title",
+          "id": "page-title",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block",
+                "template": {
+                  "name": "Page Title",
+                  "model": "page-title",
+                  "titleType": "h1",
+                  "classes": [
+                    "page-title-entrance"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Button Group",
+          "id": "button-group",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block",
+                "template": {
+                  "name": "Button Group",
+                  "model": "button-group",
+                  "filter": "button-group",
+                  "classes": [
+                    "align-left",
+                    "remove-top-spacing"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Button",
+          "id": "button-group-item",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block/item",
+                "template": {
+                  "name": "Button",
+                  "model": "button-group-item",
+                  "classes": [
+                    "primary"
+                  ],
+                  "linkText": "Button",
+                  "link": "#"
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Embed",
+          "id": "embed",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block",
+                "template": {
+                  "name": "Embed",
+                  "model": "embed"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
       "title": "Product",
       "id": "product",
       "components": [
@@ -203,326 +283,6 @@
               }
             }
           }
-        }
-      ]
-    },
-    {
-      "title": "Blocks",
-      "id": "blocks",
-      "components": [
-        {
-          "title": "Alert Banner",
-          "id": "alert-banner",
-          "plugins": {
-            "xwalk": {
-              "page": {
-                "resourceType": "core/franklin/components/block/v1/block",
-                "template": {
-                  "name": "Alert Banner",
-                  "model": "alert-banner"
-                }
-              }
-            }
-          }
-        },
-        {
-          "title": "App Promo Banner",
-          "id": "app-promo-banner",
-          "plugins": {
-            "xwalk": {
-              "page": {
-                "resourceType": "core/franklin/components/block/v1/block",
-                "template": {
-                  "name": "App Promo Banner",
-                  "model": "app-promo-banner",
-                  "filter": "app-promo-banner"
-                }
-              }
-            }
-          }
-        },
-        {
-          "title": "App Promo Banner Item",
-          "id": "app-promo-banner-item",
-          "plugins": {
-            "xwalk": {
-              "page": {
-                "resourceType": "core/franklin/components/block/v1/block/item",
-                "template": {
-                  "name": "App Promo Banner Item",
-                  "model": "app-promo-banner-item"
-                }
-              }
-            }
-          }
-        },
-        {
-          "title": "Brand",
-          "id": "brand",
-          "plugins": {
-            "xwalk": {
-              "page": {
-                "resourceType": "core/franklin/components/block/v1/block",
-                "template": {
-                  "name": "Brand",
-                  "model": "brand"
-                }
-              }
-            }
-          }
-        },
-        {
-          "title": "Button Group",
-          "id": "button-group",
-          "plugins": {
-            "xwalk": {
-              "page": {
-                "resourceType": "core/franklin/components/block/v1/block",
-                "template": {
-                  "name": "Button Group",
-                  "model": "button-group",
-                  "filter": "button-group",
-                  "classes": [
-                    "align-left",
-                    "remove-top-spacing"
-                  ]
-                }
-              }
-            }
-          }
-        },
-        {
-          "title": "Button",
-          "id": "button-group-item",
-          "plugins": {
-            "xwalk": {
-              "page": {
-                "resourceType": "core/franklin/components/block/v1/block/item",
-                "template": {
-                  "name": "Button",
-                  "model": "button-group-item",
-                  "classes": [
-                    "primary"
-                  ],
-                  "linkText": "Button",
-                  "link": "#"
-                }
-              }
-            }
-          }
-        },
-        {
-          "title": "Buttons Horizontal",
-          "id": "buttons-horizontal",
-          "plugins": {
-            "xwalk": {
-              "page": {
-                "resourceType": "core/franklin/components/block/v1/block",
-                "template": {
-                  "name": "Buttons Horizontal",
-                  "model": "buttons-horizontal",
-                  "filter": "buttons-horizontal"
-                }
-              }
-            }
-          }
-        },
-        {
-          "title": "Button Item",
-          "id": "buttons-horizontal-item",
-          "plugins": {
-            "xwalk": {
-              "page": {
-                "resourceType": "core/franklin/components/block/v1/block/item",
-                "template": {
-                  "name": "Button Item",
-                  "model": "buttons-horizontal-item"
-                }
-              }
-            }
-          }
-        },
-        {
-          "title": "Cards",
-          "id": "cards",
-          "plugins": {
-            "xwalk": {
-              "page": {
-                "resourceType": "core/franklin/components/block/v1/block",
-                "template": {
-                  "name": "Cards",
-                  "filter": "cards"
-                }
-              }
-            }
-          }
-        },
-        {
-          "title": "Card",
-          "id": "card",
-          "plugins": {
-            "xwalk": {
-              "page": {
-                "resourceType": "core/franklin/components/block/v1/block/item",
-                "template": {
-                  "name": "Card",
-                  "model": "card"
-                }
-              }
-            }
-          }
-        },
-        {
-          "title": "Columns",
-          "id": "columns",
-          "plugins": {
-            "xwalk": {
-              "page": {
-                "resourceType": "core/franklin/components/columns/v1/columns",
-                "template": {
-                  "columns": "2",
-                  "rows": "1"
-                }
-              }
-            }
-          }
-        },
-        {
-          "title": "Contact Details",
-          "id": "contact-details",
-          "plugins": {
-            "xwalk": {
-              "page": {
-                "resourceType": "core/franklin/components/block/v1/block",
-                "template": {
-                  "name": "Contact Details",
-                  "model": "contact-details",
-                  "filter": "contact-details"
-                }
-              }
-            }
-          }
-        },
-        {
-          "title": "Contact Details Item",
-          "id": "contact-details-item",
-          "plugins": {
-            "xwalk": {
-              "page": {
-                "resourceType": "core/franklin/components/block/v1/block/item",
-                "template": {
-                  "name": "Contact Details Item",
-                  "model": "contact-details-item"
-                }
-              }
-            }
-          }
-        },
-        {
-          "title": "Embed",
-          "id": "embed",
-          "plugins": {
-            "xwalk": {
-              "page": {
-                "resourceType": "core/franklin/components/block/v1/block",
-                "template": {
-                  "name": "Embed",
-                  "model": "embed"
-                }
-              }
-            }
-          }
-        },
-        {
-          "title": "Footer Links",
-          "id": "footer-links",
-          "plugins": {
-            "xwalk": {
-              "page": {
-                "resourceType": "core/franklin/components/block/v1/block",
-                "template": {
-                  "name": "Footer Links",
-                  "model": "footer-links",
-                  "filter": "footer-links"
-                }
-              }
-            }
-          }
-        },
-        {
-          "title": "Footer Link",
-          "id": "footer-links-item",
-          "plugins": {
-            "xwalk": {
-              "page": {
-                "resourceType": "core/franklin/components/block/v1/block/item",
-                "template": {
-                  "name": "Footer Link",
-                  "model": "footer-links-item"
-                }
-              }
-            }
-          }
-        },
-        {
-          "title": "Fragment",
-          "id": "fragment",
-          "plugins": {
-            "xwalk": {
-              "page": {
-                "resourceType": "core/franklin/components/block/v1/block",
-                "template": {
-                  "name": "Fragment",
-                  "model": "fragment"
-                }
-              }
-            }
-          }
-        },
-        {
-          "title": "Hero",
-          "id": "hero",
-          "plugins": {
-            "xwalk": {
-              "page": {
-                "resourceType": "core/franklin/components/block/v1/block",
-                "template": {
-                  "name": "Hero",
-                  "model": "hero"
-                }
-              }
-            }
-          }
-        },
-        {
-          "title": "Language Selector",
-          "id": "language-selector",
-          "plugins": {
-            "xwalk": {
-              "page": {
-                "resourceType": "core/franklin/components/block/v1/block",
-                "template": {
-                  "name": "Language Selector",
-                  "filter": "language-selector"
-                }
-              }
-            }
-          }
-        },
-        {
-          "title": "Language",
-          "id": "language-selector-item",
-          "plugins": {
-            "xwalk": {
-              "page": {
-                "resourceType": "core/franklin/components/block/v1/block/item",
-                "template": {
-                  "name": "Language",
-                  "model": "language-selector-item"
-                }
-              }
-            }
-          }
         },
         {
           "title": "Nav Buttons",
@@ -549,71 +309,6 @@
                 "template": {
                   "name": "Nav Button Item",
                   "model": "nav-buttons-item"
-                }
-              }
-            }
-          }
-        },
-        {
-          "title": "Page Title",
-          "id": "page-title",
-          "plugins": {
-            "xwalk": {
-              "page": {
-                "resourceType": "core/franklin/components/block/v1/block",
-                "template": {
-                  "name": "Page Title",
-                  "model": "page-title",
-                  "titleType": "h1",
-                  "classes": [
-                    "page-title-entrance"
-                  ]
-                }
-              }
-            }
-          }
-        },
-        {
-          "title": "Resume Application",
-          "id": "resume-application",
-          "plugins": {
-            "xwalk": {
-              "page": {
-                "resourceType": "core/franklin/components/block/v1/block",
-                "template": {
-                  "name": "Resume Application",
-                  "model": "resume-application",
-                  "filter": "resume-application"
-                }
-              }
-            }
-          }
-        },
-        {
-          "title": "Resume Application Item",
-          "id": "resume-application-item",
-          "plugins": {
-            "xwalk": {
-              "page": {
-                "resourceType": "core/franklin/components/block/v1/block/item",
-                "template": {
-                  "name": "Resume Application Item",
-                  "model": "resume-application-item"
-                }
-              }
-            }
-          }
-        },
-        {
-          "title": "Search",
-          "id": "search",
-          "plugins": {
-            "xwalk": {
-              "page": {
-                "resourceType": "core/franklin/components/block/v1/block",
-                "template": {
-                  "name": "Search",
-                  "model": "search"
                 }
               }
             }
@@ -666,6 +361,114 @@
           }
         },
         {
+          "title": "Resume Application",
+          "id": "resume-application",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block",
+                "template": {
+                  "name": "Resume Application",
+                  "model": "resume-application",
+                  "filter": "resume-application"
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Resume Application Item",
+          "id": "resume-application-item",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block/item",
+                "template": {
+                  "name": "Resume Application Item",
+                  "model": "resume-application-item"
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Alert Banner",
+          "id": "alert-banner",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block",
+                "template": {
+                  "name": "Alert Banner",
+                  "model": "alert-banner"
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Contact Details",
+          "id": "contact-details",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block",
+                "template": {
+                  "name": "Contact Details",
+                  "model": "contact-details",
+                  "filter": "contact-details"
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Contact Details Item",
+          "id": "contact-details-item",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block/item",
+                "template": {
+                  "name": "Contact Details Item",
+                  "model": "contact-details-item"
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Footer Links",
+          "id": "footer-links",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block",
+                "template": {
+                  "name": "Footer Links",
+                  "model": "footer-links",
+                  "filter": "footer-links"
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Footer Link",
+          "id": "footer-links-item",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block/item",
+                "template": {
+                  "name": "Footer Link",
+                  "model": "footer-links-item"
+                }
+              }
+            }
+          }
+        },
+        {
           "title": "Social Media Links",
           "id": "social-media-links",
           "plugins": {
@@ -691,6 +494,193 @@
                 "template": {
                   "name": "Social Media Link",
                   "model": "social-media-links-item"
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "App Promo Banner",
+          "id": "app-promo-banner",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block",
+                "template": {
+                  "name": "App Promo Banner",
+                  "model": "app-promo-banner"
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Buttons Horizontal",
+          "id": "buttons-horizontal",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block",
+                "template": {
+                  "name": "Buttons Horizontal",
+                  "model": "buttons-horizontal",
+                  "filter": "buttons-horizontal"
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Button Item",
+          "id": "buttons-horizontal-item",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block/item",
+                "template": {
+                  "name": "Button Item",
+                  "model": "buttons-horizontal-item"
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Language Selector",
+          "id": "language-selector",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block",
+                "template": {
+                  "name": "Language Selector",
+                  "filter": "language-selector"
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Language",
+          "id": "language-selector-item",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block/item",
+                "template": {
+                  "name": "Language",
+                  "model": "language-selector-item"
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Search",
+          "id": "search",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block",
+                "template": {
+                  "name": "Search",
+                  "model": "search"
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Brand",
+          "id": "brand",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block",
+                "template": {
+                  "name": "Brand",
+                  "model": "brand"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "title": "Blocks",
+      "id": "blocks",
+      "components": [
+        {
+          "title": "Cards",
+          "id": "cards",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block",
+                "template": {
+                  "name": "Cards",
+                  "filter": "cards"
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Card",
+          "id": "card",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block/item",
+                "template": {
+                  "name": "Card",
+                  "model": "card"
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Columns",
+          "id": "columns",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/columns/v1/columns",
+                "template": {
+                  "columns": "2",
+                  "rows": "1"
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Fragment",
+          "id": "fragment",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block",
+                "template": {
+                  "name": "Fragment",
+                  "model": "fragment"
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Hero",
+          "id": "hero",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block",
+                "template": {
+                  "name": "Hero",
+                  "model": "hero"
                 }
               }
             }

@@ -76,16 +76,5 @@
     @media (width >= 1024px) {
       height: 2.5rem;
     }
-
-    /* the separator right before the 3rd badge is always this block's 4th
-       child (badge, sep, badge, sep, badge, ...) - hidden on mobile only,
-       to avoid awkward wrapping */
-    &:nth-child(4) {
-      display: none;
-
-      @media (width >= 768px) {
-        display: inline-block;
-      }
-    }
   }
 }

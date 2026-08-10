@@ -41,12 +41,6 @@
     ]
   },
   {
-    "id": "app-promo-banner",
-    "components": [
-      "app-promo-banner-item"
-    ]
-  },
-  {
     "id": "button-group",
     "components": [
       "button-group-item"

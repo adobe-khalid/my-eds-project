@@ -1,6 +1,6 @@
 import { getMetadata } from '../../scripts/aem.js';
 import { loadFragment } from '../fragment/fragment.js';
-import { getLocaleRoot, isLocalhost } from '../../scripts/utils/sb-decorators.js';
+import { getLocaleRoot, isLocalhost, isAuthorMode } from '../../scripts/utils/sb-decorators.js';
 import loadEdgeFragment from '../../scripts/utils/load-edge-fragment.js';
 
 /**
@@ -12,8 +12,9 @@ export default async function decorate(block) {
   // on localhost, where that edge function isn't reachable, so fall back to
   // the regular content-tree fragment loader there
   const footerMeta = getMetadata('footer');
-  const footerPath = isLocalhost() ? `${getLocaleRoot()}/footer` : footerMeta;
-  const fragment = await (isLocalhost() ? loadFragment(footerPath) : loadEdgeFragment(footerPath));
+  const isLocal = isLocalhost() || isAuthorMode();
+  const footerPath = isLocal ? `${getLocaleRoot()}/footer` : footerMeta;
+  const fragment = await (isLocal ? loadFragment(footerPath) : loadEdgeFragment(footerPath));
 
   // gracefully degrade if the footer fragment is missing (e.g. not yet
   // published) rather than throwing on a null fragment

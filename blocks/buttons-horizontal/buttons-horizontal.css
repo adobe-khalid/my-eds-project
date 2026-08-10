@@ -68,7 +68,6 @@
 
   .buttons-horizontal-item-title {
     margin: 0;
-    word-break: break-all;
   }
 
   .buttons-horizontal-item-description {
@@ -138,6 +137,12 @@
       min-height: 4.8125rem; /* 77px */
 
       @media (width >= 768px) {
+        gap: 0.625rem; /* 10px */
+        min-height: 7.5rem; /* 120px */
+        padding: var(--spacing-general-page-gap-md) 0.625rem; 
+      }
+
+      @media (width >= 1024px) {
         gap: var(--spacing-general-page-gap-md);
         min-height: 7.5rem; /* 120px */
         padding: var(--spacing-general-page-gap-md);

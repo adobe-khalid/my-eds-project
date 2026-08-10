@@ -341,46 +341,25 @@
         "value": "",
         "valueType": "string",
         "label": "Title"
-      }
-    ]
-  },
-  {
-    "id": "app-promo-banner-item",
-    "fields": [
-      {
-        "component": "reference",
-        "valueType": "string",
-        "name": "appStoreImage",
-        "label": "App Store Image",
-        "multi": false
       },
       {
-        "component": "text",
-        "name": "appStoreImageAlt",
-        "value": "",
+        "component": "multiselect",
+        "name": "appDownload",
+        "label": "App download",
         "valueType": "string",
-        "label": "App Store Image Alt Text"
-      },
-      {
-        "component": "aem-content",
-        "valueType": "string",
-        "name": "appStoreLink",
-        "label": "App Store Link"
-      },
-      {
-        "component": "select",
-        "name": "appStoreLinkTarget",
-        "value": "",
-        "label": "Open Link in New Page ?",
-        "valueType": "string",
+        "description": "Select the app stores for which you want to display download links.",
         "options": [
           {
-            "name": "Yes",
-            "value": "_blank"
+            "name": "App Store",
+            "value": "appstore"
           },
           {
-            "name": "No",
-            "value": "_self"
+            "name": "Google Play",
+            "value": "playstore"
+          },
+          {
+            "name": "App gallery",
+            "value": "appgallery"
           }
         ]
       }
@@ -966,6 +945,7 @@
         "name": "appDownload",
         "label": "App download",
         "valueType": "string",
+        "description": "Select the app stores for which you want to display download links.",
         "options": [
           {
             "name": "App Store",
