@@ -39,6 +39,9 @@
         },
         {
           "...": "../blocks/embed/_embed.json#/definitions"
+        },
+        {
+          "...": "../blocks/accordion/_accordion.json#/definitions"
         }
       ]
     },

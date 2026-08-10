@@ -1,7 +1,7 @@
 import { moveInstrumentation } from '../../scripts/scripts.js';
 import { fetchPlaceholders } from '../../scripts/placeholders.js';
 import {
-  getLocaleRoot, isAuthorEditMode, isMobile, MOBILE_MEDIA_QUERY,
+  getLocaleRoot, isAuthorEditMode, isMobile, MOBILE_MEDIA_QUERY, scrollBelowHeader,
 } from '../../scripts/utils/sb-decorators.js';
 import { loadFragment } from '../fragment/fragment.js';
 
@@ -254,6 +254,7 @@ export default async function decorate(block) {
       } else if (!useMobileDropdown) {
         applyAccordion(list, triggers, panels, i);
       }
+      scrollBelowHeader(trigger);
     });
 
     const fragmentReady = loadPanelFragment(panel, item.fragmentHref);

@@ -37,7 +37,14 @@
       "get-app",
       "value-proposition-list",
       "product-details-card",
-      "tabs"
+      "tabs",
+      "accordion"
+    ]
+  },
+  {
+    "id": "accordion",
+    "components": [
+      "accordion-item"
     ]
   },
   {

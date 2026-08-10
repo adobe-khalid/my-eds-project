@@ -1,0 +1,129 @@
+.accordion {
+  display: flex;
+  flex-direction: column;
+
+  .accordion-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem; /* 10px */
+  }
+
+  .accordion-item {
+    background-color: var(--white-color);
+    border: 0.0625rem solid var(--pale-grey-50-color);
+  }
+
+  .accordion-header {
+    margin: 0;
+  }
+
+  .accordion-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.625rem; /* 10px */
+    width: 100%;
+    padding: 1.0625rem 0.9375rem 1.0625rem 1.25rem; /* 17px 15px 17px 20px */
+    font-family: var(--font-family);
+    font-size: 1rem; /* 16px, mobile */
+    font-weight: var(--font-weight-medium);
+    color: var(--light-grey-color);
+    text-align: left;
+    background: none;
+    border: 0;
+    cursor: pointer;
+
+    &::after {
+      content: "";
+      flex-shrink: 0;
+      width: 1.5rem; /* 24px */
+      height: 1.5rem;
+      background-color: var(--secondary-color);
+      mask: url("/icons/icn_chevron_down.svg") center / contain no-repeat;
+      transition: transform 0.2s ease;
+    }
+
+    &[aria-expanded="true"]::after {
+      transform: rotate(180deg);
+    }
+
+    @media (width >= 768px) {
+      font-size: 1.25rem; /* 20px */
+    }
+  }
+
+  .accordion-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    overflow: hidden;
+    transition: grid-template-rows 0.25s ease;
+
+    > * {
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    &.accordion-panel-expanded {
+      grid-template-rows: 1fr;
+    }
+  }
+
+  .accordion-panel-divider {
+    display: none;
+  }
+
+  .accordion-panel-body {
+    padding: 0;
+    opacity: 0;
+    transition: padding 0s 0.2s, opacity 0.2s ease;
+  }
+
+  .accordion-panel-content {
+    font-family: var(--font-family);
+    font-size: 0.875rem; /* 14px, mobile */
+    font-weight: var(--font-weight-regular);
+    color: var(--medium-grey-color);
+    line-height: 1.3;
+
+    @media (width >= 768px) {
+      font-size: 1rem; /* 16px */
+    }
+  }
+
+  .accordion-panel.accordion-panel-expanded .accordion-panel-body {
+    padding: 0 1.25rem 1.25rem; /* 0 20px 20px, mobile */
+    opacity: 1;
+    transition: opacity 0.2s ease;
+
+    @media (width >= 768px) {
+      padding: 0 2.5rem 2.5rem 1.25rem; /* 0 40px 40px 20px */
+    }
+  }
+
+  &.accordion-v2 {
+    .accordion-panel.accordion-panel-expanded .accordion-panel-body {
+      padding: 0; /* the divider + content box below provide their own spacing */
+    }
+
+    .accordion-panel-divider {
+      display: block;
+      height: 0.0625rem;
+      background-color: var(--pale-grey-50-color);
+    }
+
+    .accordion-panel-content {
+      margin: 0.625rem; /* 10px on every side, around the box below */
+      padding: 1.875rem 1.25rem; /* 30px 20px */
+      background-color: var(--pale-grey-25-color);
+      border-radius: 0.375rem; /* 6px */
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .accordion-panel,
+  .accordion-panel-body,
+  .accordion-trigger::after {
+    transition: none;
+  }
+}

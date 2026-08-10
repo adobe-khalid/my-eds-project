@@ -153,3 +153,28 @@ export const isAuthorEditMode = () => isAuthorMode() && window.parent !== window
 // true when an author previews the page directly, not through Universal
 // Editor's edit canvas
 export const isAuthorPreviewMode = () => isAuthorMode() && window.parent === window;
+
+// gap kept between the header and the repositioned trigger, so it doesn't
+// end up flush against the header - and a short delay before scrolling, so
+// it doesn't fire while the click's own expand/collapse layout is still settling
+const SCROLL_BELOW_HEADER_BUFFER = 50;
+const SCROLL_BELOW_HEADER_DELAY = 250;
+
+/**
+ * Scrolls smoothly so `el`'s top edge lands just below the fixed site header
+ * (see `--nav-height` in styles.css) plus a small buffer, regardless of its
+ * current position. Meant for accordion/tab trigger clicks, where expanding/
+ * collapsing a panel changes page height below the trigger - repositioning
+ * it keeps the clicked item in a stable, visible spot instead of drifting
+ * under the header or jumping around as content above/below it resizes.
+ * @param {Element} el
+ */
+export function scrollBelowHeader(el) {
+  setTimeout(() => {
+    // header itself collapses to 0 height - its only child, .nav-wrapper, is
+    // the one actually position:fixed (see header.css)
+    const headerHeight = document.querySelector('header .nav-wrapper')?.getBoundingClientRect().height || 0;
+    const { top } = el.getBoundingClientRect();
+    window.scrollBy({ top: top - headerHeight - SCROLL_BELOW_HEADER_BUFFER, behavior: 'smooth' });
+  }, SCROLL_BELOW_HEADER_DELAY);
+}

@@ -259,6 +259,106 @@
     ]
   },
   {
+    "id": "accordion",
+    "fields": [
+      {
+        "component": "multiselect",
+        "name": "classes",
+        "label": "Style",
+        "options": [
+          {
+            "name": "Variant",
+            "children": [
+              {
+                "name": "V2",
+                "value": "accordion-v2"
+              }
+            ]
+          },
+          {
+            "name": "Behavior",
+            "children": [
+              {
+                "name": "Open first panel on page load",
+                "value": "open-first-panel"
+              },
+              {
+                "name": "Allow multiple open panels",
+                "value": "accordion-multi"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "component": "text",
+        "name": "title",
+        "label": "Title"
+      },
+      {
+        "component": "select",
+        "name": "titleType",
+        "label": "Title Tag",
+        "options": [
+          {
+            "name": "h1",
+            "value": "h1"
+          },
+          {
+            "name": "h2",
+            "value": "h2"
+          },
+          {
+            "name": "h3",
+            "value": "h3"
+          },
+          {
+            "name": "h4",
+            "value": "h4"
+          },
+          {
+            "name": "h5",
+            "value": "h5"
+          },
+          {
+            "name": "h6",
+            "value": "h6"
+          },
+          {
+            "name": "p",
+            "value": "p"
+          }
+        ]
+      },
+      {
+        "component": "richtext",
+        "name": "description",
+        "label": "Description"
+      }
+    ]
+  },
+  {
+    "id": "accordion-item",
+    "fields": [
+      {
+        "component": "text",
+        "name": "title",
+        "label": "Section Title",
+        "valueType": "string"
+      },
+      {
+        "component": "richtext",
+        "name": "body",
+        "label": "Body"
+      },
+      {
+        "component": "aem-content",
+        "name": "bodyFragment",
+        "label": "Body Fragment (optional, overrides Body when set)"
+      }
+    ]
+  },
+  {
     "id": "alert-banner",
     "fields": [
       {
