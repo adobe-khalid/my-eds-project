@@ -89,8 +89,8 @@
   --line-height-body-loose: 1.5;
 
   /* body sizes (s: header/code/pre, xs: footer) */
-  --font-size-body-s: 0.875rem;
-  --font-size-body-xs: 0.875rem;
+  --font-size-body-s: 0.875rem; /* 14px */
+  --font-size-body-xs: 0.875rem; /* 14px */ 
 
   /* button size, fixed across breakpoints */
   --font-size-button: 0.875rem;
