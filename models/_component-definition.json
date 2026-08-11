@@ -83,6 +83,12 @@
           "...": "../blocks/site-selector/_site-selector.json#/definitions"
         },
         {
+          "...": "../blocks/site-selector-region/_site-selector-region.json#/definitions"
+        },
+        {
+          "...": "../blocks/site-selector-button/_site-selector-button.json#/definitions"
+        },
+        {
           "...": "../blocks/resume-application/_resume-application.json#/definitions"
         },
         {
