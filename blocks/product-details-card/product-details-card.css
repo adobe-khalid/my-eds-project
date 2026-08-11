@@ -135,7 +135,6 @@
   .product-details-card .product-details-card-body {
     flex: 1 0 0;
     justify-content: space-between;
-    gap: 1.875rem; /* 30px */
     background-color: transparent;
     border: 0;
     padding: 0;
