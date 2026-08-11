@@ -38,7 +38,8 @@
       "value-proposition-list",
       "product-details-card",
       "tabs",
-      "accordion"
+      "accordion",
+      "buttons-list-carousel"
     ]
   },
   {
@@ -57,6 +58,12 @@
     "id": "buttons-horizontal",
     "components": [
       "buttons-horizontal-item"
+    ]
+  },
+  {
+    "id": "buttons-list-carousel",
+    "components": [
+      "buttons-list-carousel-item"
     ]
   },
   {

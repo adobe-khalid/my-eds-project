@@ -48,7 +48,6 @@ export async function buildAppDownloads(selectedStores = []) {
     link.href = store.href;
     link.target = '_blank';
     link.rel = 'noopener';
-    link.setAttribute('aria-label', store.alt);
 
     const image = document.createElement('img');
     image.src = store.icon;

@@ -76,6 +76,8 @@
   --color-background: var(--pale-grey-25-color);
   --color-headline: var(--medium-grey-color);
   --color-text: var(--light-grey-color);
+  --border-color: var(--pale-grey-50-color);
+  --border-card-color: var(--light-grey-color);
 
   /* fonts */
   --font-family: 'Benton Sans Pro', benton-sans-pro-fallback, sans-serif;
@@ -231,6 +233,7 @@
   --color-headline: var(--white-color);
   --color-text: var(--white-color);
   --border-color: var(--primary-color);
+  --border-card-color: var(--white-color);
 
   /* link colors */
   --link-color-text: var(--white-color);
@@ -246,6 +249,11 @@
   --color-headline: var(--medium-grey-color);
   --color-text: var(--medium-grey-color);
   --border-color: var(--pale-grey-50-color);
+  --border-card-color: var(--medium-grey-color);
+
+  /* link colors */
+  --link-color-text: var(--secondary-color);
+  --link-color-text-hover: var(--secondary-135-color);
 
   background-color: var(--color-background);
   color: var(--color-text)

@@ -44,10 +44,10 @@
     }
 
     a {
-      color: var(--secondary-color);
+      color: var(--link-color-text);
 
       &:hover {
-        color: var(--secondary-135-color);
+        color: var(--link-color-text-hover);
       }
     }
 
@@ -60,7 +60,7 @@
     width: 1.125rem; /* 18px */
     height: 1.125rem; /* 18px */
     flex-shrink: 0;
-    background-color: var(--light-grey-color);
+    background-color: var(--border-card-color);
     mask: url("/icons/icn_chevron_right.svg") center / contain no-repeat;
 
     &.breadcrumb-icon-left {

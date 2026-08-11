@@ -743,6 +743,130 @@
     ]
   },
   {
+    "id": "buttons-list-carousel",
+    "fields": []
+  },
+  {
+    "id": "buttons-list-carousel-item",
+    "fields": [
+      {
+        "component": "text",
+        "name": "content_title",
+        "label": "Title",
+        "valueType": "string"
+      },
+      {
+        "component": "select",
+        "name": "content_titleType",
+        "label": "Title Tag",
+        "value": "h2",
+        "valueType": "string",
+        "options": [
+          {
+            "name": "H2",
+            "value": "h2"
+          },
+          {
+            "name": "H3",
+            "value": "h3"
+          },
+          {
+            "name": "H4",
+            "value": "h4"
+          },
+          {
+            "name": "Paragraph",
+            "value": "p"
+          }
+        ]
+      },
+      {
+        "component": "richtext",
+        "name": "content_description",
+        "label": "Description",
+        "valueType": "string"
+      },
+      {
+        "component": "container",
+        "name": "cta",
+        "label": "CTA",
+        "fields": [
+          {
+            "component": "text",
+            "name": "ctaLinkText",
+            "label": "CTA Text",
+            "valueType": "string"
+          },
+          {
+            "component": "aem-content",
+            "name": "ctaLink",
+            "label": "CTA Link",
+            "valueType": "string"
+          },
+          {
+            "component": "select",
+            "name": "ctaLinkType",
+            "label": "CTA Type",
+            "value": "primary",
+            "valueType": "string",
+            "options": [
+              {
+                "name": "Primary",
+                "value": "primary"
+              },
+              {
+                "name": "Secondary",
+                "value": "secondary"
+              },
+              {
+                "name": "Tertiary",
+                "value": "tertiary"
+              },
+              {
+                "name": "CTA Link",
+                "value": "link"
+              }
+            ]
+          },
+          {
+            "component": "boolean",
+            "valueType": "boolean",
+            "name": "classes_ctaNewtab",
+            "label": "Open Link in New Tab"
+          }
+        ]
+      },
+      {
+        "component": "container",
+        "name": "cards",
+        "label": "Cards",
+        "multi": true,
+        "description": "Add up to 4 cards",
+        "fields": [
+          {
+            "component": "reference",
+            "name": "icon",
+            "label": "Icon",
+            "valueType": "string",
+            "description": "Upload an SVG icon only"
+          },
+          {
+            "component": "richtext",
+            "name": "description",
+            "label": "Description",
+            "valueType": "string"
+          },
+          {
+            "component": "aem-content",
+            "name": "link",
+            "label": "Link",
+            "valueType": "string"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "card",
     "fields": [
       {

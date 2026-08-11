@@ -1,0 +1,90 @@
+.carousel-swiper {
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.carousel-swiper-wrapper {
+  width: 100%;
+  min-height: 100%;
+}
+
+.carousel-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  margin: 0 auto;
+  gap: var(--spacing-general-page-gap-xs);
+
+  /* Swiper's watchOverflow adds swiper-button-lock/swiper-pagination-lock
+     to prev/next/pagination when there's nothing to scroll to (e.g. only
+     one slide) - hide the whole row instead of showing inert controls. */
+  &:has(.swiper-button-lock) {
+    display: none;
+  }
+}
+
+.carousel-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.313rem;
+
+  &.swiper-pagination {
+    position: static;
+  }
+}
+
+.carousel-prev,
+.carousel-next {
+  background: transparent;
+  border: 0;
+  padding: 0;
+
+  &.swiper-button-next,
+  &.swiper-button-prev {
+    display: none;
+
+    @media (width >= 1024px) {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: static;
+      width: 24px;
+      height: 24px;
+      margin: 0;
+      padding: 0;
+      color: var(--color-text);
+    }
+
+    &:disabled {
+      opacity: 0.5;
+    }
+  }
+}
+
+.carousel-prev:hover,
+.carousel-next:hover {
+  background: transparent;
+}
+
+.carousel-dot {
+  width: 30px;
+  height: 24px; /* meets the 24px min tap-target size; visual bar stays 3px via background-clip */
+  padding: 10.5px 0;
+  border: none;
+  border-radius: 0.25rem;
+  background-color: var(--border-card-color);
+  background-clip: content-box;
+  box-sizing: border-box;
+  opacity: 0.5;
+  cursor: pointer;
+}
+
+.carousel-dot-active,
+.carousel-dot[aria-current="true"],
+.carousel-dot.swiper-pagination-bullet-active {
+  background-color: var(--border-card-color);
+  opacity: 1;
+}
