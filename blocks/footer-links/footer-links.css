@@ -17,6 +17,12 @@
   }
 
   .footer-links {
+    @media (width >= 768px) {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
     .footer-links-title {
       margin-bottom: var(--spacing-general-page-gap-base);
       color: var(--white-color);
@@ -25,11 +31,13 @@
     }
 
     .footer-links-items {
-      ul {
-        margin: 0;
-        display: flex;
-        gap: 10px;
-        flex-direction: column;
+      margin: 0;
+      display: flex;
+      gap: 10px;
+      flex-direction: column;
+
+      @media (width >= 768px) {
+        margin-top: auto;
       }
 
       li {

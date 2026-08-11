@@ -5,10 +5,6 @@
  * `.sign-in`, not `header nav`, so the block styles itself wherever placed.
  */
 
-.icon-lock-closed::after {
-  mask-image: url('/icons/icn_lock_closed.svg');
-}
-
 .sign-in {
   display: flex;
   align-items: center;
@@ -26,25 +22,25 @@
   font-weight: 700;
   white-space: nowrap;
   cursor: pointer;
-}
 
-.sign-in-label {
-  display: none;
-}
+  .icon-lock-closed::after {
+    mask-image: url('/icons/icn_lock_closed.svg');
+  }
 
-@media (width >= 768px) {
-  /* transparent hit area over the nav bar, unlike mobile's compact fill */
-  .sign-in {
+  .sign-in-label {
+    display: none;
+  }
+
+  @media (width >= 768px) {
+    /* transparent hit area over the nav bar, unlike mobile's compact fill */
     background: none;
   }
-}
 
-@media (width >= 1024px) {
-  .sign-in-label {
-    display: inline;
-  }
-
-  .sign-in {
+  @media (width >= 1024px) {
     font-size: 1rem; /* 16px */
+
+    .sign-in-label {
+      display: inline;
+    }
   }
 }

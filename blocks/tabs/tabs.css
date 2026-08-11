@@ -2,10 +2,6 @@
   display: flex;
   flex-direction: column;
 
-  .tabs-title {
-    margin: 0 0 var(--spacing-general-page-gap-xs);
-  }
-
   .tabs-frame {
     display: flex;
     flex-direction: column;

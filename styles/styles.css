@@ -70,6 +70,7 @@
   --neutral-pale-grey-25-color: var(--pale-grey-25-color);
   --neutral-pale-grey-15-color: var(--pale-grey-15-color);
   --neutral-white-color: var(--white-color);
+  --neutral-medium-grey-text-body-color: #1a314d;
 
   /* Section colors */
   --color-background: var(--pale-grey-25-color);

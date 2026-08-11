@@ -32,12 +32,12 @@
 
     @media (width >= 768px) {
       grid-template-columns: repeat(2, 1fr);
-      gap: 2.5rem;
+      gap: 3.125rem 1.25rem; /* 50px 20px */
     }
 
     @media (width >= 1024px) {
-      grid-template-columns: repeat(auto-fit, minmax(12.5rem, 1fr));
-      gap: var(--spacing-general-page-gap-base) 2.5rem;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 3.125rem var(--spacing-general-page-gap-base);
     }
 
     li {
@@ -81,7 +81,7 @@
       display: flex;
       flex-direction: column;
       gap: 0.3125rem;
-      margin: 0;
+      margin: auto 0 0;
       padding: 0;
       list-style: none;
       font-family: var(--font-family);

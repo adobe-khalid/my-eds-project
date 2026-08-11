@@ -506,6 +506,7 @@ function createMobileDrillOverlay(nav) {
   const render = (direction) => {
     const current = stack[stack.length - 1];
     backLabel.textContent = current.title;
+    overlay.dataset.level = stack.length + 2;
 
     const isFirst = !currentList;
     currentList?.remove();

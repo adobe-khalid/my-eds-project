@@ -82,6 +82,9 @@ export const labels = {
   search: 'Search',
   siteSelectorSearchPlaceholder: 'Start typing the country name',
   opensInNewWindow: 'Opens in a new window',
+  // the resume-application trigger's own fixed button label - distinct from
+  // that block's authored Title field, which is the drawer's heading instead
+  resumeApplication: 'Resume Application',
 };
 
 // overlays authored placeholder strings onto the label store, keeping the
@@ -123,7 +126,7 @@ export function readBlockItems(block, fieldNames, skip = 0) {
 
 // opens content as a right-side drawer via the modal block, loaded lazily
 // so modal code isn't pulled in until a drawer is actually opened
-async function openHeaderDrawer(content, label) {
+export async function openHeaderDrawer(content, label) {
   const { openModal } = await import(`${window.hlx.codeBasePath}/blocks/modal/modal.js`);
   openModal({
     content, direction: 'right', classes: ['header-drawer'], attributes: { 'aria-label': label },

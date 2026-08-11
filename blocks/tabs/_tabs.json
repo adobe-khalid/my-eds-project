@@ -73,6 +73,11 @@
         },
         {
           "...": "../../models/elements/_title-fields.json#/fields"
+        },
+        {
+          "component": "richtext",
+          "name": "description",
+          "label": "Description"
         }
       ]
     },

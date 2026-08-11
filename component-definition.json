@@ -455,14 +455,14 @@
           }
         },
         {
-          "title": "Resume Application Item",
+          "title": "Resume Application Link",
           "id": "resume-application-item",
           "plugins": {
             "xwalk": {
               "page": {
                 "resourceType": "core/franklin/components/block/v1/block/item",
                 "template": {
-                  "name": "Resume Application Item",
+                  "name": "Resume Application Link",
                   "model": "resume-application-item"
                 }
               }

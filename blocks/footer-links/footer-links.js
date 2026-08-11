@@ -1,9 +1,16 @@
 import { moveInstrumentation } from '../../scripts/scripts.js';
 
 export default function decorate(block) {
-  const [titleEl, ...items] = block.children;
-  const links = document.createElement('ul');
-  items.forEach((item) => {
+  const [titleRow, ...itemRows] = block.children;
+
+  const title = document.createElement('p');
+  title.className = 'footer-links-title';
+  title.textContent = titleRow.textContent.trim();
+  moveInstrumentation(titleRow, title);
+
+  const list = document.createElement('ul');
+  list.className = 'footer-links-items';
+  itemRows.forEach((item) => {
     const link = item.querySelector('a');
     const target = item.querySelector('p:last-child')?.textContent.trim();
     link.setAttribute('target', target);
@@ -11,10 +18,8 @@ export default function decorate(block) {
     const li = document.createElement('li');
     li.append(link);
     moveInstrumentation(item, li);
-    links.append(li);
+    list.append(li);
   });
-  block.innerHTML = `
-  <div class= "footer-links-title">${titleEl.innerHTML}</div>
-  <div class= "footer-links-items">${links.outerHTML}</div>
-  `;
+
+  block.replaceChildren(title, list);
 }

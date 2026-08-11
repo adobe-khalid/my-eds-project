@@ -8,80 +8,78 @@
   flex-direction: column;
   gap: 1.875rem; /* 30px */
   padding-bottom: 1.875rem; /* 30px */
-}
 
-.site-selector-title {
-  margin: 0;
-  text-align: center;
-  font-size: 1.5rem; /* 24px */
-  font-weight: 400;
-  color: var(--medium-grey-color);
-}
-
-.site-selector-search {
-  display: flex;
-  align-items: center;
-  gap: 0.9375rem; /* 15px */
-  padding: 0.625rem 0.9375rem; /* 10px, 15px */
-  border: 0.0625rem solid var(--pale-grey-50-color); /* 1px */
-  border-radius: var(--border-radius-sm);
-}
-
-.site-selector-search-icon {
-  width: 1.0938rem; /* 17.5px */
-  height: 1.0938rem; /* 17.5px */
-  flex-shrink: 0;
-  background-color: var(--secondary-color);
-  mask: url("/icons/search-filled.svg") center / contain no-repeat;
-}
-
-.site-selector-search-input {
-  flex: 1;
-  min-width: 0;
-  border: 0;
-  padding: 0;
-  background: none;
-  color: var(--medium-grey-color);
-  font: inherit;
-  font-size: 0.875rem; /* 14px */
-}
-
-/* the wrapper's :focus-within outline below is this input's only focus
-   indicator - without suppressing the input's own native ring too, both
-   show at once */
-.site-selector-search-input:focus {
-  outline: none;
-}
-
-/* visible focus indicator on the whole search bar (the input itself has no
-   border of its own to outline against) - WCAG 2.4.7 Focus Visible */
-.site-selector-search:focus-within {
-  outline: 0.125rem solid var(--secondary-color); /* 2px */
-  outline-offset: 0.125rem; /* 2px */
-}
-
-.site-selector-search-input::placeholder {
-  color: var(--light-grey-color);
-}
-
-.site-selector-regions {
-  display: flex;
-  flex-direction: column;
-  gap: 2.1875rem; /* 35px */
-}
-
-.site-selector-no-results {
-  margin: 0;
-  color: var(--light-grey-color);
-}
-
-.site-selector-no-results[hidden] {
-  display: none;
-}
-
-@media (width >= 1024px) {
   .site-selector-title {
-    font-size: 1.75rem; /* 28px */
+    margin: 0;
+    text-align: center;
+    font-size: 1.5rem; /* 24px */
+    font-weight: 400;
+    color: var(--medium-grey-color);
+
+    @media (width >= 1024px) {
+      font-size: 1.75rem; /* 28px */
+    }
+  }
+
+  .site-selector-search {
+    display: flex;
+    align-items: center;
+    gap: 0.9375rem; /* 15px */
+    padding: 0.625rem 0.9375rem; /* 10px, 15px */
+    border: 0.0625rem solid var(--pale-grey-50-color); /* 1px */
+    border-radius: var(--border-radius-sm);
+
+    /* visible focus indicator on the whole search bar (the input itself has
+       no border of its own to outline against) - WCAG 2.4.7 Focus Visible */
+    &:focus-within {
+      outline: 0.125rem solid var(--secondary-color); /* 2px */
+      outline-offset: 0.125rem; /* 2px */
+    }
+  }
+
+  .site-selector-search-icon {
+    width: 1.0938rem; /* 17.5px */
+    height: 1.0938rem; /* 17.5px */
+    flex-shrink: 0;
+    background-color: var(--secondary-color);
+    mask: url("/icons/search-filled.svg") center / contain no-repeat;
+  }
+
+  .site-selector-search-input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    padding: 0;
+    background: none;
+    color: var(--medium-grey-color);
+    font: inherit;
+    font-size: 0.875rem; /* 14px */
+
+    /* the wrapper's :focus-within outline above is this input's only focus
+       indicator - without suppressing the input's own native ring too, both
+       show at once */
+    &:focus {
+      outline: none;
+    }
+
+    &::placeholder {
+      color: var(--light-grey-color);
+    }
+  }
+
+  .site-selector-regions {
+    display: flex;
+    flex-direction: column;
+    gap: 2.1875rem; /* 35px */
+  }
+
+  .site-selector-no-results {
+    margin: 0;
+    color: var(--light-grey-color);
+
+    &[hidden] {
+      display: none;
+    }
   }
 }
 

@@ -1,13 +1,11 @@
 /*
- * Resume application trigger. The drawer accordion it opens (.header-drawer
- * .nav-drawer-*) is shared with sign-in and lives in header.css. Scoped to
- * `.resume-application`, not `header nav`, so the block styles itself
- * wherever it's placed.
+ * Resume application trigger. The panel it opens reuses .header-drawer and
+ * .nav-drawer-links/.nav-drawer-link from header.css (shared with sign-in's
+ * drawer), but .resume-application-panel/-title/-description below are this
+ * block's own, since its content (heading + description + plain links) is
+ * simpler than sign-in's channel accordion. Scoped to `.resume-application`,
+ * not `header nav`, so the block styles itself wherever it's placed.
  */
-
-.icon-document::after {
-  mask-image: url('/icons/icn_hourglass.svg');
-}
 
 .resume-application {
   display: flex;
@@ -25,44 +23,84 @@
   font-weight: 700;
   white-space: nowrap;
   cursor: pointer;
-}
 
-.resume-application .icon-mask {
-  width: 1.875rem; /* 30px */
-  height: 1.875rem; /* 30px */
-}
+  .icon-document::after {
+    mask-image: url('/icons/icn_hourglass.svg');
+  }
 
-.resume-application-label {
-  display: none;
-}
+  .icon-mask {
+    width: 1.875rem; /* 30px */
+    height: 1.875rem; /* 30px */
+  }
 
-@media (width >= 768px) {
-  /* icon stays 30px as at mobile, a distinct size from desktop's 24px
-     (see the 1024px breakpoint below) */
-  .resume-application {
+  .resume-application-label {
+    display: none;
+  }
+
+  @media (width >= 768px) {
+    /* icon stays 30px as at mobile, a distinct size from desktop's 24px
+       (see the 1024px breakpoint below) */
     gap: 0.3125rem; /* 5px */
     padding: 0 1.25rem 0 0.625rem; /* 20px, 10px */
     font-size: 1rem; /* 16px */
+
+    .resume-application-label {
+      display: block;
+    }
   }
 
-  .resume-application-label {
-    display: block;
-  }
-}
-
-@media (width >= 1024px) {
-  .resume-application {
+  @media (width >= 1024px) {
     gap: 0.625rem; /* 10px */
     padding: 0 0.9375rem 0 0.5rem; /* 15px, 8px */
     background-color: var(--secondary-135-color);
+
+    .icon-mask {
+      width: 1.5rem; /* 24px */
+      height: 1.5rem; /* 24px */
+    }
+
+    .resume-application-label {
+      display: block;
+    }
+  }
+}
+
+/* the panel shown inside the .header-drawer on click, and (in author edit
+   mode) inline as a live preview below the trigger - not a descendant of
+   .resume-application, so it gets its own nesting root */
+.resume-application-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem; /* 20px */
+  width: 100%;
+  background-color: var(--white-color);
+
+  /* Author Edit Mode - matches .adobe-ue-edit .nav-drawer-accordion's treatment
+     so the inline preview reads as a distinct, editable region */
+  .adobe-ue-edit & {
+    padding: 0.75rem; /* 12px */
+    border: 0.0625rem solid var(--pale-grey-50-color); /* 1px */
   }
 
-  .resume-application .icon-mask {
-    width: 1.5rem; /* 24px */
-    height: 1.5rem; /* 24px */
+  .resume-application-title {
+    margin: 0;
+    color: var(--medium-grey-color);
+    font-family: inherit;
+    font-size: var(--font-size-h5);
+    font-weight: var(--font-weight-bold);
   }
 
-  .resume-application-label {
-    display: block;
+  .resume-application-description {
+    color: var(--light-grey-color);
+    font-family: inherit;
+    font-size: var(--font-size-body-text);
+
+    > *:last-child {
+      margin: 0;
+    }
+  }
+
+  .nav-drawer-channel-panel-content {
+    padding-block: 0.9375rem; /* 15px */
   }
 }

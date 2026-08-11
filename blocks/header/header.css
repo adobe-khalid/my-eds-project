@@ -302,6 +302,11 @@ header nav.nav-mobile-drill-active .nav-mobile-drill-overlay {
   visibility: visible;
 }
 
+header nav .nav-mobile-drill-overlay[data-level='3'],
+header nav .nav-mobile-drill-overlay[data-level='4'] {
+  background-color: var(--pale-grey-25-color);
+}
+
 header nav .nav-mobile-drill-overlay.nav-mobile-drill-closing {
   visibility: visible;
   transform: translateX(100%);
@@ -328,13 +333,14 @@ header nav .nav-mobile-drill-list.nav-mobile-drill-enter-right {
 
 header nav .nav-mobile-back {
   width: 100%;
-  border-bottom: 0.0625rem solid var(--pale-grey-50-color); /* 1px */
   color: var(--secondary-color);
 }
 
 header nav .nav-mobile-back .icon-mask {
   width: 1.25rem; /* 20px */
   height: 1.25rem; /* 20px */
+  margin-right: 0.3125rem; /* 5px */
+  margin-left: 0.3125rem; /* 5px */
 }
 
 header nav a.nav-mobile-home,
@@ -343,7 +349,7 @@ header nav button.nav-mobile-drill-item,
 header nav button.nav-mobile-back {
   display: flex;
   align-items: center;
-  gap: 0.9375rem; /* 15px */
+  gap: 0.625rem; /* 10px */
   margin: 0;
   border: 0;
   padding: 0.9063rem 0.9375rem; /* 14.5px, 15px */
@@ -360,13 +366,25 @@ header nav a.nav-mobile-home {
   color: var(--secondary-color);
 }
 
-/* both drill-in categories (buttons) and leaf links (anchors) are grey - only
-   Home (a.nav-mobile-home above) keeps the blue "go somewhere now" treatment */
+/* overrides the shared block's `border: 0` / `background: none` above - needs
+   the matching button.nav-mobile-back specificity to win */
+header nav button.nav-mobile-back {
+  border-bottom: 0.0625rem solid var(--pale-grey-color); /* 1px */
+  background: var(--white-color);
+}
+
 header nav a.nav-mobile-drill-item,
 header nav button.nav-mobile-drill-item {
   justify-content: space-between;
   width: 100%;
+}
+
+header nav button.nav-mobile-drill-item {
   color: var(--medium-grey-color);
+}
+
+header nav a.nav-mobile-drill-item {
+  color: var(--secondary-color);
 }
 
 /* the drilled-in (secondary+) level is visually nested one step further than
@@ -377,17 +395,30 @@ header nav .nav-mobile-drill-overlay button.nav-mobile-drill-item {
 }
 
 header nav .nav-mobile-drill-item .icon-mask {
+  flex: none;
   width: 1.875rem; /* 30px */
   height: 1.875rem; /* 30px */
+}
+
+/* flex items default to min-width: auto, which blocks wrapping until
+   overridden - long L2/L3/L4 labels wrap onto a second line instead of
+   overflowing past the trailing drill-in icon */
+header nav a.nav-mobile-drill-item > span,
+header nav button.nav-mobile-drill-item > span:first-child {
+  flex: 1 1 auto;
+  min-width: 0;
 }
 
 header nav .icon-chevron-right::after {
   mask-image: url('/icons/icn_chevron_right.svg');
 }
 
+header nav .icon-chevron-left {
+  color: var(--neutral-medium-grey-text-body-color);
+}
+
 header nav .icon-chevron-left::after {
-  mask-image: url('/icons/icn_chevron_right.svg');
-  transform: scaleX(-1);
+  mask-image: url('/icons/icn_chevron_left_nav.svg');
 }
 
 /* reuses the solid-down arrow rotated to point right */
@@ -644,6 +675,8 @@ header nav .nav-secondary-tools:has(.resume-application) .sign-in {
   header nav .nav-secondary-link {
     display: flex;
     align-items: center;
+    text-align: center;
+    overflow-wrap: break-word;
     height: var(--header-secondary-row-height);
     transition: background-color 0.2s ease, color 0.2s ease, padding 0.2s ease;
     border-bottom: 4px solid transparent;
@@ -826,12 +859,10 @@ header nav .nav-secondary-tools:has(.resume-application) .sign-in {
     text-decoration: underline;
   }
 
-  /* a leaf item (no L4 children) - grey like a closed .nav-accordion-trigger,
-     so it doesn't stand out as "different" among its category siblings */
   header nav a.nav-accordion-link {
     display: block;
     padding: 0.9375rem; /* 15px */
-    color: var(--medium-grey-color);
+    color: var(--secondary-color);
     font-size: 1rem; /* 16px */
     font-weight: var(--font-weight-medium);
     text-decoration: none;

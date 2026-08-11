@@ -17,14 +17,14 @@
       }
     },
     {
-      "title": "Resume Application Item",
+      "title": "Resume Application Link",
       "id": "resume-application-item",
       "plugins": {
         "xwalk": {
           "page": {
             "resourceType": "core/franklin/components/block/v1/block/item",
             "template": {
-              "name": "Resume Application Item",
+              "name": "Resume Application Link",
               "model": "resume-application-item"
             }
           }
@@ -40,7 +40,14 @@
           "component": "text",
           "name": "title",
           "label": "Title",
-          "value": "Resume application",
+          "description": "Heading shown at the top of the drawer, e.g. \"Link to complete an online application\"",
+          "value": "Link to complete an online application",
+          "valueType": "string"
+        },
+        {
+          "component": "richtext",
+          "name": "description",
+          "label": "Description",
           "valueType": "string"
         }
       ]
@@ -48,17 +55,6 @@
     {
       "id": "resume-application-item",
       "fields": [
-        {
-          "component": "select",
-          "name": "kind",
-          "label": "Type",
-          "value": "link",
-          "options": [
-            { "name": "Channel heading", "value": "channel" },
-            { "name": "Primary button", "value": "button" },
-            { "name": "Secondary link", "value": "link" }
-          ]
-        },
         {
           "component": "text",
           "name": "label",
@@ -68,14 +64,8 @@
         {
           "component": "aem-content",
           "name": "link",
-          "label": "Link (not used for a Channel heading)",
+          "label": "Link",
           "value": "#"
-        },
-        {
-          "component": "text",
-          "name": "badge",
-          "label": "Badge (optional, e.g. New)",
-          "valueType": "string"
         }
       ]
     }

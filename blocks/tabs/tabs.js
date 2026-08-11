@@ -35,8 +35,6 @@ function copyResourceInstrumentation(from, to) {
   });
 }
 
-const TITLE_TAGS = ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p'];
-
 // data-aue-model is authoring-only and stripped from published HTML, so use
 // cell count instead: Tab items have 3 cells, the title row has 1.
 const TAB_ITEM_FIELD_COUNT = 3;
@@ -44,15 +42,15 @@ function isTabItemRow(row) {
   return row.children.length === TAB_ITEM_FIELD_COUNT;
 }
 
-function buildBlockTitle(titleRow, titleTypeRow) {
-  const text = titleRow?.textContent.trim();
-  if (!text) return null;
-  const tag = titleTypeRow?.textContent.trim();
-  const titleEl = document.createElement(TITLE_TAGS.includes(tag) ? tag : 'h2');
-  titleEl.className = 'tabs-title';
-  titleEl.textContent = text;
-  moveInstrumentation(titleRow?.querySelector('[data-aue-prop]') || titleRow, titleEl);
-  return titleEl;
+// title+titleType is rendered by the platform as an actual heading tag
+// directly on titleRow (see accordion.js/get-app.js/page-title.js); reuse
+// it rather than rebuilding a new element from raw text.
+function buildBlockTitle(titleRow) {
+  const heading = titleRow?.querySelector('h1, h2, h3, h4, h5, h6, p');
+  if (!heading) return null;
+  moveInstrumentation(titleRow, heading);
+  heading.classList.add('tabs-title');
+  return heading;
 }
 
 function moveIndicator(indicator, trigger) {
@@ -186,8 +184,13 @@ export default async function decorate(block) {
   const placeholders = await fetchPlaceholders(getLocaleRoot());
   const rows = [...block.children];
   const itemRows = rows.filter(isTabItemRow);
-  const [titleRow, titleTypeRow] = rows.filter((row) => !itemRows.includes(row));
-  const titleEl = buildBlockTitle(titleRow, titleTypeRow);
+  const [titleRow, descriptionRow] = rows.filter((row) => !itemRows.includes(row));
+  const titleEl = buildBlockTitle(titleRow);
+  const description = descriptionRow?.querySelector(':scope > div > div') || descriptionRow?.querySelector(':scope > div');
+  if (description) {
+    moveInstrumentation(descriptionRow, description);
+    description.classList.add('tabs-description');
+  }
   const items = itemRows.map(parseTabItem);
   const isUnderline = block.classList.contains('tabs-v2');
   const useMobileDropdown = block.classList.contains('tabs-mobile-dropdown');
@@ -272,7 +275,7 @@ export default async function decorate(block) {
   await firstPanelReady;
 
   // attached before mode-branching so applyDropdownMode's card.before() works
-  block.replaceChildren(...(titleEl ? [titleEl] : []), card);
+  block.replaceChildren(...(titleEl ? [titleEl] : []), ...(description ? [description] : []), card);
 
   const dropdownCtx = {
     triggers, panels, items, list, card, placeholders, dropdownState,
