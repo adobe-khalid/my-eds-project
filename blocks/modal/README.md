@@ -29,6 +29,17 @@ Clicking that link loads `/modals/contact` as a fragment and shows it in a modal
 navigating to it. The target page (`/modals/contact` in this example) is authored like any
 other page — its content becomes the modal's body.
 
+To control how that modal opens (direction, size, extra classes — see Options below), add them
+as query params on the link itself, since authors can't set JS options directly:
+
+```html
+<a href="/modals/contact?direction=right&size=full-width&classes=my-custom-modal">Contact us</a>
+```
+
+`autolinkModals` (`scripts/scripts.js`) strips these params before fetching the fragment, so they
+never reach the actual page request. `classes` accepts a comma-separated list for multiple
+classes (e.g. `classes=foo,bar`).
+
 ## Usage (from a block's JS)
 
 ```js
@@ -58,8 +69,15 @@ openModal({
 | `content` | `string \| Element` | — | Literal HTML string or a DOM element to show, used when no `fragmentUrl` is given. |
 | `direction` | `'top' \| 'bottom' \| 'left' \| 'right'` | `'top'` | Edge the dialog slides in from. Closing always reverses the same animation back out (there's only one CSS transition, toggled by adding/removing a class — the browser doesn't need separate open/close animations). |
 | `size` | `'content-width' \| 'full-width'` | `'content-width'` | `content-width` caps the dialog at `--content-max-width` (1200px), centered. `full-width` spans edge-to-edge. |
-| `classes` | `string \| string[]` | — | Extra class(es) added to the `<dialog>` element, e.g. to scope your own CSS overrides. |
+| `classes` | `string \| string[]` | — | Extra class(es) added to the `<dialog>` element, e.g. to scope your own CSS overrides. Also where variation classes like `modal-light-backdrop` (see Backdrop below) are opted into. |
 | `attributes` | `Object` | — | Extra attributes set on the `<dialog>` element (e.g. `aria-label`, `id`, `data-*`). Don't pass `class` here — use `classes` instead, since this would overwrite the direction/size classes. |
+
+### Backdrop
+
+The default backdrop is `rgba(0, 0, 0, 0.8)`. Pass `modal-light-backdrop` in `classes` to get the
+lighter `rgba(255, 255, 255, 0.5)` variant instead — used by the header drawers (Sign In, Resume
+Application) so the header stays legible behind them (see `openHeaderDrawer` in
+`blocks/header/header-commons.js`).
 
 Passing a plain string instead of an options object (`openModal('/modals/contact')`) is
 shorthand for `openModal({ fragmentUrl: '/modals/contact' })`.

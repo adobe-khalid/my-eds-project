@@ -1,0 +1,103 @@
+{
+  "definitions": [
+    {
+      "title": "Accordion Section",
+      "id": "accordion-section",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/section/v1/section",
+            "template": {
+              "name": "Accordion Section",
+              "model": "accordion-section",
+              "filter": "accordion-section"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "models": [
+    {
+      "id": "accordion-section",
+      "fields": [
+        {
+          "component": "text",
+          "name": "accordionHeading",
+          "label": "Accordion Title",
+          "valueType": "string",
+          "required": true
+        },
+        {
+          "component": "multiselect",
+          "name": "style",
+          "label": "Style",
+          "options": [
+            {
+              "name": "Variant",
+              "children": [
+                {
+                  "name": "V2",
+                  "value": "accordion-v2"
+                }
+              ]
+            },
+            {
+              "name": "Behavior",
+              "children": [
+                {
+                  "name": "Allow Multiple Sections Open",
+                  "value": "accordion-section-multi"
+                },
+                {
+                  "name": "Open First Section on Page Load",
+                  "value": "accordion-section-open-first"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "filters": [
+    {
+      "id": "accordion-section",
+      "components": [
+        "text",
+        "image",
+        "button",
+        "title",
+        "hero",
+        "cards",
+        "columns",
+        "fragment",
+        "button-group",
+        "page-title",
+        "embed",
+        "buttons-horizontal",
+        "nav-buttons",
+        "footer-links",
+        "social-media-links",
+        "app-promo-banner",
+        "contact-details",
+        "resume-application",
+        "site-selector",
+        "site-selector-region",
+        "site-selector-button",
+        "language-selector",
+        "sign-in",
+        "brand",
+        "search",
+        "alert-banner",
+        "get-app",
+        "value-proposition-list",
+        "product-details-card",
+        "table",
+        "tabs",
+        "accordion",
+        "buttons-list-carousel"
+      ]
+    }
+  ]
+}

@@ -24,6 +24,9 @@
       "components": [
         {
           "...": "./_section.json#/definitions"
+        },
+        {
+          "...": "../blocks/accordion-section/_accordion-section.json#/definitions"
         }
       ]
     },

@@ -48,6 +48,13 @@ body.modal-open {
     transition: transform 0.3s ease;
 
     &::backdrop {
+      background-color: rgb(0 0 0 / 80%);
+    }
+
+    /* lighter backdrop, opted into via classes (see openModal) rather than
+       the default dark one - used by header drawers (Sign in, Resume
+       Application) so the header stays visually legible behind it */
+    &.modal-light-backdrop::backdrop {
       background-color: rgb(255 255 255 / 50%);
     }
 

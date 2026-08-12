@@ -1,6 +1,8 @@
 import { moveInstrumentation } from '../../scripts/scripts.js';
 import { fetchPlaceholders } from '../../scripts/placeholders.js';
-import { getLocaleRoot, isAuthorEditMode, scrollBelowHeader } from '../../scripts/utils/sb-decorators.js';
+import {
+  getLocaleRoot, isAuthorEditMode, scrollBelowHeader, ACCORDION_TRANSITION_MS,
+} from '../../scripts/utils/sb-decorators.js';
 import { loadFragment } from '../fragment/fragment.js';
 
 let accordionSeq = 0;
@@ -9,10 +11,8 @@ function nextId(prefix) {
   return `${prefix}-${accordionSeq}`;
 }
 
-// An Accordion Item row always has 3 cells (title, body, bodyFragment - see
-// _accordion.json's "accordion-item" model), while the block's own title/
-// description rows have 1. data-aue-model is authoring-only and stripped
-// from published HTML, so this can't rely on it (see tabs.js for the same fix).
+// An Accordion Item row has 3 cells (title, body, bodyFragment); the block's
+// own title/description rows have 1 (see tabs.js for the same fix).
 const ITEM_FIELD_COUNT = 3;
 function isAccordionItemRow(row) {
   return row.children.length === ITEM_FIELD_COUNT;
@@ -39,9 +39,8 @@ function copyResourceInstrumentation(from, to) {
   });
 }
 
-// title+titleType is rendered by the platform as an actual heading tag
-// directly on titleRow (see AGENTS.md discussion in get-app.js/page-title.js);
-// reuse it rather than rebuilding a new element from raw text.
+// title+titleType renders as an actual heading tag on titleRow - reuse it
+// rather than rebuilding a new element from raw text.
 function buildBlockTitle(titleRow) {
   const heading = titleRow?.querySelector('h1, h2, h3, h4, h5, h6, p');
   if (!heading) return null;
@@ -55,10 +54,8 @@ function toggleItem(trigger, panel, expanded) {
   panel.classList.toggle('accordion-panel-expanded', expanded);
 }
 
-// The V2 variant needs a divider line above a padded/rounded content box,
-// while V1 is flush text - both live inside one .accordion-panel-body (the
-// sole grid child .accordion-panel needs for its 0fr/1fr collapse animation)
-// so the divider can be toggled purely by CSS without an extra grid row.
+// Divider + content both live in one .accordion-panel-body - the sole grid
+// child .accordion-panel needs for its 0fr/1fr collapse animation.
 function buildPanelBody(bodyCell) {
   const bodyWrapper = document.createElement('div');
   bodyWrapper.className = 'accordion-panel-body';
@@ -149,13 +146,19 @@ export default async function decorate(block) {
     trigger.addEventListener('click', () => {
       if (isAuthorEditMode()) return;
       const expanded = trigger.getAttribute('aria-expanded') !== 'true';
-      if (expanded && !allowMultiple) {
-        triggers.forEach((t, j) => {
-          if (t !== trigger) toggleItem(t, panels[j], false);
-        });
-      }
-      toggleItem(trigger, panel, expanded);
-      if (expanded) scrollBelowHeader(trigger);
+
+      const othersToClose = expanded && !allowMultiple
+        ? triggers.filter((t, j) => t !== trigger && panels[j]?.classList.contains('accordion-panel-expanded'))
+        : [];
+      othersToClose.forEach((t) => toggleItem(t, panels[triggers.indexOf(t)], false));
+
+      const openThis = () => {
+        toggleItem(trigger, panel, expanded);
+        if (expanded) scrollBelowHeader(trigger);
+      };
+      // sequence so the two don't animate over each other
+      if (othersToClose.length) setTimeout(openThis, ACCORDION_TRANSITION_MS);
+      else openThis();
     });
 
     const header = document.createElement('h3');

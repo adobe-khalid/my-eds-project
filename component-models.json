@@ -259,6 +259,47 @@
     ]
   },
   {
+    "id": "accordion-section",
+    "fields": [
+      {
+        "component": "text",
+        "name": "accordionHeading",
+        "label": "Accordion Title",
+        "valueType": "string",
+        "required": true
+      },
+      {
+        "component": "multiselect",
+        "name": "style",
+        "label": "Style",
+        "options": [
+          {
+            "name": "Variant",
+            "children": [
+              {
+                "name": "V2",
+                "value": "accordion-v2"
+              }
+            ]
+          },
+          {
+            "name": "Behavior",
+            "children": [
+              {
+                "name": "Allow Multiple Sections Open",
+                "value": "accordion-section-multi"
+              },
+              {
+                "name": "Open First Section on Page Load",
+                "value": "accordion-section-open-first"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "accordion",
     "fields": [
       {

@@ -129,7 +129,7 @@ export function readBlockItems(block, fieldNames, skip = 0) {
 export async function openHeaderDrawer(content, label) {
   const { openModal } = await import(`${window.hlx.codeBasePath}/blocks/modal/modal.js`);
   openModal({
-    content, direction: 'right', classes: ['header-drawer'], attributes: { 'aria-label': label },
+    content, direction: 'right', classes: ['header-drawer', 'modal-light-backdrop'], attributes: { 'aria-label': label },
   });
 }
 

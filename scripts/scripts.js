@@ -68,6 +68,24 @@ async function loadFonts() {
  * modal (via blocks/modal/modal.js) instead of navigating to them.
  * @param {Element} element The container element to listen for clicks on
  */
+// Authors can't write JS, so modal options (see blocks/modal/README.md) are
+// encoded as query params on the /modals/ link itself, e.g.
+// /modals/contact?direction=right&size=full-width&classes=my-custom-modal
+// (same convention as embed.js reading config off a link's search params).
+function getModalOptionsFromLink(url) {
+  const { searchParams } = url;
+  const direction = searchParams.get('direction');
+  const size = searchParams.get('size');
+  const classes = searchParams.get('classes');
+  url.search = '';
+  return {
+    fragmentUrl: url.href,
+    ...(direction && { direction }),
+    ...(size && { size }),
+    ...(classes && { classes: classes.split(',') }),
+  };
+}
+
 function autolinkModals(element) {
   element.addEventListener('click', async (e) => {
     const origin = e.target.closest('a');
@@ -75,18 +93,64 @@ function autolinkModals(element) {
     if (origin && origin.href && origin.href.includes('/modals/')) {
       e.preventDefault();
       const { openModal } = await import(`${window.hlx.codeBasePath}/blocks/modal/modal.js`);
-      openModal(origin.href);
+      openModal(getModalOptionsFromLink(new URL(origin.href)));
     }
   });
+}
+
+// An Accordion Section panel's required "accordionHeading" field is promoted
+// directly to a data-accordionheading attribute on the delivered section (no
+// .section-metadata table involved). data-aue-model is checked too since
+// that promotion doesn't happen inside the Universal Editor canvas.
+function isAccordionPanelSection(section) {
+  return section.dataset.accordionheading !== undefined
+    || section.matches('[data-aue-model="accordion-section"]');
+}
+
+// Groups consecutive Accordion Section panels and inserts one hidden,
+// synthetic section per group holding an "accordion-section" block, purely
+// so the standard block loader picks it up and runs accordion-section.js,
+// which does the real decoration of the (still sibling, not moved) panels.
+function buildAccordionSectionAutoBlocks(main) {
+  const sections = [...main.children];
+  let group = [];
+  let groupIndex = 0;
+
+  const flushGroup = () => {
+    if (!group.length) return;
+    groupIndex += 1;
+    const groupId = `accordion-section-${groupIndex}`;
+    group.forEach((panel, index) => {
+      panel.dataset.accordionSectionGroup = groupId;
+      panel.dataset.accordionSectionIndex = String(index);
+    });
+
+    const controllerBlock = buildBlock('accordion-section', '');
+    controllerBlock.dataset.accordionSectionGroup = groupId;
+    const controllerSection = document.createElement('div');
+    controllerSection.append(controllerBlock);
+    group[0].before(controllerSection);
+
+    group = [];
+  };
+
+  sections.forEach((section) => {
+    if (isAccordionPanelSection(section)) {
+      group.push(section);
+    } else {
+      flushGroup();
+    }
+  });
+  flushGroup();
 }
 
 /**
  * Builds all synthetic blocks in a container element.
  * @param {Element} main The container element
  */
-function buildAutoBlocks() {
+function buildAutoBlocks(main) {
   try {
-    // TODO: add auto block, if needed
+    buildAccordionSectionAutoBlocks(main);
   } catch (error) {
     // eslint-disable-next-line no-console
     console.error('Auto Blocking failed', error);
