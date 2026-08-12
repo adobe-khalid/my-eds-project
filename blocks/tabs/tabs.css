@@ -238,16 +238,16 @@
           border: 0.0625rem solid var(--pale-grey-50-color);
           border-radius: var(--border-radius-md);
         }
-      }
 
-      .tabs-list {
-        padding-left: 1.875rem; /* 30px */
-        padding-right: 1.875rem; /* 30px */
-      }
+        .tabs-list {
+          padding-left: 1.875rem; /* 30px */
+          padding-right: 1.875rem; /* 30px */
+        }
 
-      .tabs-panel {
-        padding-left: 1.875rem; /* 30px */
-        padding-right: 1.875rem; /* 30px */
+        .tabs-panel {
+          padding-left: 1.875rem; /* 30px */
+          padding-right: 1.875rem; /* 30px */
+        }
       }
     }
   }

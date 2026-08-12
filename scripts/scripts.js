@@ -107,26 +107,36 @@ function isAccordionPanelSection(section) {
     || section.matches('[data-aue-model="accordion-section"]');
 }
 
-// Groups consecutive Accordion Section panels and inserts one hidden,
-// synthetic section per group holding an "accordion-section" block, purely
-// so the standard block loader picks it up and runs accordion-section.js,
-// which does the real decoration of the (still sibling, not moved) panels.
-function buildAccordionSectionAutoBlocks(main) {
+// Same promotion behavior as isAccordionPanelSection, for Tab Section's
+// required "tabHeading" field.
+function isTabSectionPanel(section) {
+  return section.dataset.tabheading !== undefined
+    || section.matches('[data-aue-model="tab-section"]');
+}
+
+// Groups consecutive matching sections and inserts one hidden, synthetic
+// section per group holding a `blockName` block, purely so the standard
+// block loader picks it up and runs that block's own decoration of the
+// (still sibling, not moved) panels. Used by both Accordion Section and Tab
+// Section, which only differ in how a panel is recognized (`isMatch`).
+function buildGroupedSectionAutoBlocks(main, isMatch, blockName) {
   const sections = [...main.children];
+  const groupKey = `${blockName}Group`.replace(/-([a-z])/g, (_, c) => c.toUpperCase());
+  const indexKey = `${groupKey}Index`;
   let group = [];
   let groupIndex = 0;
 
   const flushGroup = () => {
     if (!group.length) return;
     groupIndex += 1;
-    const groupId = `accordion-section-${groupIndex}`;
+    const groupId = `${blockName}-${groupIndex}`;
     group.forEach((panel, index) => {
-      panel.dataset.accordionSectionGroup = groupId;
-      panel.dataset.accordionSectionIndex = String(index);
+      panel.dataset[groupKey] = groupId;
+      panel.dataset[indexKey] = String(index);
     });
 
-    const controllerBlock = buildBlock('accordion-section', '');
-    controllerBlock.dataset.accordionSectionGroup = groupId;
+    const controllerBlock = buildBlock(blockName, '');
+    controllerBlock.dataset[groupKey] = groupId;
     const controllerSection = document.createElement('div');
     controllerSection.append(controllerBlock);
     group[0].before(controllerSection);
@@ -135,7 +145,7 @@ function buildAccordionSectionAutoBlocks(main) {
   };
 
   sections.forEach((section) => {
-    if (isAccordionPanelSection(section)) {
+    if (isMatch(section)) {
       group.push(section);
     } else {
       flushGroup();
@@ -150,7 +160,11 @@ function buildAccordionSectionAutoBlocks(main) {
  */
 function buildAutoBlocks(main) {
   try {
-    buildAccordionSectionAutoBlocks(main);
+    buildGroupedSectionAutoBlocks(main, isAccordionPanelSection, 'accordion-section');
+    // not gated on isAuthorEditMode() - runs too early to reliably detect the
+    // canvas (editor-support.js may not have set window.hlx.runmode yet);
+    // tab-section.js checks it itself, later, once that race has passed
+    buildGroupedSectionAutoBlocks(main, isTabSectionPanel, 'tab-section');
   } catch (error) {
     // eslint-disable-next-line no-console
     console.error('Auto Blocking failed', error);

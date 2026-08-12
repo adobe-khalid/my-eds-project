@@ -1,0 +1,21 @@
+/* decorateBlock() auto-adds this to the controller's parent section - shown
+   only once tab-section.js has finished building the real tabs UI into it. */
+main > .section.tab-section-container {
+  display: none;
+  padding-top: 0;
+
+  &:has(.tab-section-ready) {
+    display: block;
+  }
+}
+
+/* The controller also gets a "tabs" class (tab-section.js), picking up
+   tabs.css's .tabs rules - only the hide/reveal mechanics live here, since
+   .tab-section.block's two classes always outweigh .tabs's one. */
+.tab-section.block {
+  display: none;
+
+  &.tab-section-ready {
+    display: flex;
+  }
+}

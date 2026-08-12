@@ -3,7 +3,8 @@
     "id": "main",
     "components": [
       "section",
-      "accordion-section"
+      "accordion-section",
+      "tab-section"
     ]
   },
   {

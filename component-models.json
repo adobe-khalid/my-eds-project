@@ -2041,6 +2041,52 @@
     ]
   },
   {
+    "id": "tab-section",
+    "fields": [
+      {
+        "component": "text",
+        "name": "tabHeading",
+        "label": "Tab Title",
+        "valueType": "string",
+        "required": true
+      },
+      {
+        "component": "multiselect",
+        "name": "style",
+        "label": "Style",
+        "options": [
+          {
+            "name": "Variant",
+            "children": [
+              {
+                "name": "V2 - Underline",
+                "value": "tabs-v2"
+              }
+            ]
+          },
+          {
+            "name": "Background (V2 only)",
+            "children": [
+              {
+                "name": "Neutral",
+                "value": "tabs-bg-neutral"
+              }
+            ]
+          },
+          {
+            "name": "Mobile View",
+            "children": [
+              {
+                "name": "Dropdown",
+                "value": "tabs-mobile-dropdown"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "table",
     "fields": [
       {

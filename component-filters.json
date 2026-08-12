@@ -3,7 +3,8 @@
     "id": "main",
     "components": [
       "section",
-      "accordion-section"
+      "accordion-section",
+      "tab-section"
     ]
   },
   {
@@ -180,6 +181,44 @@
     "id": "social-media-links",
     "components": [
       "social-media-links-item"
+    ]
+  },
+  {
+    "id": "tab-section",
+    "components": [
+      "text",
+      "image",
+      "button",
+      "title",
+      "hero",
+      "cards",
+      "columns",
+      "fragment",
+      "button-group",
+      "page-title",
+      "embed",
+      "buttons-horizontal",
+      "nav-buttons",
+      "footer-links",
+      "social-media-links",
+      "app-promo-banner",
+      "contact-details",
+      "resume-application",
+      "site-selector",
+      "site-selector-region",
+      "site-selector-button",
+      "language-selector",
+      "sign-in",
+      "brand",
+      "search",
+      "alert-banner",
+      "get-app",
+      "value-proposition-list",
+      "product-details-card",
+      "table",
+      "tabs",
+      "accordion",
+      "buttons-list-carousel"
     ]
   },
   {

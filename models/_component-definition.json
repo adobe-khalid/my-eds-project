@@ -27,6 +27,9 @@
         },
         {
           "...": "../blocks/accordion-section/_accordion-section.json#/definitions"
+        },
+        {
+          "...": "../blocks/tab-section/_tab-section.json#/definitions"
         }
       ]
     },
