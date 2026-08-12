@@ -1,15 +1,17 @@
 import { moveInstrumentation } from '../../scripts/scripts.js';
 
-// the RTE's own "Header cell" toggle (Cell Properties) doesn't actually
-// convert anything in the DOM in this environment - it's inert - so a real
-// <th>/<td> distinction isn't available to detect a header from. Instead,
-// the "classes_noHeader" boolean field (unchecked by default, so the first
-// row is the header with zero authoring required) is the one authored
-// signal that reliably persists, unlike deleting a row which leaves no
-// trace to tell "never had a header" apart from "header was just removed"
+// real <th> cells (from the RTE's Row Properties "header row" toggle) are
+// styled directly in CSS, so any number of them are handled for free. Row 0
+// only needs this "header-row" class as a fallback when the table has no
+// <th> at all, for zero-effort authoring on a plain table. "noheader" is a
+// manual override that suppresses header styling entirely, including for
+// real <th> cells - use it after deleting row 0 if the table shouldn't
+// have a header (note the field's resulting class is lowercased by the
+// platform: "classes_noHeader" -> "noheader")
 function markHeaderRows(table, hasHeader) {
+  const hasRealHeader = table.querySelector('th') !== null;
   const [firstRow] = table.querySelectorAll('tr');
-  if (firstRow) firstRow.classList.toggle('header-row', hasHeader);
+  if (firstRow) firstRow.classList.toggle('header-row', hasHeader && !hasRealHeader);
 }
 
 // striping runs across header and data rows alike (per design, a header row
@@ -52,7 +54,7 @@ export default function decorate(block) {
   const table = tableRow?.querySelector('table');
   if (!table) return;
 
-  markHeaderRows(table, !block.classList.contains('noHeader'));
+  markHeaderRows(table, !block.classList.contains('noheader'));
   shadeRows(table);
   table.style.setProperty('--table-columns', columnCount(table));
   moveInstrumentation(tableRow, table);

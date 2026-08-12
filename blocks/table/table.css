@@ -63,14 +63,6 @@
   max-width: 20rem;
 }
 
-.header-row th:first-child {
-    border-top-left-radius: var(--border-radius-md);
-}
-
-.header-row th:last-child {
-    border-top-right-radius: var(--border-radius-md);
-}
-
 .table table td h3,
 .table table th h3,
 .table table td p,
@@ -78,14 +70,12 @@
   margin: 0;
 }
 
-/* header row - whatever row markHeaderRows() marks in table.js (via the
-   classes_noHeader field, not a real <th> - see table.js). Per design it
-   isn't a distinct background, it stays in the same striping sequence as
-   the data rows and is only set apart by size/weight/color. th/td are both
-   styled here in case authors paste a table from Word/Excel that already
-   carries real <th> header cells */
-.table table tr.header-row td,
-.table table tr.header-row th {
+/* header row - real <th> cells (from the RTE's Row Properties "header row"
+   toggle) are styled directly here, since that's the reliable persisted
+   signal for any number of header rows. When a table has no <th> at all,
+   table.js falls back to a "header-row" class on row 0 instead, for
+   zero-effort authoring. Either way, the "noheader" override suppresses it */
+.table:not(.noheader) table th {
   padding: 0.9375rem;
   background-color: var(--primary-color);
   color: var(--white-color);
@@ -100,6 +90,24 @@
 .table table tr.table-row-shaded td,
 .table table tr.table-row-shaded th {
   background-color: var(--pale-grey-25-color);
+}
+
+.table:not(.noheader) table th:first-child {
+  border-top-left-radius: var(--border-radius-md);
+}
+
+.table:not(.noheader) table th:last-child {
+  border-top-right-radius: var(--border-radius-md);
+}
+
+.table:not(.noheader) table tr.header-row td {
+  padding: 0.9375rem;
+  background-color: var(--primary-color);
+  color: var(--white-color);
+  font-family: var(--font-family);
+  font-weight: var(--font-weight-regular);
+  font-size: 1rem;
+  text-align: left;
 }
 
 .table-footer {

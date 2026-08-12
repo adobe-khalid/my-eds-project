@@ -42,6 +42,9 @@
         },
         {
           "...": "../blocks/accordion/_accordion.json#/definitions"
+        },
+        {
+          "...": "../blocks/table/_table.json#/definitions"
         }
       ]
     },

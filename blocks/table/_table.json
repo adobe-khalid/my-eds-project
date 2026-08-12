@@ -34,7 +34,7 @@
           "valueType": "boolean",
           "name": "classes_noHeader",
           "label": "No header row",
-          "description": "The first row is styled as the header row by default. Check this if the table shouldn't have one."
+          "description": "Rows marked as a header row (via the table's Row Properties) are styled as one automatically. Check this to suppress that styling even if rows are marked as a header."
         },
         {
           "component": "richtext",
@@ -42,7 +42,7 @@
           "label": "Table Content",
           "valueType": "string",
           "value": "",
-          "description": "Use the table toolbar to insert a table (5 rows is a good default), then add/remove rows and columns just like in Word.",
+          "description": "Use the table toolbar to insert a table (5 rows is a good default), then add/remove rows and columns just like in Word. Mark a row as a header via Row Properties; unmark or delete it to remove the header.",
           "rte": {
             "toolbar": {
               "format": [
