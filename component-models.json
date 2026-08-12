@@ -1025,6 +1025,164 @@
     ]
   },
   {
+    "id": "ctas",
+    "fields": [
+      {
+        "component": "multiselect",
+        "name": "classes",
+        "label": "Classes",
+        "value": "text-left",
+        "options": [
+          {
+            "name": "CTA Variants",
+            "children": [
+              {
+                "name": "CTA std Width",
+                "value": "text-left"
+              },
+              {
+                "name": "CTA std width (on card)",
+                "value": "text-center"
+              },
+              {
+                "name": "CTA Full Width",
+                "value": "full-width"
+              }
+            ]
+          },
+          {
+            "name": "Background Color",
+            "children": [
+              {
+                "name": "Neutral",
+                "value": "colorway-neutral"
+              },
+              {
+                "name": "Primary",
+                "value": "colorway-primary"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "component": "text",
+        "name": "title",
+        "label": "Title"
+      },
+      {
+        "component": "select",
+        "name": "titleType",
+        "label": "Title Tag",
+        "options": [
+          {
+            "name": "h1",
+            "value": "h1"
+          },
+          {
+            "name": "h2",
+            "value": "h2"
+          },
+          {
+            "name": "h3",
+            "value": "h3"
+          },
+          {
+            "name": "h4",
+            "value": "h4"
+          },
+          {
+            "name": "h5",
+            "value": "h5"
+          },
+          {
+            "name": "h6",
+            "value": "h6"
+          },
+          {
+            "name": "p",
+            "value": "p"
+          }
+        ]
+      },
+      {
+        "component": "richtext",
+        "name": "description",
+        "label": "Description"
+      },
+      {
+        "component": "aem-content",
+        "name": "cta_link",
+        "label": "Link Path"
+      },
+      {
+        "component": "text",
+        "name": "cta_linkText",
+        "label": "Link Text"
+      },
+      {
+        "component": "select",
+        "name": "cta_linkTarget",
+        "label": "Link Target",
+        "value": "_self",
+        "options": [
+          {
+            "name": "Same Window",
+            "value": "_self"
+          },
+          {
+            "name": "New Tab",
+            "value": "_blank"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "name": "cta_linkStyle",
+        "label": "Link Styling",
+        "value": "primary",
+        "options": [
+          {
+            "name": "Primary Button",
+            "value": "primary"
+          },
+          {
+            "name": "Secondary Button",
+            "value": "secondary"
+          },
+          {
+            "name": "Text link",
+            "value": "link"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "name": "cta_linkSize",
+        "label": "Button Size",
+        "value": "default",
+        "options": [
+          {
+            "name": "Default",
+            "value": "default"
+          },
+          {
+            "name": "Small",
+            "value": "small"
+          },
+          {
+            "name": "Medium",
+            "value": "medium"
+          },
+          {
+            "name": "Large",
+            "value": "large"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "embed",
     "fields": [
       {

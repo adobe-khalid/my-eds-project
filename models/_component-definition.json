@@ -146,6 +146,15 @@
           "...": "../blocks/table/_table.json#/definitions"
         }
       ]
+    },
+    {
+      "title": "Call to Action (CTA)",
+      "id": "cta",
+      "components": [
+        {
+          "...": "../blocks/ctas/_ctas.json#/definitions"
+        }
+      ]
     }
   ]
 }
