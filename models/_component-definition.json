@@ -138,6 +138,9 @@
         },
         {
           "...": "../blocks/hero/_hero.json#/definitions"
+        },
+        {
+          "...": "../blocks/table/_table.json#/definitions"
         }
       ]
     }
