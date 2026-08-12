@@ -1,4 +1,5 @@
 import { fetchPlaceholders } from '../../scripts/placeholders.js';
+import { loadCSS } from '../../scripts/aem.js';
 import {
   getLocaleRoot, isAuthorEditMode, scrollBelowHeader, ACCORDION_TRANSITION_MS,
 } from '../../scripts/utils/sb-decorators.js';
@@ -18,51 +19,45 @@ function getPanelTitle(panel, placeholders) {
   return authored || placeholders.accordionSection || 'Accordion item';
 }
 
-function toggleItem(trigger, panel, expanded) {
+function toggleItem(trigger, gridPanel, expanded) {
   trigger.setAttribute('aria-expanded', String(expanded));
-  panel.classList.toggle('accordion-section-expanded', expanded);
+  gridPanel.classList.toggle('accordion-panel-expanded', expanded);
 }
 
-/**
- * Moves a panel's authored blocks (untouched) into one body element. They
- * must end up as a single child here - .accordion-section-body's grid 0fr
- * collapse only governs one row, so more than one direct child would leave
- * the extras in an implicit auto-sized row that never collapses.
- * @param {Element} panel
- * @returns {Element}
- */
-function buildPanelBody(panel) {
-  const body = document.createElement('div');
-  body.className = 'accordion-section-body';
+// Reuses blocks/accordion/accordion.css's own structure and class names -
+// .accordion-panel (grid collapse) > .accordion-panel-body (opacity fade,
+// its one child) > divider + content.
+function buildGridPanel(panel) {
+  const gridPanel = document.createElement('div');
+  gridPanel.className = 'accordion-panel';
 
-  // divider + content share this one wrapper, for the same reason as above
-  const inner = document.createElement('div');
-  inner.className = 'accordion-section-inner';
+  const bodyWrapper = document.createElement('div');
+  bodyWrapper.className = 'accordion-panel-body';
 
   const divider = document.createElement('div');
-  divider.className = 'accordion-section-divider';
+  divider.className = 'accordion-panel-divider';
   divider.setAttribute('aria-hidden', 'true');
-  inner.append(divider);
+  bodyWrapper.append(divider);
 
   const content = document.createElement('div');
-  content.className = 'accordion-section-content';
+  content.className = 'accordion-panel-content';
   [...panel.children].forEach((child) => {
     if (child.classList.contains('section-metadata')) return;
     content.append(child);
   });
-  inner.append(content);
+  bodyWrapper.append(content);
 
-  body.append(inner);
-  return body;
+  gridPanel.append(bodyWrapper);
+  return gridPanel;
 }
 
 function decoratePanel(panel, {
-  index, groupId, triggers, panels, allowMultiple, openFirst, placeholders,
+  index, groupId, triggers, gridPanels, allowMultiple, openFirst, placeholders,
 }) {
   if (panel.dataset.accordionSectionDecorated === 'true') return;
   panel.dataset.accordionSectionDecorated = 'true';
-  // needed for accordion-section.css - nothing else adds this class
-  panel.classList.add('accordion-section');
+  // reuses blocks/accordion/accordion.css's .accordion rules unchanged
+  panel.classList.add('accordion');
 
   const title = getPanelTitle(panel, placeholders);
   const panelId = panel.id || `${groupId}-panel-${index}`;
@@ -71,38 +66,37 @@ function decoratePanel(panel, {
 
   const trigger = document.createElement('button');
   trigger.type = 'button';
-  trigger.className = 'accordion-section-trigger';
+  trigger.className = 'accordion-trigger';
   trigger.id = headerId;
   trigger.setAttribute('aria-controls', bodyId);
   trigger.textContent = title;
 
-  const body = buildPanelBody(panel);
-  body.id = bodyId;
-  body.setAttribute('aria-labelledby', headerId);
+  const gridPanel = buildGridPanel(panel);
+  gridPanel.id = bodyId;
+  gridPanel.setAttribute('aria-labelledby', headerId);
 
   const header = document.createElement('h3');
-  header.className = 'accordion-section-header';
+  header.className = 'accordion-header';
   header.append(trigger);
 
   // plain div so styles.css's `main > .section > div` rule sizes it
   const card = document.createElement('div');
-  card.className = 'accordion-section-card';
-  card.append(header, body);
+  card.className = 'accordion-item';
+  card.append(header, gridPanel);
   panel.replaceChildren(card);
 
-  toggleItem(trigger, panel, isAuthorEditMode() || (openFirst && index === 0));
+  toggleItem(trigger, gridPanel, openFirst && index === 0);
 
   trigger.addEventListener('click', () => {
-    if (isAuthorEditMode()) return;
     const expanded = trigger.getAttribute('aria-expanded') !== 'true';
 
     const othersToClose = expanded && !allowMultiple
-      ? triggers.filter((t, i) => t !== trigger && panels[i]?.classList.contains('accordion-section-expanded'))
+      ? triggers.filter((t, i) => t !== trigger && gridPanels[i]?.classList.contains('accordion-panel-expanded'))
       : [];
-    othersToClose.forEach((t) => toggleItem(t, panels[triggers.indexOf(t)], false));
+    othersToClose.forEach((t) => toggleItem(t, gridPanels[triggers.indexOf(t)], false));
 
     const openThis = () => {
-      toggleItem(trigger, panel, expanded);
+      toggleItem(trigger, gridPanel, expanded);
       if (expanded) scrollBelowHeader(trigger);
     };
     // sequence so the two don't animate over each other
@@ -111,14 +105,20 @@ function decoratePanel(panel, {
   });
 
   triggers[index] = trigger;
+  gridPanels[index] = gridPanel;
 }
 
 /**
  * Decorates the synthetic controller block's sibling Accordion Section panels
- * (see buildAccordionSectionAutoBlocks in scripts.js).
+ * (see buildAccordionSectionAutoBlocks in scripts.js). In the Universal
+ * Editor canvas, panels are left untouched as plain stacked sections instead
+ * - checked here rather than earlier in scripts.js, which runs too early to
+ * reliably detect the canvas (see the comment on buildAutoBlocks there).
  * @param {Element} block
  */
 export default async function decorate(block) {
+  if (isAuthorEditMode()) return;
+
   const groupId = block.dataset.accordionSectionGroup;
   if (!groupId) return;
 
@@ -128,14 +128,19 @@ export default async function decorate(block) {
   const panels = [...main.children].filter((el) => el.dataset.accordionSectionGroup === groupId);
   if (!panels.length) return;
 
-  const placeholders = await fetchPlaceholders(getLocaleRoot());
+  const [placeholders] = await Promise.all([
+    fetchPlaceholders(getLocaleRoot()),
+    // reuses blocks/accordion's own styles - see the "accordion" class added above
+    loadCSS(`${window.hlx.codeBasePath}/blocks/accordion/accordion.css`),
+  ]);
   const allowMultiple = panels.some((panel) => panel.classList.contains('accordion-section-multi'));
   const openFirst = panels.some((panel) => panel.classList.contains('accordion-section-open-first'));
   const triggers = [];
+  const gridPanels = [];
 
   panels.forEach((panel, index) => {
     decoratePanel(panel, {
-      index, groupId, triggers, panels, allowMultiple, openFirst, placeholders,
+      index, groupId, triggers, gridPanels, allowMultiple, openFirst, placeholders,
     });
   });
 }
