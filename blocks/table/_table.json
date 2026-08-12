@@ -1,0 +1,183 @@
+{
+  "definitions": [
+    {
+      "title": "Table",
+      "id": "table",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block",
+            "template": {
+              "name": "Table",
+              "model": "table",
+              "filter": "table"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "models": [
+    {
+      "id": "table",
+      "fields": [
+        {
+          "component": "text",
+          "name": "title",
+          "label": "Table Title",
+          "valueType": "string",
+          "value": "",
+          "description": "Optional. Rendered as a bar above the table. Leave blank to hide."
+        },
+        {
+          "component": "boolean",
+          "valueType": "boolean",
+          "name": "classes_noHeader",
+          "label": "No header row",
+          "description": "The first row is styled as the header row by default. Check this if the table shouldn't have one."
+        },
+        {
+          "component": "richtext",
+          "name": "tableContent",
+          "label": "Table Content",
+          "valueType": "string",
+          "value": "",
+          "description": "Use the table toolbar to insert a table (5 rows is a good default), then add/remove rows and columns just like in Word.",
+          "rte": {
+            "toolbar": {
+              "format": [
+                "bold",
+                "italic",
+                "underline"
+              ],
+              "blocks": [
+                "paragraph",
+                "h3"
+              ],
+              "list": [
+                "bullet_list",
+                "ordered_list"
+              ],
+              "insert": [
+                "link",
+                "unlink",
+                "table"
+              ],
+              "editor": [
+                "removeformat"
+              ],
+              "sections": [
+                "format",
+                "blocks",
+                "list",
+                "insert",
+                "editor"
+              ]
+            },
+            "actions": {
+              "table": {
+                "label": "Insert Table",
+                "shortcut": "Mod-Alt-T",
+                "wrapInParagraphs": true
+              },
+              "link": {
+                "hideTarget": false
+              }
+            }
+          }
+        },
+        {
+          "component": "text",
+          "name": "footer",
+          "label": "Table Footer",
+          "valueType": "string",
+          "value": "",
+          "description": "Optional. Rendered as a box below the table. Leave blank to hide."
+        }
+      ]
+    }
+  ],
+  "filters": [
+    {
+      "id": "table",
+      "rte": {
+        "toolbar": {
+          "format": [
+            "bold",
+            "italic",
+            "underline",
+            "strike"
+          ],
+          "alignment": [
+            "left",
+            "center",
+            "right",
+            "justify"
+          ],
+          "direction": [
+            "rtl",
+            "ltr"
+          ],
+          "indentation": [
+            "indent",
+            "outdent"
+          ],
+          "blocks": [
+            "paragraph",
+            "h1",
+            "h2",
+            "h3",
+            "h4",
+            "h5",
+            "h6",
+            "code_block"
+          ],
+          "list": [
+            "bullet_list",
+            "ordered_list"
+          ],
+          "insert": [
+            "link",
+            "unlink",
+            "image",
+            "table",
+            "special_characters"
+          ],
+          "sr_script": [
+            "superscript",
+            "subscript"
+          ],
+          "editor": [
+            "removeformat",
+            "paste_text"
+          ],
+          "sections": [
+            "format",
+            "alignment",
+            "direction",
+            "indentation",
+            "blocks",
+            "list",
+            "insert",
+            "sr_script",
+            "editor"
+          ]
+        },
+        "actions": {
+          "table": {
+            "label": "Insert Table",
+            "shortcut": "Mod-Alt-T",
+            "wrapInParagraphs": true,
+            "showTableProperties": true,
+            "showRowProperties": true,
+            "showCellProperties": true
+          },
+          "link": {
+            "hideTarget": false
+          }
+        }
+      },
+      "components": []
+    }
+  ]
+}

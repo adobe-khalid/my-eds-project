@@ -1842,6 +1842,84 @@
     ]
   },
   {
+    "id": "table",
+    "fields": [
+      {
+        "component": "text",
+        "name": "title",
+        "label": "Table Title",
+        "valueType": "string",
+        "value": "",
+        "description": "Optional. Rendered as a bar above the table. Leave blank to hide."
+      },
+      {
+        "component": "boolean",
+        "valueType": "boolean",
+        "name": "classes_noHeader",
+        "label": "No header row",
+        "description": "The first row is styled as the header row by default. Check this if the table shouldn't have one."
+      },
+      {
+        "component": "richtext",
+        "name": "tableContent",
+        "label": "Table Content",
+        "valueType": "string",
+        "value": "",
+        "description": "Use the table toolbar to insert a table (5 rows is a good default), then add/remove rows and columns just like in Word.",
+        "rte": {
+          "toolbar": {
+            "format": [
+              "bold",
+              "italic",
+              "underline"
+            ],
+            "blocks": [
+              "paragraph",
+              "h3"
+            ],
+            "list": [
+              "bullet_list",
+              "ordered_list"
+            ],
+            "insert": [
+              "link",
+              "unlink",
+              "table"
+            ],
+            "editor": [
+              "removeformat"
+            ],
+            "sections": [
+              "format",
+              "blocks",
+              "list",
+              "insert",
+              "editor"
+            ]
+          },
+          "actions": {
+            "table": {
+              "label": "Insert Table",
+              "shortcut": "Mod-Alt-T",
+              "wrapInParagraphs": true
+            },
+            "link": {
+              "hideTarget": false
+            }
+          }
+        }
+      },
+      {
+        "component": "text",
+        "name": "footer",
+        "label": "Table Footer",
+        "valueType": "string",
+        "value": "",
+        "description": "Optional. Rendered as a box below the table. Leave blank to hide."
+      }
+    ]
+  },
+  {
     "id": "tabs",
     "fields": [
       {

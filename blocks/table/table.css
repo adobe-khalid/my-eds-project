@@ -1,0 +1,140 @@
+/* ==========================================================================
+   Table Block — Mobile-First CSS
+   Breakpoints (from styles/styles.css): 768px (tablet), 1024px (desktop)
+   ========================================================================== */
+
+.table {
+  width: 100%;
+}
+
+.table-title {
+  --table-title-font-size: 1.5rem;
+
+  padding-bottom: 0.9375rem;
+  color: var(--medium-grey-color);
+  font-family: var(--font-family);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--table-title-font-size);
+}
+
+.table-scroller {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.table table {
+  /* mobile: 2 columns fit without scrolling, more columns scroll - driven by
+     the real column count (table.js) rather than a per-cell min-width,
+     since table-layout:auto isn't guaranteed to honor that once content is
+     short enough */
+  width: max(100%, calc(var(--table-columns, 1) * 50%));
+  border-collapse: collapse;
+  border: 1px solid var(--pale-grey-50-color);
+  font-family: var(--font-family);
+  overflow: hidden;
+}
+
+.table table.table-rounded-top {
+  border-radius: var(--border-radius-md) var(--border-radius-md) 0 0;
+}
+
+.table table.table-rounded-bottom {
+  border-radius: 0 0 var(--border-radius-md) var(--border-radius-md);
+}
+
+.table table.table-rounded-top.table-rounded-bottom {
+  border-radius: var(--border-radius-md);
+}
+
+/* no column dividers by design - only a hairline between rows */
+.table table td,
+.table table th {
+  border-bottom: 1px solid var(--pale-grey-50-color);
+  padding: 0.9375rem;
+  vertical-align: top;
+  text-align: left;
+  font-size: 0.875rem;
+  font-weight: var(--font-weight-regular);
+  color: var(--medium-grey-color);
+  background-color: var(--white-color);
+
+  /* keeps one long cell from stealing the width every other column needs */
+  max-width: 20rem;
+}
+
+.header-row th:first-child {
+    border-top-left-radius: var(--border-radius-md);
+}
+
+.header-row th:last-child {
+    border-top-right-radius: var(--border-radius-md);
+}
+
+.table table td h3,
+.table table th h3,
+.table table td p,
+.table table th p {
+  margin: 0;
+}
+
+/* header row - whatever row markHeaderRows() marks in table.js (via the
+   classes_noHeader field, not a real <th> - see table.js). Per design it
+   isn't a distinct background, it stays in the same striping sequence as
+   the data rows and is only set apart by size/weight/color. th/td are both
+   styled here in case authors paste a table from Word/Excel that already
+   carries real <th> header cells */
+.table table tr.header-row td,
+.table table tr.header-row th {
+  padding: 0.9375rem;
+  background-color: var(--primary-color);
+  color: var(--white-color);
+  font-family: var(--font-family);
+  font-weight: var(--font-weight-regular);
+  font-size: 1rem;
+  text-align: left;
+}
+
+/* striped rows - the only style variant in scope, always on, applied via a
+   JS-set class (table.js) rather than :nth-child() */
+.table table tr.table-row-shaded td,
+.table table tr.table-row-shaded th {
+  background-color: var(--pale-grey-25-color);
+}
+
+.table-footer {
+  padding: 2.5rem 0.9375rem 0.9375rem;
+  background-color: var(--white-color);
+  border: 1px solid var(--pale-grey-50-color);
+  border-top: none;
+  border-radius: 0 0 var(--border-radius-md) var(--border-radius-md);
+  text-align: center;
+  font-family: var(--font-family);
+  font-size: 0.75rem;
+  font-weight: var(--font-weight-medium);
+  color: var(--light-grey-color);
+}
+
+@media (width >= 768px) {
+  /* tablet: 4 columns fit without scrolling, more columns scroll */
+  .table table {
+    width: max(100%, calc(var(--table-columns, 1) * 25%));
+  }
+}
+
+@media (width >= 1024px) {
+  /* desktop: 8 columns fit without scrolling, more columns scroll */
+  .table table {
+    width: max(100%, calc(var(--table-columns, 1) * 12.5%));
+  }
+}
+
+@media print {
+  .table-scroller {
+    overflow: visible;
+  }
+
+  .table table {
+    break-inside: avoid;
+  }
+}

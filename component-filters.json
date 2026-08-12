@@ -37,6 +37,7 @@
       "get-app",
       "value-proposition-list",
       "product-details-card",
+      "table",
       "tabs",
       "accordion",
       "buttons-list-carousel"
@@ -140,6 +141,87 @@
     "components": [
       "social-media-links-item"
     ]
+  },
+  {
+    "id": "table",
+    "rte": {
+      "toolbar": {
+        "format": [
+          "bold",
+          "italic",
+          "underline",
+          "strike"
+        ],
+        "alignment": [
+          "left",
+          "center",
+          "right",
+          "justify"
+        ],
+        "direction": [
+          "rtl",
+          "ltr"
+        ],
+        "indentation": [
+          "indent",
+          "outdent"
+        ],
+        "blocks": [
+          "paragraph",
+          "h1",
+          "h2",
+          "h3",
+          "h4",
+          "h5",
+          "h6",
+          "code_block"
+        ],
+        "list": [
+          "bullet_list",
+          "ordered_list"
+        ],
+        "insert": [
+          "link",
+          "unlink",
+          "image",
+          "table",
+          "special_characters"
+        ],
+        "sr_script": [
+          "superscript",
+          "subscript"
+        ],
+        "editor": [
+          "removeformat",
+          "paste_text"
+        ],
+        "sections": [
+          "format",
+          "alignment",
+          "direction",
+          "indentation",
+          "blocks",
+          "list",
+          "insert",
+          "sr_script",
+          "editor"
+        ]
+      },
+      "actions": {
+        "table": {
+          "label": "Insert Table",
+          "shortcut": "Mod-Alt-T",
+          "wrapInParagraphs": true,
+          "showTableProperties": true,
+          "showRowProperties": true,
+          "showCellProperties": true
+        },
+        "link": {
+          "hideTarget": false
+        }
+      }
+    },
+    "components": []
   },
   {
     "id": "tabs",
