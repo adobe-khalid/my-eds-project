@@ -7,11 +7,20 @@ import { moveInstrumentation } from '../../scripts/scripts.js';
 // manual override that suppresses header styling entirely, including for
 // real <th> cells - use it after deleting row 0 if the table shouldn't
 // have a header (note the field's resulting class is lowercased by the
-// platform: "classes_noHeader" -> "noheader")
+// platform: "classes_noHeader" -> "noheader").
+//
+// "table-first-row" is set on row 0 unconditionally (header or not) so CSS
+// can restrict the top corner-rounding to that one row - a table can have
+// any number of additional header rows further down (each still getting the
+// header color styling), but only the row actually touching the table's top
+// edge should get rounded corners.
 function markHeaderRows(table, hasHeader) {
   const hasRealHeader = table.querySelector('th') !== null;
   const [firstRow] = table.querySelectorAll('tr');
-  if (firstRow) firstRow.classList.toggle('header-row', hasHeader && !hasRealHeader);
+  if (firstRow) {
+    firstRow.classList.add('table-first-row');
+    firstRow.classList.toggle('header-row', hasHeader && !hasRealHeader);
+  }
 }
 
 // striping runs across header and data rows alike (per design, a header row

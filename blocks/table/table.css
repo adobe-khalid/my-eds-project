@@ -30,9 +30,12 @@
      short enough */
   width: max(100%, calc(var(--table-columns, 1) * 50%));
   border-collapse: collapse;
-  border: 1px solid var(--pale-grey-50-color);
   font-family: var(--font-family);
   overflow: hidden;
+}
+
+.table table tbody {
+  border: 1px solid var(--pale-grey-50-color);
 }
 
 .table table.table-rounded-top {
@@ -86,17 +89,25 @@
 }
 
 /* striped rows - the only style variant in scope, always on, applied via a
-   JS-set class (table.js) rather than :nth-child() */
-.table table tr.table-row-shaded td,
-.table table tr.table-row-shaded th {
+   JS-set class (table.js) rather than :nth-child(). Excludes th: a real
+   header cell keeps its blue background/white text regardless of whether
+   its row's index also happens to land on a stripe - otherwise this
+   selector's extra `tr` type selector out-specifies the header th rule
+   above and silently overrides its background, stranding white text on
+   a gray background */
+.table table tr.table-row-shaded td {
   background-color: var(--pale-grey-25-color);
 }
 
-.table:not(.noheader) table th:first-child {
+/* corner-rounding is scoped to row 0 only (table.js's "table-first-row"
+   class) - a table can have any number of other header rows further down,
+   each still getting the color styling above, but only the row at the
+   table's actual top edge should have rounded corners */
+.table:not(.noheader) table tr.table-first-row th:first-child {
   border-top-left-radius: var(--border-radius-md);
 }
 
-.table:not(.noheader) table th:last-child {
+.table:not(.noheader) table tr.table-first-row th:last-child {
   border-top-right-radius: var(--border-radius-md);
 }
 
@@ -108,6 +119,14 @@
   font-weight: var(--font-weight-regular);
   font-size: 1rem;
   text-align: left;
+}
+
+.table:not(.noheader) table tr.header-row td:first-child {
+  border-top-left-radius: var(--border-radius-md);
+}
+
+.table:not(.noheader) table tr.header-row td:last-child {
+  border-top-right-radius: var(--border-radius-md);
 }
 
 .table-footer {
@@ -134,6 +153,10 @@
   /* desktop: 8 columns fit without scrolling, more columns scroll */
   .table table {
     width: max(100%, calc(var(--table-columns, 1) * 12.5%));
+  }
+
+  .table-title {
+    line-height: var(--line-height-tight);
   }
 }
 

@@ -246,20 +246,6 @@
           "underline",
           "strike"
         ],
-        "alignment": [
-          "left",
-          "center",
-          "right",
-          "justify"
-        ],
-        "direction": [
-          "rtl",
-          "ltr"
-        ],
-        "indentation": [
-          "indent",
-          "outdent"
-        ],
         "blocks": [
           "paragraph",
           "h1",
@@ -291,9 +277,6 @@
         ],
         "sections": [
           "format",
-          "alignment",
-          "direction",
-          "indentation",
           "blocks",
           "list",
           "insert",
