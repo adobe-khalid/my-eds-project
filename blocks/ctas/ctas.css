@@ -19,6 +19,12 @@
     min-width: 8.5rem;
   }
 
+  &.colorway-neutral,
+  &.colorway-primary {
+    border-radius: var(--border-radius-md);
+    padding: var(--spacing-general-page-gap-md) var(--spacing-general-page-gap-xs);
+  }
+
   &.text-center {
     padding: var(--spacing-general-gap)
       var(--spacing-general-section-padding-lr);
@@ -106,6 +112,7 @@
     align-items: center;
     padding: 1.25rem 0.9375rem;
     gap: 2.1875rem;
+    border-radius: 0;
 
     @media (width >= 1024px) {
       justify-content: center;
