@@ -1,0 +1,194 @@
+/* the card is always white with a light border regardless of the section's
+   colorway (per Figma, node 2611-86297) - not driven by --color-background/
+   --border-card-color, which flip per colorway */
+
+.contact-tile-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-general-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* nothing authored yet: stays in the DOM (still selectable/editable in
+   Universal Editor) but renders nothing on the published site */
+.contact-tile-item-empty {
+  display: none;
+}
+
+.contact-tile-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9375rem; /* 15px */
+  width: 100%;
+  margin: 0;
+  padding: 1.5625rem 0.9375rem 1.875rem; /* 25px 15px 30px, mobile only */
+  background-color: var(--white-color);
+  border: 0.0625rem solid var(--pale-grey-50-color);
+  border-radius: var(--border-radius-md);
+
+  &::before {
+    display: none;
+  }
+
+  /* the block sits in a section whose content area is fluid up to
+     --content-max-width (1200px), so a tile fixed at the design's reference
+     pixel width doesn't fit two-up once the container is narrower than that
+     (e.g. any 1024-1229px viewport) - min() keeps the reference size once
+     the container is wide enough to fit it, but shrinks proportionally
+     below that so two tiles + the gap always exactly fill one row */
+  @media (width >= 768px) {
+    width: calc(50% - (var(--spacing-general-gap) / 2));
+    padding: 2.5rem 2.1875rem; /* 40px 35px */
+  }
+
+  /* Content-Fragment mode: the item renders whatever the referenced
+     fragment resolves to as-is (see contact-details.js for the same
+     minimal pattern) rather than building the manual card */
+  > a {
+    color: var(--secondary-color);
+  }
+
+  .contact-tile-title-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem; /* 16px, mobile only */
+
+    @media (width >= 768px) {
+      gap: 2.5625rem; /* 41px */
+    }
+  }
+
+  .contact-tile-icon {
+    flex: 0 0 auto;
+    width: 2.125rem; /* 34px */
+    height: 2.125rem;
+
+    picture,
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+  }
+
+  .contact-tile-title {
+    margin: 0;
+    color: var(--medium-grey-color);
+    font-family: var(--font-family);
+    font-size: 1.25rem; /* 20px, mobile only */
+    font-weight: var(--font-weight-regular);
+    line-height: var(--line-height-tight);
+
+    @media (width >= 768px) {
+      font-size: 1.75rem; /* 28px */
+    }
+  }
+
+  /* indented to align under the title text, not the icon (icon width +
+     title-row gap = 34px + 41px = 75px on desktop) */
+  .contact-tile-additional-info,
+  .contact-tile-info {
+    padding-left: 3.125rem; /* 50px, mobile only */
+
+    @media (width >= 768px) {
+      padding-left: 4.6875rem; /* 75px */
+    }
+  }
+
+  .contact-tile-additional-info {
+    margin: 0;
+    color: var(--medium-grey-color);
+    font-family: var(--font-family);
+    font-size: 0.875rem; /* 14px, mobile only */
+    font-weight: var(--font-weight-regular);
+    line-height: var(--line-height-body-loose);
+
+    p {
+      margin: 0;
+    }
+
+    @media (width >= 768px) {
+      font-size: 1rem; /* 16px */
+    }
+  }
+
+  .contact-tile-info {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    list-style: none;
+
+    li {
+      margin: 0;
+
+      &::before {
+        display: none;
+      }
+    }
+  }
+
+  .contact-tile-info-row {
+    display: flex;
+    flex-flow: column nowrap; /* mobile only: label stacked above value */
+    padding-bottom: 0.3125rem; /* 5px, mobile/tablet only */
+    font-family: var(--font-family);
+    line-height: var(--line-height-tight);
+
+    &:last-child {
+      padding-bottom: 0;
+    }
+
+    @media (width >= 768px) {
+      flex-flow: row wrap;
+    }
+
+    @media (width >= 1024px) {
+      gap: 1.875rem; /* 30px */
+      padding-bottom: 0;
+    }
+  }
+
+  .contact-tile-label {
+    flex: 0; /* mobile only: size to content, no fixed row-column width */
+    color: var(--medium-grey-color);
+    font-size: 0.875rem; /* 14px, mobile only */
+    font-weight: var(--font-weight-regular);
+
+    @media (width >= 768px) {
+      flex: 0 0 11.75rem; /* 188px */
+      font-size: 1rem; /* 16px */
+    }
+  }
+
+  .contact-tile-value {
+    color: var(--medium-grey-color);
+    font-size: 1rem; /* 16px, mobile only */
+    font-weight: var(--font-weight-regular);
+    white-space: nowrap;
+
+    @media (width >= 768px) {
+      font-size: 1.25rem; /* 20px */
+    }
+  }
+
+  /* only an email value gets link styling - a phone number is still a tel:
+     link underneath, but per design it reads as plain text with no
+     interaction affordance (it's "always visible, no interaction required") */
+  a.contact-tile-value {
+    text-decoration: none;
+
+    &[href^="mailto:"] {
+      color: var(--secondary-color);
+      font-weight: var(--font-weight-medium);
+
+      &:hover,
+      &:focus-visible {
+        color: var(--secondary-135-color);
+        text-decoration: underline;
+      }
+    }
+  }
+}

@@ -533,37 +533,6 @@
           }
         },
         {
-          "title": "Contact Details",
-          "id": "contact-details",
-          "plugins": {
-            "xwalk": {
-              "page": {
-                "resourceType": "core/franklin/components/block/v1/block",
-                "template": {
-                  "name": "Contact Details",
-                  "model": "contact-details",
-                  "filter": "contact-details"
-                }
-              }
-            }
-          }
-        },
-        {
-          "title": "Contact Details Item",
-          "id": "contact-details-item",
-          "plugins": {
-            "xwalk": {
-              "page": {
-                "resourceType": "core/franklin/components/block/v1/block/item",
-                "template": {
-                  "name": "Contact Details Item",
-                  "model": "contact-details-item"
-                }
-              }
-            }
-          }
-        },
-        {
           "title": "Footer Links",
           "id": "footer-links",
           "plugins": {
@@ -757,6 +726,105 @@
                 "template": {
                   "name": "Buttons List Carousel Item",
                   "model": "buttons-list-carousel-item"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "title": "Contacts",
+      "id": "contacts",
+      "components": [
+        {
+          "title": "Contact Details",
+          "id": "contact-details",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block",
+                "template": {
+                  "name": "Contact Details",
+                  "model": "contact-details",
+                  "filter": "contact-details"
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Contact Details Item",
+          "id": "contact-details-item",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block/item",
+                "template": {
+                  "name": "Contact Details Item",
+                  "model": "contact-details-item"
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Contact Tile",
+          "id": "contact-tile",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block",
+                "template": {
+                  "name": "Contact Tile",
+                  "model": "contact-tile",
+                  "filter": "contact-tile"
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Contact Tile Item",
+          "id": "contact-tile-item",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block/item",
+                "template": {
+                  "name": "Contact Tile Item",
+                  "model": "contact-tile-item"
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Contact List",
+          "id": "contact-list",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block",
+                "template": {
+                  "name": "Contact List",
+                  "model": "contact-list",
+                  "filter": "contact-list"
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Contact List Item",
+          "id": "contact-list-item",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block/item",
+                "template": {
+                  "name": "Contact List Item",
+                  "model": "contact-list-item"
                 }
               }
             }

@@ -104,9 +104,6 @@
           "...": "../blocks/alert-banner/_alert-banner.json#/definitions"
         },
         {
-          "...": "../blocks/contact-details/_contact-details.json#/definitions"
-        },
-        {
           "...": "../blocks/footer-links/_footer-links.json#/definitions"
         },
         {
@@ -129,6 +126,21 @@
         },
         {
           "...": "../blocks/buttons-list-carousel/_buttons-list-carousel.json#/definitions"
+        }
+      ]
+    },
+    {
+      "title": "Contacts",
+      "id": "contacts",
+      "components": [
+        {
+          "...": "../blocks/contact-details/_contact-details.json#/definitions"
+        },
+        {
+          "...": "../blocks/contact-tile/_contact-tile.json#/definitions"
+        },
+        {
+          "...": "../blocks/contact-list/_contact-list.json#/definitions"
         }
       ]
     },

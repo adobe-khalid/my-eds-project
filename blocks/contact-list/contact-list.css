@@ -1,0 +1,139 @@
+/* the container is always white with a light border regardless of the
+   section's colorway (per Figma, node 2847-103804) - not driven by
+   --color-background/--border-card-color, which flip per colorway */
+.contact-list {
+  padding: 0;
+
+  .contact-list-items {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* nothing authored yet: stays in the DOM (still selectable/editable in
+     Universal Editor) but renders nothing on the published site */
+  .contact-list-item-empty {
+    display: none;
+  }
+
+  .contact-list-item {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem; /* 20px */
+    margin: 0;
+    padding: 1.25rem 0; /* 20px */
+    border-top: 0.0625rem solid var(--pale-grey-50-color);
+
+    &::before {
+      display: none;
+    }
+  }
+
+  .contact-list-title {
+    margin: 0;
+    color: var(--light-grey-color);
+    font-family: var(--font-family);
+    font-size: 0.625rem; /* 10px, mobile only */
+    font-weight: var(--font-weight-medium);
+    line-height: var(--line-height-tight);
+
+    @media (width >= 768px) {
+      font-size: 0.75rem; /* 12px */
+    }
+  }
+
+  .contact-list-additional-info {
+    margin: 0;
+    color: var(--medium-grey-color);
+    font-family: var(--font-family);
+    font-size: 0.875rem; /* 14px, mobile only */
+    font-weight: var(--font-weight-regular);
+    line-height: var(--line-height-body-loose);
+
+    p {
+      margin: 0;
+    }
+
+    @media (width >= 768px) {
+      font-size: 1rem; /* 16px */
+    }
+  }
+
+  .contact-list-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem; /* 10px */
+    margin: 0;
+    padding-top: 0.3125rem; /* 5px */
+    list-style: none;
+
+    li {
+      margin: 0;
+
+      &::before {
+        display: none;
+      }
+    }
+
+    @media (width >= 768px) {
+      padding-right: 0.9375rem; /* 15px */
+    }
+  }
+
+  .contact-list-info-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3125rem; /* 5px, mobile only */
+    font-family: var(--font-family);
+    line-height: var(--line-height-tight);
+
+    @media (width >= 768px) {
+      flex-direction: row;
+      gap: 1.875rem; /* 30px */
+    }
+  }
+
+  .contact-list-label {
+    color: var(--medium-grey-color);
+    font-size: 0.875rem; /* 14px, mobile only */
+    font-weight: var(--font-weight-regular);
+
+    @media (width >= 768px) {
+      flex: 0 0 23.75rem; /* 380px */
+      font-size: 1rem; /* 16px */
+    }
+  }
+
+  .contact-list-value {
+    color: var(--medium-grey-color);
+    font-size: 1rem; /* 16px, mobile only */
+    font-weight: var(--font-weight-regular);
+
+    @media (width >= 768px) {
+      flex: 0 0 11.9375rem; /* 191px */
+      font-size: 1.25rem; /* 20px */
+    }
+  }
+
+  /* only an email value gets link styling - a phone number is still a tel:
+     link underneath, but per design it reads as plain text with no
+     interaction affordance */
+  a.contact-list-value {
+    text-decoration: none;
+
+    &[href^="mailto:"] {
+      color: var(--secondary-color);
+      font-weight: var(--font-weight-medium);
+      font-size: 1rem; /* 16px, all breakpoints */
+      flex: 1 1 auto;
+
+      &:hover,
+      &:focus-visible {
+        color: var(--secondary-135-color);
+        text-decoration: underline;
+      }
+    }
+  }
+}

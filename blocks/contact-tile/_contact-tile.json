@@ -1,0 +1,135 @@
+{
+  "definitions": [
+    {
+      "title": "Contact Tile",
+      "id": "contact-tile",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block",
+            "template": {
+              "name": "Contact Tile",
+              "model": "contact-tile",
+              "filter": "contact-tile"
+            }
+          }
+        }
+      }
+    },
+    {
+      "title": "Contact Tile Item",
+      "id": "contact-tile-item",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block/item",
+            "template": {
+              "name": "Contact Tile Item",
+              "model": "contact-tile-item"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "models": [
+    {
+      "id": "contact-tile",
+      "fields": []
+    },
+    {
+      "id": "contact-tile-item",
+      "fields": [
+        {
+          "component": "boolean",
+          "valueType": "boolean",
+          "name": "fetchFromContentFragment",
+          "label": "Fetch BU contact from a Content Fragment",
+          "description": "This item is either fully Content-Fragment-driven or fully manually authored - not a mix.",
+          "value": false
+        },
+        {
+          "component": "aem-content",
+          "name": "reference",
+          "label": "BU Contact Content Fragment",
+          "description": "Country, Latitude and Longitude fields on the fragment are not shown in this block.",
+          "condition": {
+            "===": [{ "var": "fetchFromContentFragment" }, true]
+          }
+        },
+        {
+          "component": "text",
+          "name": "title",
+          "label": "BU Name",
+          "condition": {
+            "===": [{ "var": "fetchFromContentFragment" }, false]
+          }
+        },
+        {
+          "component": "select",
+          "name": "titleType",
+          "label": "BU Name Tag Type",
+          "value": "h2",
+          "condition": {
+            "===": [{ "var": "fetchFromContentFragment" }, false]
+          },
+          "options": [
+            { "name": "h2", "value": "h2" },
+            { "name": "h3", "value": "h3" },
+            { "name": "h4", "value": "h4" },
+            { "name": "p", "value": "p" }
+          ]
+        },
+        {
+          "component": "reference",
+          "valueType": "string",
+          "name": "content_icon",
+          "label": "BU Icon / Flag",
+          "description": "Upload SVG files only",
+          "multi": false,
+          "condition": {
+            "===": [{ "var": "fetchFromContentFragment" }, false]
+          }
+        },
+        {
+          "component": "richtext",
+          "name": "content_additionalInfo",
+          "label": "Additional Information",
+          "description": "e.g. operating hours or other BU contact information",
+          "condition": {
+            "===": [{ "var": "fetchFromContentFragment" }, false]
+          }
+        },
+        {
+          "component": "container",
+          "name": "content_contactMethods",
+          "label": "Contact Methods",
+          "multi": true,
+          "description": "Add one entry per phone number, email address or other contact method.",
+          "condition": {
+            "===": [{ "var": "fetchFromContentFragment" }, false]
+          },
+          "fields": [
+            {
+              "component": "text",
+              "name": "label",
+              "label": "Label"
+            },
+            {
+              "component": "text",
+              "name": "value",
+              "label": "Value",
+              "description": "A phone number or email address. Used to build a dialler/mailer link when detected."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "filters": [
+    {
+      "id": "contact-tile",
+      "components": ["contact-tile-item"]
+    }
+  ]
+}

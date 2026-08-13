@@ -27,6 +27,8 @@
       "social-media-links",
       "app-promo-banner",
       "contact-details",
+      "contact-tile",
+      "contact-list",
       "resume-application",
       "site-selector",
       "site-selector-region",
@@ -66,6 +68,7 @@
       "social-media-links",
       "app-promo-banner",
       "contact-details",
+      "contact-list",
       "resume-application",
       "site-selector",
       "site-selector-region",
@@ -133,6 +136,18 @@
     "id": "contact-details",
     "components": [
       "contact-details-item"
+    ]
+  },
+  {
+    "id": "contact-list",
+    "components": [
+      "contact-list-item"
+    ]
+  },
+  {
+    "id": "contact-tile",
+    "components": [
+      "contact-tile-item"
     ]
   },
   {
