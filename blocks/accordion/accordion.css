@@ -1,4 +1,6 @@
 .accordion {
+  background-color: red;
+  color: #fff;
   display: flex;
   flex-direction: column;
 
